@@ -118,6 +118,26 @@ select option{color:#111}
 #pageText{white-space:pre-wrap;line-height:1.95;font-size:16.5px;max-height:320px;overflow:auto;
 background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.09);
 border-radius:18px;padding:16px 18px;scrollbar-width:thin}
+/* ---------- voice ---------- */
+.voiceRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.voiceRow select{flex:1 1 220px}
+#voiceList{max-height:240px;overflow:auto;margin-top:12px;scrollbar-width:thin}
+.voiceItem{display:flex;gap:10px;align-items:center;padding:10px 12px;margin:7px 0;
+background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:15px}
+.voiceItem.sel{border-color:rgba(242,201,107,.65);background:rgba(242,201,107,.10)}
+.voiceItem .vmeta{flex:1;min-width:0}
+.voiceItem b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.voiceItem small{color:var(--muted);font-size:12.5px}
+.voiceItem .btn{padding:8px 13px;font-size:14px}
+.presetRow{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 2px}
+.presetRow .btn{padding:11px 16px;font-size:15px}
+.presetRow .btn.on{background:linear-gradient(135deg,#ffd98a,var(--gold));color:#2a1c04;border-color:transparent}
+input[type=range]{width:100%;accent-color:var(--gold);height:34px}
+#recScript{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.09);border-radius:16px;
+padding:14px 16px;line-height:1.9;font-size:16px;margin:10px 0}
+#myVoiceAudio{width:100%;margin-top:12px}
+.recDot{display:none;width:12px;height:12px;border-radius:50%;background:#ff5a5a;animation:eq 1s infinite}
+body.recording .recDot{display:inline-block}
 /* ---------- recent ---------- */
 .recentItem{display:flex;gap:12px;align-items:center;padding:13px 12px;margin:8px 0;
 background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:17px;
@@ -212,6 +232,39 @@ h1{font-size:29px}.logo{width:58px;height:58px;border-radius:18px}
 </div>
 </div>
 
+<div class="card" id="voiceCard">
+<h2 id="voiceHeading">কণ্ঠ বেছে নিন</h2>
+<p class="note" id="voiceNote"></p>
+<div class="voiceRow" style="margin-top:14px">
+<select id="voiceSel" aria-label="কণ্ঠ"></select>
+<button class="btn alt" id="voiceTest" type="button">▶ শুনে দেখুন</button>
+</div>
+<div id="voiceList"></div>
+<div class="settings">
+<div class="field"><label for="pitch" id="lblPitch">কণ্ঠের ভারী/চিকন</label>
+<input type="range" id="pitch" min="0.7" max="1.3" step="0.05" value="1">
+<small id="pitchVal" style="color:var(--muted)"></small></div>
+<div class="field"><label id="lblStyle">কণ্ঠের ধরন</label>
+<div class="presetRow" id="presetRow">
+<button class="btn alt" type="button" data-preset="clear">পরিষ্কার</button>
+<button class="btn alt" type="button" data-preset="deep">গভীর পুরুষ কণ্ঠ</button>
+<button class="btn alt" type="button" data-preset="story">গল্পের মতো ধীরে</button>
+<button class="btn alt" type="button" data-preset="normal">সাধারণ</button>
+</div></div>
+</div>
+<h2 id="myVoiceHeading" style="margin-top:22px">আমার কণ্ঠ</h2>
+<p class="note" id="myVoiceNote"></p>
+<div id="recScript"></div>
+<div class="row">
+<span class="recDot" aria-hidden="true"></span>
+<button class="btn" id="recBtn" type="button">🎙 আমার কণ্ঠ রেকর্ড করুন</button>
+<button class="btn alt" id="recPlayBtn" type="button" hidden>▶ রেকর্ড শুনুন</button>
+<button class="btn danger" id="recDelBtn" type="button" hidden>রেকর্ড মুছুন</button>
+</div>
+<p class="note" id="recStatus" role="status"></p>
+<audio id="myVoiceAudio" controls hidden></audio>
+</div>
+
 <div class="card" id="playerCard" hidden>
 <div id="docTitle">PDF</div>
 <div id="status" role="status">তৈরি হচ্ছে…</div>
@@ -225,7 +278,7 @@ h1{font-size:29px}.logo{width:58px;height:58px;border-radius:18px}
 </div>
 <div class="settings">
 <div class="field"><label for="rate" id="lblRate">গতি</label>
-<select id="rate"><option value="0.75">০.৭৫×</option><option value="1" selected>১×</option><option value="1.25">১.২৫×</option><option value="1.5">১.৫×</option></select></div>
+<select id="rate"><option value="0.75">০.৭৫×</option><option value="0.85">০.৮৫×</option><option value="0.9" selected>০.৯×</option><option value="1">১×</option><option value="1.15">১.১৫×</option><option value="1.25">১.২৫×</option><option value="1.5">১.৫×</option></select></div>
 <div class="field"><label for="sleep" id="lblSleep">ঘুমের টাইমার</label>
 <select id="sleep"><option value="0">বন্ধ</option><option value="15">১৫ মি.</option><option value="30">৩০ মি.</option><option value="60">৬০ মি.</option></select></div>
 <div class="field"><label for="jump" id="lblJump">পৃষ্ঠায় যান</label>
@@ -245,7 +298,7 @@ h1{font-size:29px}.logo{width:58px;height:58px;border-radius:18px}
 <div id="recentList"></div>
 <p class="note" id="recentNote">নিরাপত্তার জন্য ব্রাউজার ফাইল মনে রাখতে পারে না — আবার শুনতে একই PDF আবার বেছে নিন, আগের জায়গা থেকেই শুরু হবে।</p>
 </div>
-<footer><b id="footName">PDF অডিও</b> · <span id="footSub">যেকোনো PDF অডিওতে শুনুন</span><br>Zenovia World — Read · Learn · Grow<br><span id="appVersion" style="display:inline-block;margin-top:4px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ৯</span></footer>
+<footer><b id="footName">PDF অডিও</b> · <span id="footSub">যেকোনো PDF অডিওতে শুনুন</span><br>Zenovia World — Read · Learn · Grow<br><span id="appVersion" style="display:inline-block;margin-top:4px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ১০</span></footer>
 </div>
 
 <div id="mini" aria-label="অডিও প্লেয়ার">
@@ -294,7 +347,7 @@ pill1:"🎧 পুরো বই একটানা",pill2:"অনলাইন + 
 dropTitle:"PDF ফাইল এখানে ছেড়ে দিন",
 dropLead:"অথবা বোতাম চেপে ফোন থেকে PDF বেছে নিন। বই, গল্প, নোট — যেকোনো PDF একটানা অডিওতে চলবে, বই শেষ না হওয়া পর্যন্ত বা আপনি বন্ধ না করা পর্যন্ত।",
 pickLabel:"PDF বেছে শুনুন",
-dropNote:'স্ক্যান করা/ছবির PDF-তে লেখা না থাকলে অডিও পড়া যাবে না — সেটা সঙ্গে সঙ্গে জানিয়ে দেওয়া হবে। <b>অনলাইন ও অফলাইন দুটোতেই চলবে:</b> প্রথমবার ইন্টারনেটে খুললেই অ্যাপ ফোনে সেভ হয়ে যাবে, তারপর ইন্টারনেট ছাড়াও PDF শোনা যাবে। বাংলা ও English ভয়েস ফোনের ওপর নির্ভর করে। অ্যাপ থেকে বেরিয়ে গেলেও অডিও চলতে থাকার চেষ্টা করবে, আপনি বন্ধ না করা পর্যন্ত; তবে কিছু ফোনে স্ক্রিন বন্ধ হলে ব্রাউজার অডিও থামিয়ে দিতে পারে।',
+dropNote:'ভাঙা লেখা বা স্ক্যান করা PDF হলেও ছবি থেকে পড়ে (OCR) পরিষ্কার করে শোনানো হবে — প্রথমবার ইন্টারনেট লাগবে ও একটু সময় লাগবে, তারপর সেভ থাকবে। <b>অনলাইন ও অফলাইন দুটোতেই চলবে:</b> প্রথমবার ইন্টারনেটে খুললেই অ্যাপ ফোনে সেভ হয়ে যাবে, তারপর ইন্টারনেট ছাড়াও PDF শোনা যাবে। বাংলা ও English ভয়েস ফোনের ওপর নির্ভর করে। অ্যাপ থেকে বেরিয়ে গেলেও অডিও চলতে থাকার চেষ্টা করবে, আপনি বন্ধ না করা পর্যন্ত; তবে কিছু ফোনে স্ক্রিন বন্ধ হলে ব্রাউজার অডিও থামিয়ে দিতে পারে।',
 prevPage:"আগের পৃষ্ঠা",nextPage:"পরের পৃষ্ঠা",playPause:"চালান বা থামান",stop:"বন্ধ",
 lblRate:"গতি",lblSleep:"ঘুমের টাইমার",lblJump:"পৃষ্ঠায় যান",lblRestart:"আবার শুরু",
 sleepOff:"বন্ধ",min:"মি.",jump:"যান",jumpAria:"পৃষ্ঠা নম্বর",restart:"শুরু থেকে",
@@ -331,7 +384,28 @@ delete:"মুছুন",clearAll:"সব মুছুন",
 confirmDelete:(t)=>"“"+t+"” তালিকা থেকে মুছে ফেলবেন? সেভ করা জায়গাটাও মুছে যাবে।",
 confirmClear:"আগে শোনা সব PDF তালিকা থেকে মুছে ফেলবেন? সেভ করা জায়গাগুলোও মুছে যাবে।",
 deleted:"তালিকা থেকে মুছে ফেলা হয়েছে",clearedAll:"সব PDF তালিকা থেকে মুছে ফেলা হয়েছে",
-version:"সংস্করণ ৯",
+voiceHeading:"কণ্ঠ বেছে নিন",
+voiceNote:"ফোনে যত কণ্ঠ আছে সব এখানে আছে — বাংলা কণ্ঠ সবার ওপরে। পছন্দের কণ্ঠ বেছে ▶ চেপে শুনে দেখুন; পছন্দটা সেভ থাকবে। সবচেয়ে পরিষ্কার বাংলা কণ্ঠটা নিজে থেকেই বেছে নেওয়া হয়।",
+voiceTest:"▶ শুনে দেখুন",voiceChoose:"এটা রাখুন",voiceChosen:"✓ রাখা আছে",
+voiceAuto:"সবচেয়ে ভালোটা নিজে বেছে নিন",noVoices:"এই ফোনে কোনো কণ্ঠ পাওয়া যায়নি",
+voiceBnTag:"বাংলা কণ্ঠ",voiceEnTag:"English কণ্ঠ",voiceOtherTag:"অন্য ভাষার কণ্ঠ",
+testTextBn:"আসসালামু আলাইকুম। আমি আপনার বইটা পরিষ্কার করে পড়ে শোনাচ্ছি। প্রতিটি শব্দ ধীরে ধীরে, স্পষ্ট করে বলা হবে।",
+testTextEn:"Hello. I will read your book aloud, slowly and clearly, so every word is easy to understand.",
+lblPitch:"কণ্ঠের ভারী / চিকন",pitchLow:"ভারী",pitchMid:"সাধারণ",pitchHigh:"চিকন",
+lblStyle:"কণ্ঠের ধরন",presetClear:"পরিষ্কার",presetDeep:"গভীর পুরুষ কণ্ঠ",
+presetStory:"গল্পের মতো ধীরে",presetNormal:"সাধারণ",
+presetToast:"কণ্ঠের ধরন সেভ হয়েছে — পরের বাক্য থেকে শোনা যাবে",
+myVoiceHeading:"আমার কণ্ঠ",
+myVoiceNote:"সত্যি কথা হলো: যেকোনো PDF ঠিক আপনার নিজের কণ্ঠে পড়াতে হলে আপনার কণ্ঠের একটি AI মডেল লাগবে। ফ্রি বাংলা ভয়েস-ক্লোন এখনো ফোনে চালানোর মতো তৈরি নয় — তাই এখনই হুবহু আপনার কণ্ঠ দেওয়া যাচ্ছে না, মিথ্যা আশা দেব না। তবে প্রথম ধাপ হিসেবে আপনার কণ্ঠ রেকর্ড করে রাখুন: রেকর্ডটা শুধু আপনার ফোনেই সেভ থাকবে, কোথাও পাঠানো হবে না। আপনার কণ্ঠের ভারী-চিকন আর বলার গতি মেপে সবচেয়ে কাছাকাছি পুরুষ কণ্ঠের ধরনটা নিজে থেকে সাজিয়ে দেওয়া হবে, যাতে শুনতে মনে হয় আপনিই পড়ছেন। ভবিষ্যতে বাংলা ক্লোন সম্ভব হলে এই রেকর্ডটাই কাজে লাগবে।",
+recScript:"নিচের লেখাটা নিজের স্বাভাবিক কণ্ঠে ধীরে ধীরে পড়ুন:\n“আসসালামু আলাইকুম। আমি মাহমুদ হাসান। বই পড়তে আর বই শুনতে আমার খুব ভালো লাগে। না বলা কথার দেয়াল পেরিয়ে, মনের ভেতরের কথাগুলো একদিন ঠিকই আলোর মুখ দেখে। আজকের এই পড়া শুনে যদি কারো মন একটু হালকা হয়, তাতেই আমার আনন্দ। সবাই ভালো থাকুন, সুস্থ থাকুন।”",
+recBtn:"🎙 আমার কণ্ঠ রেকর্ড করুন",recStop:"⏹ রেকর্ড থামান",recPlay:"▶ রেকর্ড শুনুন",recDel:"রেকর্ড মুছুন",
+recIdle:"এখনো কোনো রেকর্ড সেভ নেই।",recSaved:(d)=>"আপনার কণ্ঠের রেকর্ড সেভ আছে ("+d+") — শুধু এই ফোনেই।",
+recRecording:(s)=>"রেকর্ড হচ্ছে… "+s+" সেকেন্ড (সর্বোচ্চ ৬০ সেকেন্ড)",
+recDone:"রেকর্ড সেভ হয়েছে। আপনার কণ্ঠের কাছাকাছি ধরনটা সাজিয়ে দেওয়া হয়েছে।",
+recFail:"রেকর্ড করা যায়নি — মাইক্রোফোনের অনুমতি দিন, তারপর আবার চেষ্টা করুন",
+recDeleted:"রেকর্ড মুছে ফেলা হয়েছে",
+recConfirmDel:"আপনার কণ্ঠের রেকর্ডটা মুছে ফেলবেন?",
+version:"সংস্করণ ১০",
 ocr:(p,pc)=>"লেখা পরিষ্কার করা হচ্ছে… পৃষ্ঠা "+p+" · "+pc+"%",
 ocrFirst:"এই PDF-এর লেখা ভাঙা — ছবি থেকে পড়ে পরিষ্কার করা হচ্ছে। প্রথমবার একটু সময় লাগবে, পরে সেভ থাকবে।",
 ocrFail:"লেখা পরিষ্কার করা যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করুন"},
@@ -377,7 +451,28 @@ delete:"Delete",clearAll:"Clear all",
 confirmDelete:(t)=>"Delete “"+t+"” from the list? Its saved position will also be removed.",
 confirmClear:"Delete all recently listened PDFs from the list? Their saved positions will also be removed.",
 deleted:"Removed from the list",clearedAll:"All PDFs removed from the list",
-version:"Version 9",
+voiceHeading:"Choose a voice",
+voiceNote:"Every voice on your phone is listed here — Bengali voices first. Pick one and tap ▶ to hear it; your choice is saved. The clearest Bengali voice is chosen automatically.",
+voiceTest:"▶ Listen",voiceChoose:"Use this",voiceChosen:"✓ In use",
+voiceAuto:"Auto-pick the best voice",noVoices:"No voices found on this phone",
+voiceBnTag:"Bengali voice",voiceEnTag:"English voice",voiceOtherTag:"Other language voice",
+testTextBn:"আসসালামু আলাইকুম। আমি আপনার বইটা পরিষ্কার করে পড়ে শোনাচ্ছি। প্রতিটি শব্দ ধীরে ধীরে, স্পষ্ট করে বলা হবে।",
+testTextEn:"Hello. I will read your book aloud, slowly and clearly, so every word is easy to understand.",
+lblPitch:"Voice pitch (deep / light)",pitchLow:"Deep",pitchMid:"Normal",pitchHigh:"Light",
+lblStyle:"Voice style",presetClear:"Clear",presetDeep:"Deep male voice",
+presetStory:"Slow, like a story",presetNormal:"Normal",
+presetToast:"Voice style saved — you will hear it from the next sentence",
+myVoiceHeading:"My voice",
+myVoiceNote:"Honestly: reading any PDF in exactly your own voice needs an AI model of your voice. Free Bengali voice cloning is not yet ready to run on a phone, so an exact copy of your voice cannot be given yet — no false promise. As a first step, record your voice here: the recording stays only on your phone and is sent nowhere. Its pitch and speaking speed are measured to tune the closest male-voice style automatically, so it feels like you are reading. If Bengali cloning becomes possible later, this recording is what will be used.",
+recScript:"Read this aloud slowly in your natural voice:\n“আসসালামু আলাইকুম। আমি মাহমুদ হাসান। বই পড়তে আর বই শুনতে আমার খুব ভালো লাগে। না বলা কথার দেয়াল পেরিয়ে, মনের ভেতরের কথাগুলো একদিন ঠিকই আলোর মুখ দেখে। আজকের এই পড়া শুনে যদি কারো মন একটু হালকা হয়, তাতেই আমার আনন্দ। সবাই ভালো থাকুন, সুস্থ থাকুন।”",
+recBtn:"🎙 Record my voice",recStop:"⏹ Stop recording",recPlay:"▶ Play recording",recDel:"Delete recording",
+recIdle:"No recording saved yet.",recSaved:(d)=>"Your voice recording is saved ("+d+") — only on this phone.",
+recRecording:(s)=>"Recording… "+s+" seconds (maximum 60 seconds)",
+recDone:"Recording saved. The closest voice style has been tuned for you.",
+recFail:"Could not record — please allow microphone permission and try again",
+recDeleted:"Recording deleted",
+recConfirmDel:"Delete your voice recording?",
+version:"Version 10",
 ocr:(p,pc)=>"Cleaning up the text… page "+p+" · "+pc+"%",
 ocrFirst:"This PDF has broken text — reading it from the page image to clean it up. First time takes a little while, then it is saved.",
 ocrFail:"Could not clean up the text — turn on internet and try again"}};
@@ -392,8 +487,16 @@ $("footName").textContent=d.appName;$("footSub").textContent=d.appSub;
 $("appVersion").textContent=d.version;
 ["pill1","pill2","pill3","pill4","dropTitle","dropLead","pickLabel",
 "lblRate","lblSleep","lblJump","lblRestart","pageTextHeading",
-"installHeading","installNote","installBtn","recentHeading","recentNote"]
+"installHeading","installNote","installBtn","recentHeading","recentNote",
+"voiceHeading","voiceNote","voiceTest","lblPitch","lblStyle",
+"myVoiceHeading","myVoiceNote","recScript"]
 .forEach(id=>{$(id).textContent=d[id]});
+document.querySelectorAll("[data-preset]").forEach(b=>{
+b.textContent=d["preset"+b.dataset.preset[0].toUpperCase()+b.dataset.preset.slice(1)]||b.textContent;
+b.classList.toggle("on",store.get("pdfaudio_style","clear")===b.dataset.preset)});
+$("recPlayBtn").textContent=d.recPlay;$("recDelBtn").textContent=d.recDel;
+if(!recState.recording)$("recBtn").textContent=d.recBtn;
+pitchLabel();drawVoices();recStatusDraw();
 $("dropNote").innerHTML=d.dropNote;
 $("prevPage").setAttribute("aria-label",d.prevPage);
 $("nextPage").setAttribute("aria-label",d.nextPage);
@@ -455,11 +558,96 @@ t=t.replace(/,{2,}/g,",").replace(/\?{2,}/g,"?").replace(/!{2,}/g,"!").replace(/
 t=t.replace(/\s+([।,.!?…;:])/g,"$1").replace(/([।!?,;:])\s*/g,"$1 ");
 t=t.replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n");
 return t.trim()}
+/* ---------- উচ্চারণের জন্য লেখা সাজানো (সংখ্যা, সংক্ষেপ, চিহ্ন) ---------- */
+const BN_ONES=["শূন্য","এক","দুই","তিন","চার","পাঁচ","ছয়","সাত","আট","নয়","দশ","এগারো","বারো","তেরো","চৌদ্দ","পনেরো","ষোলো","সতেরো","আঠারো","ঊনিশ","বিশ","একুশ","বাইশ","তেইশ","চব্বিশ","পঁচিশ","ছাব্বিশ","সাতাশ","আটাশ","ঊনত্রিশ","ত্রিশ","একত্রিশ","বত্রিশ","তেত্রিশ","চৌত্রিশ","পঁয়ত্রিশ","ছত্রিশ","সাঁইত্রিশ","আটত্রিশ","ঊনচল্লিশ","চল্লিশ","একচল্লিশ","বিয়াল্লিশ","তেতাল্লিশ","চুয়াল্লিশ","পঁয়তাল্লিশ","ছেচল্লিশ","সাতচল্লিশ","আটচল্লিশ","ঊনপঞ্চাশ","পঞ্চাশ","একান্ন","বায়ান্ন","তিপ্পান্ন","চুয়ান্ন","পঞ্চান্ন","ছাপ্পান্ন","সাতান্ন","আটান্ন","ঊনষাট","ষাট","একষট্টি","বাষট্টি","তেষট্টি","চৌষট্টি","পঁয়ষট্টি","ছেষট্টি","সাতষট্টি","আটষট্টি","ঊনসত্তর","সত্তর","একাত্তর","বাহাত্তর","তিয়াত্তর","চুয়াত্তর","পঁচাত্তর","ছিয়াত্তর","সাতাত্তর","আটাত্তর","ঊনআশি","আশি","একাশি","বিরাশি","তিরাশি","চুরাশি","পঁচাশি","ছিয়াশি","সাতাশি","আটাশি","ঊননব্বই","নব্বই","একানব্বই","বিরানব্বই","তিরানব্বই","চুরানব্বই","পঁচানব্বই","ছিয়ানব্বই","সাতানব্বই","আটানব্বই","নিরানব্বই"];
+function bnUnder1000(n){let out="";
+if(n>=100){const h=Math.floor(n/100);
+out+=(h===1?"একশো":BN_ONES[h]+"শো");n%=100;if(n)out+=" "}
+if(n)out+=BN_ONES[n];return out||BN_ONES[0]}
+function bnNumber(n){n=Math.floor(Math.abs(n));
+if(n<1000)return bnUnder1000(n);
+const parts=[];const units=[[10000000,"কোটি"],[100000,"লক্ষ"],[1000,"হাজার"]];
+for(const[u,name]of units){if(n>=u){const q=Math.floor(n/u);
+parts.push((q===1&&u===1000?"এক":bnNumber(q))+" "+name);n%=u}}
+if(n)parts.push(bnUnder1000(n));return parts.join(" ")}
+const EN_ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+const EN_TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function enNumber(n){n=Math.floor(Math.abs(n));
+if(n<20)return EN_ONES[n];
+if(n<100)return EN_TENS[Math.floor(n/10)]+(n%10?"-"+EN_ONES[n%10]:"");
+if(n<1000)return EN_ONES[Math.floor(n/100)]+" hundred"+(n%100?" "+enNumber(n%100):"");
+const units=[[1000000000,"billion"],[1000000,"million"],[1000,"thousand"]];
+for(const[u,name]of units)if(n>=u)return enNumber(Math.floor(n/u))+" "+name+(n%u?" "+enNumber(n%u):"");
+return String(n)}
+const toEnDigits=t=>String(t).replace(/[০-৯]/g,d=>BN_DIG.indexOf(d));
+function numberToWords(raw,lang){
+const clean=toEnDigits(raw).replace(/,/g,"");
+if(/^\d{7,}$/.test(clean))return clean.split("").map(d=>lang==="bn"?BN_ONES[+d]:EN_ONES[+d]).join(" ");
+const m=clean.match(/^(\d+)(?:\.(\d+))?$/);if(!m)return raw;
+let out=lang==="bn"?bnNumber(+m[1]):enNumber(+m[1]);
+if(m[2])out+=(lang==="bn"?" দশমিক ":" point ")+m[2].split("").map(d=>lang==="bn"?BN_ONES[+d]:EN_ONES[+d]).join(" ");
+return out}
+function prepareForSpeech(text){
+let t=String(text||"").normalize("NFC");
+const lang=detectLang(t);
+t=t.replace(/https?:\/\/\S+|www\.\S+/gi,lang==="bn"?" লিংক ":" link ");
+t=t.replace(/\S+@\S+\.\S+/g,lang==="bn"?" ইমেইল ":" email ");
+/* সময়: ৯:৩০ / 9:30 */
+t=t.replace(/([০-৯\d]{1,2}):([০-৯\d]{2})(?![০-৯\d])/g,(m,h,mi)=>{
+const hh=+toEnDigits(h),mm=+toEnDigits(mi);
+if(hh>24||mm>59)return m;
+return lang==="bn"?bnNumber(hh)+"টা"+(mm?" "+bnNumber(mm):""):enNumber(hh)+(mm?" "+enNumber(mm):" o'clock")});
+t=t.replace(/(টা(?:\s[\u0980-\u09FF]+)?)-(এ|তে)(?=[\s।,.!?…;:]|$)/g,"$1 $2");
+/* শতাংশ ও টাকা-পয়সা */
+t=t.replace(/([০-৯\d][০-৯\d,]*(?:\.[০-৯\d]+)?)\s*%/g,(m,n)=>numberToWords(n,lang)+(lang==="bn"?" শতাংশ":" percent"));
+t=t.replace(/৳\s*([০-৯\d][০-৯\d,]*(?:\.[০-৯\d]+)?)/g,(m,n)=>numberToWords(n,lang)+" টাকা");
+t=t.replace(/([০-৯\d][০-৯\d,]*)\s*টাকা/g,(m,n)=>numberToWords(n,lang)+" টাকা");
+t=t.replace(/\$\s*([০-৯\d][০-৯\d,]*(?:\.[০-৯\d]+)?)/g,(m,n)=>numberToWords(n,lang)+(lang==="bn"?" ডলার":" dollars"));
+/* ক্রমবাচক: ১ম, ২য়, ৩য়, ৪র্থ… */
+const ORD={1:"প্রথম",2:"দ্বিতীয়",3:"তৃতীয়",4:"চতুর্থ",5:"পঞ্চম",6:"ষষ্ঠ",7:"সপ্তম",8:"অষ্টম",9:"নবম",10:"দশম"};
+t=t.replace(/([০-৯\d]+)(ম|য়|র্থ|তম)(?=[\s।,.!?…;:]|$)/g,(m,n,suf)=>{
+const v=+toEnDigits(n);return ORD[v]||bnNumber(v)+"তম"});
+/* সংক্ষেপ */
+const ABBR=[[/ডা\.|ডাক্তার\./g,"ডাক্তার"],[/(^|\s)ড\./g,"$1ডাক্তার"],[/(^|\s)মো\./g,"$1মোহাম্মদ"],
+[/(^|\s)মি\./g,"$1মিস্টার"],[/পৃ\./g,"পৃষ্ঠা"],[/নং(?=[\s।,.!?…;:]|$)/g,"নম্বর"],[/খ্রি\./g,"খ্রিষ্টাব্দ"],
+[/বি\.দ্র\./g,"বিশেষ দ্রষ্টব্য"],[/(^|\s)সা\./g,"$1সাল"],[/\bDr\./g,"Doctor"],[/\bMr\./g,"Mister"],
+[/\bMrs\./g,"Missus"],[/\bMs\./g,"Miss"],[/\bProf\./g,"Professor"],[/\be\.g\./gi,"for example"],
+[/\bi\.e\./gi,"that is"],[/\betc\./gi,"etcetera"],[/\bvs\.?\b/gi,"versus"],[/\bSt\./g,"Saint"]];
+for(const[re,w]of ABBR)t=t.replace(re,w);
+/* বাকি সব সংখ্যা কথায় */
+t=t.replace(/[০-৯\d][০-৯\d,]*(?:\.[০-৯\d]+)?/g,n=>numberToWords(n,lang));
+/* চিহ্ন পরিষ্কার */
+t=t.replace(/&/g,lang==="bn"?" এবং ":" and ")
+.replace(/\+/g,lang==="bn"?" যোগ ":" plus ")
+.replace(/=/g,lang==="bn"?" সমান ":" equals ")
+.replace(/[#*_~^|\\<>{}\[\]]/g," ")
+.replace(/\//g,", ")
+.replace(/[“”«»]/g,'"')
+.replace(/\s[-–—]\s/g,", ")
+.replace(/([।.!?…])\1+/g,"$1")
+.replace(/\s+([।,.!?…;:])/g,"$1")
+.replace(/([,;:])\s*/g,"$1 ")
+.replace(/([।.!?…])\s*/g,"$1 ")
+.replace(/\s+/g," ").trim();
+return t}
+/* বাক্য ধরে ধরে, যতিচিহ্ন অনুযায়ী স্বাভাবিক বিরতিসহ */
 function splitSentences(text){const out=[];
-String(text||"").replace(/\s+/g," ").split(/(?<=[।.!?…])\s+/).forEach(part=>{
-let t=part.trim();while(t.length>180){let cut=t.lastIndexOf(" ",180);if(cut<60)cut=180;
-out.push(t.slice(0,cut).trim());t=t.slice(cut).trim()}if(t)out.push(t)});
-return out.filter(Boolean)}
+String(text||"").split(/\n{2,}/).forEach(para=>{
+const prepared=prepareForSpeech(para.replace(/\n/g," "));
+prepared.split(/(?<=[।.!?…])\s+/).forEach(part=>{
+let t=part.trim();if(!t)return;
+const endPause=/…$/.test(t)?650:/[?!]$/.test(t)?520:450;
+/* লম্বা বাক্য কমা/সংযোজকে ভাঙা, ছোট বিরতিসহ */
+while(t.length>150){
+let cut=-1;const zone=t.slice(50,150);
+const cm=[...zone.matchAll(/[,;:]\s|\s(?:এবং|কিন্তু|তবে|কারণ|যেখানে|যখন|তখন|and|but|because)\s/g)];
+if(cm.length)cut=50+cm[cm.length-1].index+cm[cm.length-1][0].trimEnd().length;
+if(cut<50){cut=t.lastIndexOf(" ",150);if(cut<50)cut=150}
+out.push({t:t.slice(0,cut).trim(),pause:230});
+t=t.slice(cut).trim()}
+if(t)out.push({t:t,pause:endPause})});
+if(out.length)out[out.length-1].pause=Math.max(out[out.length-1].pause,700)});
+return out.filter(x=>x.t)}
 
 /* প্লেয়ার অবস্থা */
 let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false};
@@ -486,9 +674,70 @@ $("miniToggle").textContent=S.paused?"▶":"❚❚";if(S.doc)mediaSession()}
 function detectLang(text){const bn=(String(text||"").match(/[\u0980-\u09FF]/g)||[]).length;
 const en=(String(text||"").match(/[A-Za-z]/g)||[]).length;
 if(!bn&&!en)return LANG;return bn>=en?"bn":"en"}
+function clampPitch(v){v=+v;return isFinite(v)?Math.min(1.3,Math.max(0.7,v)):1}
+function voiceKey(v){return (v.voiceURI||"")+"|"+v.name+"|"+v.lang}
+function voiceScore(v,lang){
+const vl=String(v.lang||"").toLowerCase().replace("_","-");
+const name=String(v.name||"").toLowerCase();
+let sc=0;
+if(lang==="bn"){if(vl==="bn-bd")sc+=100;else if(vl==="bn-in")sc+=90;else if(vl.startsWith("bn"))sc+=80;else return -1}
+else{if(vl.startsWith("en"))sc+=80;else return -1;
+if(vl==="en-us"||vl==="en-gb")sc+=10}
+if(/google|natural|neural|premium|enhanced|wavenet/.test(name))sc+=30;
+if(/bashkar|tanmoy|male|man\b|পুরুষ/.test(name))sc+=store.get("pdfaudio_style","clear")==="deep"?25:6;
+if(/tanishaa|tumpa|female|woman|মহিলা/.test(name)&&store.get("pdfaudio_style","clear")==="deep")sc-=15;
+if(v.localService)sc+=5;if(v.default)sc+=5;
+return sc}
+function sortedVoices(){try{const vs=[...(speechSynthesis.getVoices()||[])];
+const rank=v=>{const l=String(v.lang||"").toLowerCase();
+return l.startsWith("bn")?0:l.startsWith("en")?1:2};
+return vs.sort((a,b)=>rank(a)-rank(b)||
+voiceScore(b,rank(b)===0?"bn":"en")-voiceScore(a,rank(a)===0?"bn":"en")||
+String(a.name).localeCompare(String(b.name)))}catch(e){return[]}}
+function bestVoice(lang){const vs=sortedVoices()
+.map(v=>[voiceScore(v,lang),v]).filter(x=>x[0]>=0)
+.sort((a,b)=>b[0]-a[0]);return vs.length?vs[0][1]:null}
 function pickVoice(lang){try{const vs=speechSynthesis.getVoices()||[];
-return vs.find(v=>new RegExp("^"+lang+"[-_]","i").test(v.lang))||
-vs.find(v=>v.lang&&v.lang.toLowerCase()===lang)||null}catch(e){return null}}
+const saved=store.get("pdfaudio_voice_"+lang,"");
+if(saved){const hit=vs.find(v=>voiceKey(v)===saved);
+if(hit&&voiceScore(hit,lang)>=0)return hit}
+return bestVoice(lang)}catch(e){return null}}
+function voiceTag(v){const l=String(v.lang||"").toLowerCase();
+return l.startsWith("bn")?L().voiceBnTag:l.startsWith("en")?L().voiceEnTag:L().voiceOtherTag}
+function drawVoices(){
+const sel=$("voiceSel"),list=$("voiceList");if(!sel||!list)return;
+const vs=sortedVoices();
+if(!vs.length){sel.innerHTML='<option value="">'+esc(L().noVoices)+"</option>";
+list.innerHTML="";return}
+const curBn=pickVoice("bn"),curEn=pickVoice("en");
+const curKey=voiceKey((LANG==="bn"?curBn:curEn)||curBn||curEn||vs[0]);
+sel.innerHTML='<option value="">'+esc(L().voiceAuto)+"</option>"+vs.map(v=>
+'<option value="'+esc(voiceKey(v))+'">'+esc(v.name+" ("+v.lang+")")+"</option>").join("");
+sel.value=store.get("pdfaudio_voice_bn","")||store.get("pdfaudio_voice_en","")||"";
+if(!sel.value&&curKey)sel.dataset.auto=curKey;
+const shown=vs.filter(v=>/^(bn|en)/i.test(v.lang||"")).slice(0,30);
+list.innerHTML=shown.map(v=>{const k=voiceKey(v);
+const chosen=(curBn&&voiceKey(curBn)===k)||(curEn&&voiceKey(curEn)===k);
+return '<div class="voiceItem'+(chosen?" sel":"")+'"><span class="vmeta"><b>'+esc(v.name)+
+"</b><small>"+esc(voiceTag(v)+" · "+v.lang)+"</small></span>"+
+'<button class="btn alt" type="button" data-vtest="'+esc(k)+'">▶</button>'+
+'<button class="btn '+(chosen?"":"alt")+'" type="button" data-vchoose="'+esc(k)+'">'+
+esc(chosen?L().voiceChosen:L().voiceChoose)+"</button></div>"}).join("");
+list.querySelectorAll("[data-vtest]").forEach(b=>b.onclick=()=>testVoice(b.dataset.vtest));
+list.querySelectorAll("[data-vchoose]").forEach(b=>b.onclick=()=>chooseVoice(b.dataset.vchoose))}
+function findVoice(key){return sortedVoices().find(v=>voiceKey(v)===key)||null}
+function chooseVoice(key){const v=findVoice(key);if(!v)return;
+const lang=/^bn/i.test(v.lang||"")?"bn":"en";
+store.set("pdfaudio_voice_"+lang,key);drawVoices()}
+function testVoice(key){
+if(!window.speechSynthesis)return;
+const v=key?findVoice(key):(pickVoice(LANG)||bestVoice("bn")||bestVoice("en"));
+const lang=v&&/^bn/i.test(v.lang||"")?"bn":"en";
+try{speechSynthesis.cancel()}catch(e){}
+const u=new SpeechSynthesisUtterance(lang==="bn"?L().testTextBn:L().testTextEn);
+if(v){u.voice=v;u.lang=v.lang}else u.lang=lang==="bn"?"bn-BD":"en-US";
+u.rate=+$("rate").value||0.9;u.pitch=clampPitch(store.get("pdfaudio_pitch",1));
+try{speechSynthesis.speak(u)}catch(e){}}
 async function wakeOn(){try{if(navigator.wakeLock&&!S.wake)S.wake=await navigator.wakeLock.request("screen")}catch(e){}}
 function wakeOff(){try{if(S.wake)S.wake.release()}catch(e){}S.wake=null}
 document.addEventListener("visibilitychange",()=>{if(!S.on||S.paused)return;
@@ -523,12 +772,16 @@ if(S.i>=S.chunks.length){
 if(S.page<S.total){S.page++;savePos();setTimeout(()=>{if(gen===S.gen&&S.on)speakPage(gen)},300);return}
 stopAudio(true);toast(L().finished);return}
 savePos();ui();
-const u=new SpeechSynthesisUtterance(S.chunks[S.i]);
-const cl=detectLang(S.chunks[S.i]);const v=pickVoice(cl);
+const chunk=S.chunks[S.i];
+const u=new SpeechSynthesisUtterance(chunk.t||chunk);
+const cl=detectLang(chunk.t||chunk);const v=pickVoice(cl);
 if(v){u.voice=v;u.lang=v.lang}else{u.lang=cl==="bn"?"bn-BD":"en-US";
 if(!S.warned[cl]){S.warned[cl]=true;toast(cl==="bn"?L().noVoiceBn:L().noVoiceEn)}}
-u.rate=+$("rate").value||1;
-let done=false;const adv=()=>{if(done||gen!==S.gen||!S.on)return;done=true;S.i++;speakNext(gen)};
+u.rate=+$("rate").value||0.9;u.pitch=clampPitch(store.get("pdfaudio_pitch",1));
+let done=false;const adv=()=>{if(done||gen!==S.gen||!S.on)return;done=true;
+const pause=(chunk&&chunk.pause)||350;S.i++;
+setTimeout(()=>{if(gen!==S.gen||!S.on)return;
+if(S.paused){S.pendingSpeak=true;return}speakNext(gen)},pause)};
 u.onend=adv;u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled"))return;adv()};
 try{speechSynthesis.speak(u)}catch(e){stopAudio();toast(L().cantPlay)}}
 function joinItems(items){let out="",prev=null;
@@ -642,7 +895,8 @@ catch(e){if(gen===S.gen&&S.on){stopAudio();toast(L().readFail)}}}
 function startAudio(){if(!S.doc)return;if(S.noSaveKey===S.fileKey)S.noSaveKey="";
 if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast(L().noTts);return}
 if(S.on&&!S.paused){try{speechSynthesis.pause()}catch(e){}S.paused=true;savePos();wakeOff();silentOff();ui();return}
-if(S.on&&S.paused){try{speechSynthesis.resume()}catch(e){}S.paused=false;wakeOn();silentOn();ui();return}
+if(S.on&&S.paused){try{speechSynthesis.resume()}catch(e){}S.paused=false;wakeOn();silentOn();ui();
+if(S.pendingSpeak){S.pendingSpeak=false;speakNext(S.gen)}return}
 const gen=++S.gen;S.on=true;S.paused=false;S.spoke=false;
 wakeOn();silentOn();mediaSession();clearInterval(S.keepH);
 S.keepH=setInterval(()=>{try{if(!S.on||S.paused)return;
@@ -701,18 +955,138 @@ $("prevPage").onclick=()=>gotoPage(S.page-1);
 $("nextPage").onclick=()=>gotoPage(S.page+1);
 $("jumpBtn").onclick=()=>gotoPage(+$("jump").value);
 $("restartBtn").onclick=()=>{clearPos();gotoPage(1)};
-$("rate").value=String(store.get("pdfaudio_rate",1));if(!$("rate").value)$("rate").value="1";
+if(!store.get("pdfaudio_rate_v10",false)){store.set("pdfaudio_rate",0.9);store.set("pdfaudio_rate_v10",true)}
+$("rate").value=String(store.get("pdfaudio_rate",0.9));if(!$("rate").value)$("rate").value="0.9";
 $("rate").onchange=e=>{store.set("pdfaudio_rate",+e.target.value);if(S.on&&!S.paused)toast(L().rateNext)};
 $("sleep").onchange=e=>{const min=+e.target.value;clearTimeout(S.sleepH);S.sleepH=null;
 if(min>0){S.sleepH=setTimeout(()=>{stopAudio();toast(L().sleepDone)},min*60000);
 toast(L().sleepToast(num(min)))}};
 addEventListener("popstate",()=>{S.layerPushed=false;savePos()});
 addEventListener("pagehide",()=>{savePos()});
-if(window.speechSynthesis&&speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",()=>{});
+if(window.speechSynthesis&&speechSynthesis.addEventListener)
+speechSynthesis.addEventListener("voiceschanged",()=>drawVoices());
 let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installCard").hidden=false});
 $("installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();
 try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;$("installCard").hidden=true};
+
+/* ---------- কণ্ঠের ধরন, pitch, আমার কণ্ঠ রেকর্ড ---------- */
+function pitchLabel(){const v=clampPitch(store.get("pdfaudio_pitch",1));
+const el=$("pitchVal");if(!el)return;
+el.textContent=(v<0.92?L().pitchLow:v>1.08?L().pitchHigh:L().pitchMid)+" · "+num(v.toFixed(2).replace(/0$/,""))}
+const PRESETS={clear:{rate:0.9,pitch:1},deep:{rate:0.88,pitch:0.8},
+story:{rate:0.85,pitch:0.95},normal:{rate:1,pitch:1}};
+function applyPreset(name,quiet){
+const pr=PRESETS[name];if(!pr)return;
+store.set("pdfaudio_style",name);
+let rate=pr.rate,pitch=pr.pitch;
+if(name==="deep"){const f0=+store.get("pdfaudio_my_f0",0);
+const myRate=+store.get("pdfaudio_my_rate",0);
+if(f0>60&&f0<300)pitch=Math.min(1.05,Math.max(0.72,f0/165));
+if(myRate>=0.75&&myRate<=1.1)rate=myRate}
+store.set("pdfaudio_rate",rate);store.set("pdfaudio_pitch",pitch);
+$("rate").value=String(rate);if(!$("rate").value)$("rate").value="0.9";
+$("pitch").value=String(pitch);pitchLabel();drawVoices();
+document.querySelectorAll("[data-preset]").forEach(b=>
+b.classList.toggle("on",b.dataset.preset===name));
+if(!quiet)toast(L().presetToast)}
+document.querySelectorAll("[data-preset]").forEach(b=>
+b.onclick=()=>applyPreset(b.dataset.preset));
+$("pitch").value=String(clampPitch(store.get("pdfaudio_pitch",1)));
+$("pitch").oninput=e=>{store.set("pdfaudio_pitch",clampPitch(e.target.value));pitchLabel()};
+$("voiceSel").onchange=e=>{if(e.target.value)chooseVoice(e.target.value);
+else{store.set("pdfaudio_voice_bn","");store.set("pdfaudio_voice_en","");drawVoices()}};
+$("voiceTest").onclick=()=>testVoice($("voiceSel").value||"");
+
+let recState={recording:false,rec:null,stream:null,chunks:[],started:0,timer:null,url:"",saved:null};
+function voiceDb(){return new Promise((res,rej)=>{try{
+const r=indexedDB.open("pdfaudio-myvoice",1);
+r.onupgradeneeded=()=>{r.result.createObjectStore("samples")};
+r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function recLoad(){try{const db=await voiceDb();
+const v=await new Promise((res,rej)=>{
+const rq=db.transaction("samples").objectStore("samples").get("myvoice");
+rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error)});
+recState.saved=v&&v.blob?v:null}catch(e){recState.saved=null}
+recStatusDraw()}
+function recStatusDraw(){
+const st=$("recStatus");if(!st)return;
+if(recState.recording)return;
+const has=!!recState.saved;
+$("recPlayBtn").hidden=!has;$("recDelBtn").hidden=!has;
+if(has&&recState.saved.blob){
+if(recState.url)URL.revokeObjectURL(recState.url);
+recState.url=URL.createObjectURL(recState.saved.blob);
+$("myVoiceAudio").src=recState.url;
+const d=recState.saved.duration?num(Math.round(recState.saved.duration))+(LANG==="bn"?" সেকেন্ড":" sec"):"";
+st.textContent=L().recSaved(d)}
+else{$("myVoiceAudio").hidden=true;st.textContent=L().recIdle}}
+$("recPlayBtn").onclick=()=>{const a=$("myVoiceAudio");
+a.hidden=false;try{a.play()}catch(e){}};
+$("recDelBtn").onclick=async()=>{
+if(!confirm(L().recConfirmDel))return;
+try{const db=await voiceDb();
+db.transaction("samples","readwrite").objectStore("samples").delete("myvoice")}catch(e){}
+recState.saved=null;store.set("pdfaudio_my_f0",0);store.set("pdfaudio_my_rate",0);
+recStatusDraw();toast(L().recDeleted)};
+async function analyzeRecording(blob,duration){
+/* কণ্ঠের ভারী-চিকন (মূল সুর) ও বলার গতি মাপা, কাছাকাছি ধরন সাজাতে */
+try{
+const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+const ctx=new AC();const buf=await ctx.decodeAudioData(await blob.arrayBuffer());
+const ch=buf.getChannelData(0),sr=buf.sampleRate;
+const frame=Math.floor(sr*0.04),f0s=[];
+for(let start=0;start+frame<ch.length&&f0s.length<120;start+=frame*2){
+let rms=0;for(let i=0;i<frame;i+=4)rms+=ch[start+i]*ch[start+i];
+if(Math.sqrt(rms/(frame/4))<0.02)continue;
+let bestLag=0,bestVal=0;
+const minLag=Math.floor(sr/300),maxLag=Math.floor(sr/60);
+for(let lag=minLag;lag<=maxLag;lag++){let sum=0;
+for(let i=0;i<frame-lag;i+=2)sum+=ch[start+i]*ch[start+i+lag];
+if(sum>bestVal){bestVal=sum;bestLag=lag}}
+if(bestLag)f0s.push(sr/bestLag)}
+try{ctx.close()}catch(e){}
+if(f0s.length>=5){f0s.sort((a,b)=>a-b);
+store.set("pdfaudio_my_f0",Math.round(f0s[Math.floor(f0s.length/2)]))}
+const words=64; /* রেকর্ডের লেখাটায় প্রায় ৬৪ শব্দ */
+if(duration>8){const wpm=words/(duration/60);
+store.set("pdfaudio_my_rate",Math.min(1.05,Math.max(0.8,Math.round(wpm/150*100)/100)))}
+}catch(e){}}
+$("recBtn").onclick=async()=>{
+if(recState.recording){try{recState.rec.stop()}catch(e){}return}
+if(!navigator.mediaDevices||!window.MediaRecorder){toast(L().recFail);return}
+let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+catch(e){toast(L().recFail);return}
+recState.stream=stream;recState.chunks=[];recState.started=Date.now();
+let rec;try{rec=new MediaRecorder(stream)}catch(e){
+stream.getTracks().forEach(t=>t.stop());toast(L().recFail);return}
+recState.rec=rec;recState.recording=true;
+document.body.classList.add("recording");
+$("recBtn").textContent=L().recStop;
+const tick=()=>{const sec=Math.floor((Date.now()-recState.started)/1000);
+$("recStatus").textContent=L().recRecording(num(sec));
+if(sec>=60&&recState.recording)try{rec.stop()}catch(e){}};
+tick();recState.timer=setInterval(tick,500);
+rec.ondataavailable=e=>{if(e.data&&e.data.size)recState.chunks.push(e.data)};
+rec.onstop=async()=>{
+clearInterval(recState.timer);recState.recording=false;
+document.body.classList.remove("recording");
+$("recBtn").textContent=L().recBtn;
+try{stream.getTracks().forEach(t=>t.stop())}catch(e){}
+const duration=(Date.now()-recState.started)/1000;
+const blob=new Blob(recState.chunks,{type:rec.mimeType||"audio/webm"});
+if(!blob.size||duration<2){toast(L().recFail);recStatusDraw();return}
+recState.saved={blob:blob,ts:Date.now(),duration:duration};
+try{const db=await voiceDb();
+db.transaction("samples","readwrite").objectStore("samples")
+.put(recState.saved,"myvoice")}catch(e){}
+await analyzeRecording(blob,duration);
+applyPreset("deep",true);
+recStatusDraw();toast(L().recDone)};
+try{rec.start()}catch(e){recState.recording=false;
+document.body.classList.remove("recording");toast(L().recFail)}};
+recLoad();
+
 applyLang();
 </script>
 </body>
