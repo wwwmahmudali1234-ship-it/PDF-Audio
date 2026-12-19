@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PDF অডিও — যেকোনো PDF অডিওতে শুনুন · Zenovia World</title>
+<meta name="description" content="PDF অডিও — যেকোনো PDF অডিওতে শুনুন। অনলাইন ও অফলাইন দুটোতেই চলবে। Zenovia World">
+<meta name="theme-color" content="#06181b">
+<meta property="og:title" content="PDF অডিও — যেকোনো PDF অডিওতে শুনুন">
+<meta property="og:description" content="যেকোনো PDF বেছে নিন, পুরোটা বাংলায় অডিওতে শুনুন। Zenovia World">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+:root{
+--bg:#06181b;--ink:#f2f8f4;--muted:#b9cec6;--gold:#f2c96b;--gold2:#d9a441;
+--teal:#14b8a6;--teal2:#0e7c74;--line:rgba(255,255,255,.14);
+--card:rgba(255,255,255,.065);--shadow:0 22px 50px rgba(0,0,0,.38);
+--r:26px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Hind Siliguri","Noto Sans Bengali","Noto Serif Bengali",system-ui,-apple-system,sans-serif;
+color:var(--ink);min-height:100vh;line-height:1.55;
+padding:22px 16px calc(158px + env(safe-area-inset-bottom,0px));
+background:
+radial-gradient(760px 460px at 88% -8%,rgba(242,201,107,.30),transparent 62%),
+radial-gradient(820px 620px at -14% 16%,rgba(20,184,166,.34),transparent 62%),
+radial-gradient(640px 520px at 108% 78%,rgba(217,164,65,.16),transparent 60%),
+radial-gradient(560px 480px at -8% 96%,rgba(14,124,116,.28),transparent 62%),
+linear-gradient(165deg,#082227 0%,var(--bg) 52%,#041114 100%);
+background-attachment:fixed}
+.wrap{max-width:720px;margin:auto}
+/* ---------- header ---------- */
+header{display:flex;gap:16px;align-items:center;margin:6px 2px 20px}
+.logo{width:66px;height:66px;flex:0 0 auto;border-radius:21px;display:grid;place-items:center;
+background:linear-gradient(145deg,#17c3ae,#0e7c74 52%,#b9832f 130%);
+box-shadow:0 16px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.35)}
+.logo svg{width:40px;height:40px}
+h1{margin:0;font-size:34px;line-height:1.12;letter-spacing:.2px;font-weight:800}
+h1 .grad{background:linear-gradient(92deg,#ffe3a1,var(--gold) 45%,#7fe3d2);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:4px 0 0;color:var(--muted);font-size:15px}
+.sub b{color:var(--gold);font-weight:700}
+.langToggle{margin-left:auto;display:flex;flex:0 0 auto;background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:3px;gap:2px}
+.langToggle button{border:0;background:transparent;color:var(--muted);font-family:inherit;
+font-weight:800;font-size:13.5px;padding:7px 13px;border-radius:99px;cursor:pointer;transition:.15s}
+.langToggle button.on{background:linear-gradient(135deg,#ffd98a,var(--gold));color:#2a1c04}
+@media (max-width:480px){.langToggle button{padding:6px 10px;font-size:12.5px}header{gap:11px}}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 2px 2px}
+.pill{font-size:12.5px;font-weight:700;color:#d8efe6;background:rgba(20,184,166,.14);
+border:1px solid rgba(20,184,166,.35);padding:5px 12px;border-radius:99px}
+.pill.gold{color:#ffe3a1;background:rgba(242,201,107,.12);border-color:rgba(242,201,107,.4)}
+/* ---------- cards ---------- */
+.card{position:relative;background:var(--card);border:1px solid var(--line);
+border-radius:var(--r);padding:22px;box-shadow:var(--shadow);
+backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);margin:16px 0;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:1px;
+background:linear-gradient(90deg,transparent,rgba(242,201,107,.55),rgba(20,184,166,.55),transparent)}
+h2{font-size:19px;margin:2px 0 10px;display:flex;align-items:center;gap:9px}
+h2::before{content:"";width:9px;height:22px;border-radius:5px;flex:0 0 auto;
+background:linear-gradient(180deg,var(--gold),var(--teal))}
+.note{font-size:13.5px;color:var(--muted);line-height:1.7;margin:10px 0 0}
+.note b{color:#ffe3a1}
+/* ---------- drop / empty state ---------- */
+.drop{border:2px dashed rgba(242,201,107,.42);border-radius:22px;padding:30px 20px 26px;
+text-align:center;transition:border-color .2s,background .2s,transform .2s;
+background:linear-gradient(180deg,rgba(20,184,166,.07),rgba(242,201,107,.05))}
+.drop.over{border-color:var(--gold);background:rgba(242,201,107,.13);transform:scale(1.01)}
+.art{width:168px;max-width:62vw;margin:0 auto 6px;display:block;
+filter:drop-shadow(0 14px 26px rgba(0,0,0,.4))}
+.drop b{font-size:22px;display:block;margin:10px 0 4px}
+.drop .lead{color:var(--muted);font-size:14.5px;line-height:1.7;margin:0 auto 18px;max-width:480px}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+background:linear-gradient(135deg,#17c3ae,var(--teal2));color:#fff;border:0;border-radius:17px;
+padding:14px 24px;font-weight:800;font-size:17px;cursor:pointer;font-family:inherit;
+box-shadow:0 12px 28px rgba(10,90,82,.45),inset 0 1px 0 rgba(255,255,255,.3);
+transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{
+outline:3px solid rgba(242,201,107,.75);outline-offset:2px}
+.btn.gold{background:linear-gradient(135deg,#ffd98a,var(--gold) 45%,var(--gold2));
+color:#2a1c04;box-shadow:0 14px 32px rgba(190,140,40,.42),inset 0 1px 0 rgba(255,255,255,.55);
+font-size:18.5px;padding:16px 30px;border-radius:19px}
+.btn.alt{background:rgba(255,255,255,.10);box-shadow:none;border:1px solid rgba(255,255,255,.2);color:var(--ink)}
+.btn:disabled{opacity:.45}
+.btn svg{width:20px;height:20px;flex:0 0 auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 2px}
+/* ---------- player ---------- */
+#docTitle{font-size:21px;font-weight:800;word-break:break-word;line-height:1.35}
+#status{font-size:14.5px;color:var(--muted);line-height:1.7;margin-top:3px}
+.eq{display:none;gap:3.5px;align-items:flex-end;height:18px;margin:12px 0 2px}
+body.playing .eq{display:flex}
+.eq i{width:5px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--teal));
+animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(1){height:40%}.eq i:nth-child(2){height:85%;animation-delay:.15s}
+.eq i:nth-child(3){height:60%;animation-delay:.3s}.eq i:nth-child(4){height:95%;animation-delay:.45s}
+.eq i:nth-child(5){height:50%;animation-delay:.6s}.eq i:nth-child(6){height:75%;animation-delay:.75s}
+.eq i:nth-child(7){height:45%;animation-delay:.9s}
+@keyframes eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.prog{height:10px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.prog i{display:block;height:100%;width:0;border-radius:99px;
+background:linear-gradient(90deg,var(--teal),#7fe3d2 55%,var(--gold));transition:width .35s}
+.controls{display:flex;gap:14px;align-items:center;justify-content:center;margin:20px 0 8px;flex-wrap:wrap}
+.playBtn{width:92px;height:92px;border-radius:50%;font-size:36px;padding:0;
+box-shadow:0 18px 40px rgba(10,90,82,.55),0 0 0 8px rgba(20,184,166,.16),inset 0 1px 0 rgba(255,255,255,.35)}
+.roundBtn{width:60px;height:60px;border-radius:50%;font-size:21px;padding:0}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin:16px 0 4px}
+.field{background:rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.10);border-radius:17px;padding:11px 13px}
+.field label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.4px;color:var(--gold);margin-bottom:7px}
+.field .inline{display:flex;gap:8px;align-items:center}
+select,input[type=number]{background:rgba(255,255,255,.12);color:#fff;flex:1;min-width:0;
+border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 12px;font-size:15px;font-family:inherit}
+select option{color:#111}
+#pageText{white-space:pre-wrap;line-height:1.95;font-size:16.5px;max-height:320px;overflow:auto;
+background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.09);
+border-radius:18px;padding:16px 18px;scrollbar-width:thin}
+/* ---------- recent ---------- */
+.recentItem{display:flex;gap:12px;align-items:center;padding:13px 12px;margin:8px 0;
+background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:17px;
+transition:background .15s,border-color .15s}
+.recentItem:hover{background:rgba(20,184,166,.10);border-color:rgba(20,184,166,.35)}
+.recentItem .ric{width:42px;height:42px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;
+background:linear-gradient(145deg,rgba(242,201,107,.9),rgba(217,164,65,.9));color:#2a1c04}
+.recentItem .ric svg{width:23px;height:23px}
+.recentItem .rmeta{flex:1;min-width:0}
+.recentItem b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15.5px}
+.recentItem small{color:var(--muted);font-size:12.5px}
+/* ---------- install / footer ---------- */
+#installCard .btn{margin-top:6px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin:26px 0 4px;line-height:1.8}
+footer b{color:var(--gold)}
+/* ---------- mini player ---------- */
+#mini{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;
+background:rgba(6,26,29,.96);border:1px solid rgba(242,201,107,.30);border-radius:22px;
+padding:13px 15px;box-shadow:0 22px 50px rgba(0,0,0,.55);display:none;max-width:720px;margin:auto;
+backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#mini.on{display:block}
+#mini .top{display:flex;gap:10px;align-items:center}
+#mini b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15.5px}
+#mini button{background:rgba(255,255,255,.13);color:#fff;border:0;border-radius:13px;
+padding:11px 16px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;transition:transform .15s}
+#mini button:active{transform:scale(.95)}
+#miniToggle{background:linear-gradient(135deg,#17c3ae,var(--teal2))!important;min-width:60px;
+box-shadow:0 10px 24px rgba(10,90,82,.5)}
+#miniMeta{font-size:12.5px;color:var(--muted);margin-top:6px}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);
+bottom:calc(128px + env(safe-area-inset-bottom,0px));background:#0b2b2e;color:#fff;
+border:1px solid rgba(242,201,107,.45);padding:12px 18px;border-radius:15px;opacity:0;
+pointer-events:none;transition:.25s;z-index:30;max-width:92vw;text-align:center;font-size:14.5px;
+box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:480px){
+body{padding:16px 13px calc(158px + env(safe-area-inset-bottom,0px))}
+h1{font-size:29px}.logo{width:58px;height:58px;border-radius:18px}
+.card{padding:18px 16px;border-radius:23px}
+.btn.gold{width:100%;font-size:18px}
+.playBtn{width:84px;height:84px}}
+@media (prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 13c-3.2-2.6-7.4-3.8-12-3.8v25c4.6 0 8.8 1.2 12 3.8 3.2-2.6 7.4-3.8 12-3.8v-25c-4.6 0-8.8 1.2-12 3.8Z" fill="rgba(255,255,255,.16)"/><path d="M24 13v25"/><path d="M31.5 19.5a6 6 0 0 1 0 9" stroke="#ffe3a1"/><path d="M35.5 16a10.5 10.5 0 0 1 0 16" stroke="#ffe3a1"/></svg></div>
+<div><h1><span class="grad" id="appName">PDF অডিও</span></h1>
+<p class="sub"><span id="appSub">যেকোনো PDF অডিওতে শুনুন</span> · <b>Zenovia World</b></p></div>
+<div class="langToggle" role="group" aria-label="ভাষা / Language">
+<button id="langBn" type="button">বাংলা</button><button id="langEn" type="button">English</button></div>
+</header>
+<div class="pills" aria-hidden="true">
+<span class="pill gold" id="pill1">🎧 পুরো বই একটানা</span>
+<span class="pill" id="pill2">অনলাইন + অফলাইন</span>
+<span class="pill" id="pill3">বাংলা ভয়েস</span>
+<span class="pill" id="pill4">সম্পূর্ণ ফ্রি</span>
+</div>
+
+<div class="card">
+<div class="drop" id="drop">
+<svg class="art" viewBox="0 0 220 150" fill="none" aria-hidden="true">
+<defs><linearGradient id="gld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#d9a441"/></linearGradient>
+<linearGradient id="tel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0e7c74"/></linearGradient></defs>
+<circle cx="110" cy="72" r="62" fill="rgba(20,184,166,.13)"/>
+<circle cx="110" cy="72" r="62" stroke="rgba(242,201,107,.45)" stroke-width="1.6" stroke-dasharray="4 7"/>
+<path d="M110 52c-11-9-26-13-42-13v66c16 0 31 4 42 13 11-9 26-13 42-13V39c-16 0-31 4-42 13Z" fill="rgba(255,255,255,.10)" stroke="url(#gld)" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M110 52v66" stroke="url(#gld)" stroke-width="3"/>
+<path d="M78 58c8-.6 15 .8 21 4M78 72c8-.6 15 .8 21 4M78 86c8-.6 15 .8 21 4" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>
+<path d="M70 44a40 40 0 0 1 80 0" stroke="url(#tel)" stroke-width="6" stroke-linecap="round"/>
+<rect x="58" y="40" width="17" height="30" rx="8.5" fill="url(#tel)"/>
+<rect x="145" y="40" width="17" height="30" rx="8.5" fill="url(#tel)"/>
+<path d="M122 66a13 13 0 0 1 0 20M133 58a22 22 0 0 1 0 36" stroke="#ffe3a1" stroke-width="4" stroke-linecap="round"/>
+<circle cx="110" cy="76" r="7" fill="url(#gld)"/>
+</svg>
+<b id="dropTitle">PDF ফাইল এখানে ছেড়ে দিন</b>
+<p class="lead" id="dropLead">অথবা বোতাম চেপে ফোন থেকে PDF বেছে নিন। বই, গল্প, নোট — যেকোনো PDF একটানা অডিওতে চলবে, বই শেষ না হওয়া পর্যন্ত বা আপনি বন্ধ না করা পর্যন্ত।</p>
+<label class="btn gold"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg><span id="pickLabel">PDF বেছে শুনুন</span><input id="fileIn" type="file" accept="application/pdf,.pdf" hidden></label>
+<p class="note" id="dropNote">স্ক্যান করা/ছবির PDF-তে লেখা না থাকলে অডিও পড়া যাবে না — সেটা সঙ্গে সঙ্গে জানিয়ে দেওয়া হবে। <b>অনলাইন ও অফলাইন দুটোতেই চলবে:</b> প্রথমবার ইন্টারনেটে খুললেই অ্যাপ ফোনে সেভ হয়ে যাবে, তারপর ইন্টারনেট ছাড়াও PDF শোনা যাবে। বাংলা ভয়েস ফোনের ওপর নির্ভর করে। স্ক্রিন বন্ধ বা অ্যাপ পেছনে গেলে ব্রাউজার অডিও থামাতে পারে।</p>
+</div>
+</div>
+
+<div class="card" id="playerCard" hidden>
+<div id="docTitle">PDF</div>
+<div id="status" role="status">তৈরি হচ্ছে…</div>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="prog"><i id="progBar"></i></div>
+<div class="controls">
+<button class="btn alt roundBtn" id="prevPage" aria-label="আগের পৃষ্ঠা">⏮</button>
+<button class="btn playBtn" id="playBtn" aria-label="চালান বা থামান">▶</button>
+<button class="btn alt roundBtn" id="nextPage" aria-label="পরের পৃষ্ঠা">⏭</button>
+<button class="btn alt" id="stopBtn">বন্ধ</button>
+</div>
+<div class="settings">
+<div class="field"><label for="rate" id="lblRate">গতি</label>
+<select id="rate"><option value="0.75">০.৭৫×</option><option value="1" selected>১×</option><option value="1.25">১.২৫×</option><option value="1.5">১.৫×</option></select></div>
+<div class="field"><label for="sleep" id="lblSleep">ঘুমের টাইমার</label>
+<select id="sleep"><option value="0">বন্ধ</option><option value="15">১৫ মি.</option><option value="30">৩০ মি.</option><option value="60">৬০ মি.</option></select></div>
+<div class="field"><label for="jump" id="lblJump">পৃষ্ঠায় যান</label>
+<div class="inline"><input type="number" id="jump" min="1" aria-label="পৃষ্ঠা নম্বর">
+<button class="btn alt" id="jumpBtn" style="padding:10px 16px;font-size:15px">যান</button></div></div>
+<div class="field"><label id="lblRestart">আবার শুরু</label>
+<button class="btn alt" id="restartBtn" style="padding:10px 16px;font-size:15px;width:100%">শুরু থেকে</button></div>
+</div>
+<h2 id="pageTextHeading">এই পৃষ্ঠার লেখা</h2>
+<div id="pageText">—</div>
+</div>
+
+<div class="card" id="installCard" hidden><h2 id="installHeading">ফোনে অ্যাপ হিসেবে রাখুন</h2><p class="note" id="installNote">ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।</p><button class="btn" id="installBtn">📲 অ্যাপ ইনস্টল করুন</button></div>
+<div class="card" id="recentCard" hidden>
+<h2 id="recentHeading">আগে শোনা PDF</h2>
+<div id="recentList"></div>
+<p class="note" id="recentNote">নিরাপত্তার জন্য ব্রাউজার ফাইল মনে রাখতে পারে না — আবার শুনতে একই PDF আবার বেছে নিন, আগের জায়গা থেকেই শুরু হবে।</p>
+</div>
+<footer><b id="footName">PDF অডিও</b> · <span id="footSub">যেকোনো PDF অডিওতে শুনুন</span><br>Zenovia World — Read · Learn · Grow</footer>
+</div>
+
+<div id="mini" aria-label="অডিও প্লেয়ার">
+<div class="top"><button id="miniToggle" aria-label="চালান বা থামান">❚❚</button><b id="miniTitle">PDF</b>
+<button id="miniStop" aria-label="বন্ধ করুন">বন্ধ</button></div>
+<div class="prog" style="margin:9px 0 2px"><i id="miniBar"></i></div>
+<div id="miniMeta" role="status"></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let toastH;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastH);toastH=setTimeout(()=>t.classList.remove("show"),3200)}
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+
+/* ---------- ভাষা / Language ---------- */
+const I18N={
+bn:{title:"PDF অডিও — যেকোনো PDF অডিওতে শুনুন · Zenovia World",appName:"PDF অডিও",appSub:"যেকোনো PDF অডিওতে শুনুন",
+pill1:"🎧 পুরো বই একটানা",pill2:"অনলাইন + অফলাইন",pill3:"বাংলা + English ভয়েস",pill4:"সম্পূর্ণ ফ্রি",
+dropTitle:"PDF ফাইল এখানে ছেড়ে দিন",
+dropLead:"অথবা বোতাম চেপে ফোন থেকে PDF বেছে নিন। বই, গল্প, নোট — যেকোনো PDF একটানা অডিওতে চলবে, বই শেষ না হওয়া পর্যন্ত বা আপনি বন্ধ না করা পর্যন্ত।",
+pickLabel:"PDF বেছে শুনুন",
+dropNote:'স্ক্যান করা/ছবির PDF-তে লেখা না থাকলে অডিও পড়া যাবে না — সেটা সঙ্গে সঙ্গে জানিয়ে দেওয়া হবে। <b>অনলাইন ও অফলাইন দুটোতেই চলবে:</b> প্রথমবার ইন্টারনেটে খুললেই অ্যাপ ফোনে সেভ হয়ে যাবে, তারপর ইন্টারনেট ছাড়াও PDF শোনা যাবে। বাংলা ও English ভয়েস ফোনের ওপর নির্ভর করে। স্ক্রিন বন্ধ বা অ্যাপ পেছনে গেলে ব্রাউজার অডিও থামাতে পারে।',
+prevPage:"আগের পৃষ্ঠা",nextPage:"পরের পৃষ্ঠা",playPause:"চালান বা থামান",stop:"বন্ধ",
+lblRate:"গতি",lblSleep:"ঘুমের টাইমার",lblJump:"পৃষ্ঠায় যান",lblRestart:"আবার শুরু",
+sleepOff:"বন্ধ",min:"মি.",jump:"যান",jumpAria:"পৃষ্ঠা নম্বর",restart:"শুরু থেকে",
+pageTextHeading:"এই পৃষ্ঠার লেখা",installHeading:"ফোনে অ্যাপ হিসেবে রাখুন",
+installNote:"ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।",installBtn:"📲 অ্যাপ ইনস্টল করুন",
+recentHeading:"আগে শোনা PDF",
+recentNote:"নিরাপত্তার জন্য ব্রাউজার ফাইল মনে রাখতে পারে না — আবার শুনতে একই PDF আবার বেছে নিন, আগের জায়গা থেকেই শুরু হবে।",
+miniAria:"অডিও প্লেয়ার",preparing:"তৈরি হচ্ছে…",
+meta:(p,t,pc)=>"পৃষ্ঠা "+p+" / "+t+" · "+pc+"%",
+stPaused:"থামানো আছে · ",stPlaying:"শোনা হচ্ছে · ",stReady:"তৈরি · ",
+miniPaused:"থামানো · ",miniPlaying:"শোনা হচ্ছে · ",
+finished:"PDF শোনা শেষ হয়েছে 🎧",finishedShort:"শোনা শেষ হয়েছে",
+noVoiceBn:"ফোনে বাংলা ভয়েস পাওয়া যায়নি — তবু চেষ্টা করা হচ্ছে, উচ্চারণ ঠিক নাও হতে পারে",
+noVoiceEn:"ফোনে English ভয়েস পাওয়া যায়নি — তবু চেষ্টা করা হচ্ছে, উচ্চারণ ঠিক নাও হতে পারে",
+noTts:"এই ব্রাউজারে অডিও শোনার সুবিধা নেই",cantPlay:"এই ফোনে অডিও শোনা যাচ্ছে না",
+noTextPage:"(এই পৃষ্ঠায় লেখা নেই)",noTextFound:"(লেখা পাওয়া যায়নি)",
+noTextToast:"এই PDF-তে লেখা নেই — স্ক্যান করা/ছবির PDF হলে অডিও পড়া যাবে না",
+noTextStatus:"এই PDF-তে পড়ার মতো লেখা নেই (স্ক্যান করা/ছবির PDF হতে পারে)। লেখা থাকা PDF বেছে নিন।",
+readFail:"PDF-এর লেখা পড়া যায়নি",onlyPdf:"শুধু PDF ফাইল বেছে নিন",
+readerFail:"PDF রিডার লোড হয়নি, ইন্টারনেট চালু করে আবার চেষ্টা করুন",
+opening:"PDF খোলা হচ্ছে…",openFail:"এই PDF খোলা যায়নি — ফাইলটা ঠিক আছে কিনা দেখুন",
+openFailStatus:"এই PDF খোলা যায়নি।",
+scanning:(p,t)=>"PDF-তে লেখা খোঁজা হচ্ছে… পৃষ্ঠা "+p+" / "+t,
+resume:(p)=>"আগের জায়গা, পৃষ্ঠা "+p+" থেকে শুরু হচ্ছে",
+starting:(t)=>"শোনা শুরু হচ্ছে · মোট "+t+" পৃষ্ঠা",
+goto:(p,t)=>"পৃষ্ঠা "+p+" / "+t,
+stopped:"অডিও বন্ধ — জায়গা সেভ আছে, ▶ চাপলে সেখান থেকেই চলবে",
+rateNext:"গতি পরের বাক্য থেকে বদলাবে",
+sleepToast:(m)=>m+" মিনিট পর অডিও বন্ধ হবে",sleepDone:"ঘুমের টাইমারে অডিও বন্ধ হয়েছে",
+backStopped:"অডিও বন্ধ করা হয়েছে — জায়গা সেভ আছে",
+recentMeta:(p,t,pc)=>"পৃষ্ঠা "+p+"/"+t+" · "+pc+"% শোনা হয়েছে",
+repick:"আবার শুনুন",repickToast:"একই PDF ফাইলটা আবার বেছে নিন"},
+en:{title:"PDF Audio — Listen to any PDF · Zenovia World",appName:"PDF Audio",appSub:"Listen to any PDF as audio",
+pill1:"🎧 Whole book, non-stop",pill2:"Online + Offline",pill3:"Bengali + English voice",pill4:"Completely free",
+dropTitle:"Drop your PDF file here",
+dropLead:"Or tap the button to pick a PDF from your phone. Books, stories, notes — any PDF plays as continuous audio until the book ends or you stop it.",
+pickLabel:"Pick a PDF & listen",
+dropNote:'Scanned/image PDFs with no text cannot be read aloud — you will be told right away. <b>Works online and offline:</b> open it once with internet and the app saves on your phone, then listen without internet too. Bengali and English voices depend on your phone. The browser may pause audio when the screen is off or the app is in the background.',
+prevPage:"Previous page",nextPage:"Next page",playPause:"Play or pause",stop:"Stop",
+lblRate:"Speed",lblSleep:"Sleep timer",lblJump:"Go to page",lblRestart:"Restart",
+sleepOff:"Off",min:"min",jump:"Go",jumpAria:"Page number",restart:"From start",
+pageTextHeading:"Text on this page",installHeading:"Keep it as an app on your phone",
+installNote:"Install it to open from your home screen, even offline.",installBtn:"📲 Install app",
+recentHeading:"Recently listened PDFs",
+recentNote:"For security the browser cannot remember files — pick the same PDF again to continue from where you left off.",
+miniAria:"Audio player",preparing:"Preparing…",
+meta:(p,t,pc)=>"Page "+p+" / "+t+" · "+pc+"%",
+stPaused:"Paused · ",stPlaying:"Listening · ",stReady:"Ready · ",
+miniPaused:"Paused · ",miniPlaying:"Listening · ",
+finished:"Finished listening to the PDF 🎧",finishedShort:"Finished listening",
+noVoiceBn:"No Bengali voice found on this phone — trying anyway, pronunciation may not be right",
+noVoiceEn:"No English voice found on this phone — trying anyway, pronunciation may not be right",
+noTts:"This browser has no text-to-speech",cantPlay:"Audio cannot be played on this phone",
+noTextPage:"(No text on this page)",noTextFound:"(No text found)",
+noTextToast:"No text in this PDF — scanned/image PDFs cannot be read aloud",
+noTextStatus:"This PDF has no readable text (it may be a scanned/image PDF). Please pick a PDF with text.",
+readFail:"Could not read the PDF text",onlyPdf:"Please pick a PDF file only",
+readerFail:"PDF reader did not load — turn on internet and try again",
+opening:"Opening PDF…",openFail:"This PDF could not be opened — please check the file",
+openFailStatus:"This PDF could not be opened.",
+scanning:(p,t)=>"Looking for text in the PDF… page "+p+" / "+t,
+resume:(p)=>"Resuming from page "+p,
+starting:(t)=>"Starting · "+t+" pages in total",
+goto:(p,t)=>"Page "+p+" / "+t,
+stopped:"Audio stopped — position saved, tap ▶ to continue from there",
+rateNext:"Speed will change from the next sentence",
+sleepToast:(m)=>"Audio will stop after "+m+" minutes",sleepDone:"Audio stopped by the sleep timer",
+backStopped:"Audio stopped — position saved",
+recentMeta:(p,t,pc)=>"Page "+p+"/"+t+" · "+pc+"% listened",
+repick:"Listen again",repickToast:"Pick the same PDF file again"}};
+let LANG=store.get("pdfaudio_lang","bn")==="en"?"en":"bn";
+const L=()=>I18N[LANG];
+const BN_DIG="০১২৩৪৫৬৭৮৯";
+const num=n=>LANG==="bn"?String(n).replace(/\d/g,d=>BN_DIG[d]):String(n);
+function applyLang(){
+const d=L();document.documentElement.lang=LANG;document.title=d.title;
+$("appName").textContent=d.appName;$("appSub").textContent=d.appSub;
+$("footName").textContent=d.appName;$("footSub").textContent=d.appSub;
+["pill1","pill2","pill3","pill4","dropTitle","dropLead","pickLabel",
+"lblRate","lblSleep","lblJump","lblRestart","pageTextHeading",
+"installHeading","installNote","installBtn","recentHeading","recentNote"]
+.forEach(id=>{$(id).textContent=d[id]});
+$("dropNote").innerHTML=d.dropNote;
+$("prevPage").setAttribute("aria-label",d.prevPage);
+$("nextPage").setAttribute("aria-label",d.nextPage);
+$("playBtn").setAttribute("aria-label",d.playPause);
+$("miniToggle").setAttribute("aria-label",d.playPause);
+$("stopBtn").textContent=d.stop;$("miniStop").textContent=d.stop;
+$("miniStop").setAttribute("aria-label",d.stop);
+$("jump").setAttribute("aria-label",d.jumpAria);
+$("jumpBtn").textContent=d.jump;$("restartBtn").textContent=d.restart;
+$("mini").setAttribute("aria-label",d.miniAria);
+[...$("rate").options].forEach(o=>{o.textContent=num(o.value.replace(".",LANG==="bn"?".":"."))+"×"});
+[...$("sleep").options].forEach(o=>{o.textContent=+o.value===0?d.sleepOff:num(o.value)+" "+d.min});
+$("langBn").classList.toggle("on",LANG==="bn");
+$("langEn").classList.toggle("on",LANG==="en");
+if(!S.doc)$("status").textContent=d.preparing;
+drawRecent();ui()}
+function setLang(l){LANG=l==="en"?"en":"bn";store.set("pdfaudio_lang",LANG);applyLang()}
+$("langBn").onclick=()=>setLang("bn");$("langEn").onclick=()=>setLang("en");
+
+/* বাংলা লেখা পরিষ্কার করা */
+function cleanPdfText(raw){
+let t=String(raw||"").replace(/\u00ad/g,"");
+t=t.split("\n").map(line=>{if(/\bPage\s*\d+\s*(?:of|\/)\s*\d+/i.test(line))
+return line.trim().length<90?" ":line.replace(/\s*[^।.!?…]{0,70}\bPage\s*\d+\s*(?:of|\/)\s*\d+.*$/i,"");return line}).join("\n");
+t=t.replace(/^\s*(?:পৃষ্ঠা|Page)\s*[-–—]?\s*[\d০-৯]+\s*(?:[-–—]\s*[\d০-৯]+)?\s*$/gim," ");
+t=t.replace(/^\s*[-–—]?\s*[\d০-৯]{1,4}\s*[-–—]?\s*$/gm," ");
+const fix={"মুহূ র্ত":"মুহূর্ত","নতু ন":"নতুন","অনুভূ তি":"অনুভূতি","নির্জ নতা":"নির্জনতা","অদ্ভু ত":"অদ্ভুত","ফু রানো":"ফুরানো","আমােদর":"আমাদের","জীবেনর":"জীবনের","তােদর":"তাদের","যােদর":"যাদের","এেদর":"এদের","ওেদর":"ওদের","সতর্ক তা":"সতর্কতা","ক্ষু ধা":"ক্ষুধা","তু চ্ছ":"তুচ্ছ","পড়ু ন":"পড়ুন"};
+for(const k in fix)t=t.split(k).join(fix[k]);
+for(let n=0;n<3;n++){
+t=t.replace(/([\u0980-\u09FF])\s+([\u0981-\u0983\u09BC\u09BE-\u09CD\u09D7])/g,"$1$2");
+t=t.replace(/\u09CD\s+/g,"\u09CD");
+t=t.replace(/(\S)\s+([\u0995-\u09B9]\u09CD)/g,"$1$2");
+t=t.replace(/\s+([\u0982\u0983\u0981])/g,"$1");}
+t=t.replace(/\s+(টা|টি|গুলো|গুলি|খানা)(?=[\s।,.!?…]|$)/g,"$1");
+t=t.replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n");
+return t.trim()}
+function splitSentences(text){const out=[];
+String(text||"").replace(/\s+/g," ").split(/(?<=[।.!?…])\s+/).forEach(part=>{
+let t=part.trim();while(t.length>180){let cut=t.lastIndexOf(" ",180);if(cut<60)cut=180;
+out.push(t.slice(0,cut).trim());t=t.slice(cut).trim()}if(t)out.push(t)});
+return out.filter(Boolean)}
+
+/* প্লেয়ার অবস্থা */
+let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false};
+function fileKeyOf(f){return f.name+"|"+f.size}
+function posAll(){return store.get("pdfaudio_pos",{})}
+function savedPos(key){const p=posAll()[key];return p&&p.percent>0&&p.percent<98?p:null}
+function pct(){return S.total?Math.min(100,((S.page-1)+(S.chunks.length?S.i/S.chunks.length:0))/S.total*100):0}
+function savePos(){if(!S.fileKey||!S.total)return;const all=posAll();
+all[S.fileKey]={page:S.page,total:S.total,percent:Math.round(pct()),title:S.title,updated:Date.now()};
+store.set("pdfaudio_pos",all);drawRecent()}
+function clearPos(){const all=posAll();delete all[S.fileKey];store.set("pdfaudio_pos",all)}
+function meta(){return L().meta(num(S.page),num(S.total),num(Math.round(pct())))}
+function ui(){
+document.body.classList.toggle("playing",!!S.doc&&S.on&&!S.paused);
+$("playerCard").hidden=!S.doc;
+$("mini").classList.toggle("on",!!S.doc&&S.on);
+if(S.doc){$("docTitle").textContent=S.title;$("miniTitle").textContent=S.title;
+$("status").textContent=(S.on?(S.paused?L().stPaused:L().stPlaying):L().stReady)+meta();
+$("miniMeta").textContent=(S.paused?L().miniPaused:L().miniPlaying)+meta();
+$("progBar").style.width=pct()+"%";$("miniBar").style.width=pct()+"%";
+$("jump").max=S.total;$("jump").placeholder=S.page}
+$("playBtn").textContent=S.on&&!S.paused?"❚❚":"▶";
+$("miniToggle").textContent=S.paused?"▶":"❚❚"}
+function detectLang(text){const bn=(String(text||"").match(/[\u0980-\u09FF]/g)||[]).length;
+const en=(String(text||"").match(/[A-Za-z]/g)||[]).length;
+if(!bn&&!en)return LANG;return bn>=en?"bn":"en"}
+function pickVoice(lang){try{const vs=speechSynthesis.getVoices()||[];
+return vs.find(v=>new RegExp("^"+lang+"[-_]","i").test(v.lang))||
+vs.find(v=>v.lang&&v.lang.toLowerCase()===lang)||null}catch(e){return null}}
+async function wakeOn(){try{if(navigator.wakeLock&&!S.wake)S.wake=await navigator.wakeLock.request("screen")}catch(e){}}
+function wakeOff(){try{if(S.wake)S.wake.release()}catch(e){}S.wake=null}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.on&&!S.paused)wakeOn()});
+function stopAudio(finished){savePos();S.gen++;S.on=false;S.paused=false;
+clearTimeout(S.sleepH);S.sleepH=null;clearInterval(S.keepH);S.keepH=null;wakeOff();
+try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+if(finished)clearPos();ui()}
+function speakNext(gen){if(gen!==S.gen||!S.on)return;
+if(S.i>=S.chunks.length){
+if(S.page<S.total){S.page++;savePos();setTimeout(()=>{if(gen===S.gen&&S.on)speakPage(gen)},300);return}
+stopAudio(true);toast(L().finished);return}
+savePos();ui();
+const u=new SpeechSynthesisUtterance(S.chunks[S.i]);
+const cl=detectLang(S.chunks[S.i]);const v=pickVoice(cl);
+if(v){u.voice=v;u.lang=v.lang}else{u.lang=cl==="bn"?"bn-BD":"en-US";
+if(!S.warned[cl]){S.warned[cl]=true;toast(cl==="bn"?L().noVoiceBn:L().noVoiceEn)}}
+u.rate=+$("rate").value||1;
+let done=false;const adv=()=>{if(done||gen!==S.gen||!S.on)return;done=true;S.i++;speakNext(gen)};
+u.onend=adv;u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled"))return;adv()};
+try{speechSynthesis.speak(u)}catch(e){stopAudio();toast(L().cantPlay)}}
+async function pageText(pn){const pg=await S.doc.getPage(pn);const tc=await pg.getTextContent();
+return cleanPdfText(tc.items.map(it=>it.str+(it.hasEOL?"\n":" ")).join(""))}
+async function speakPage(gen){try{const text=await pageText(S.page);
+if(gen!==S.gen||!S.on)return;
+$("pageText").textContent=text||L().noTextPage;
+S.chunks=splitSentences(text);S.i=0;
+if(!S.chunks.length){
+if(S.page<S.total){S.page++;savePos();ui();setTimeout(()=>{if(gen===S.gen&&S.on)speakPage(gen)},120);return}
+const did=S.spoke;stopAudio(did);
+toast(did?L().finishedShort:L().noTextToast);return}
+S.spoke=true;ui();speakNext(gen)}
+catch(e){if(gen===S.gen&&S.on){stopAudio();toast(L().readFail)}}}
+function startAudio(){if(!S.doc)return;
+if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast(L().noTts);return}
+if(S.on&&!S.paused){try{speechSynthesis.pause()}catch(e){}S.paused=true;savePos();wakeOff();ui();return}
+if(S.on&&S.paused){try{speechSynthesis.resume()}catch(e){}S.paused=false;wakeOn();ui();return}
+const gen=++S.gen;S.on=true;S.paused=false;S.spoke=false;
+wakeOn();clearInterval(S.keepH);
+S.keepH=setInterval(()=>{try{if(S.on&&!S.paused&&speechSynthesis.paused)speechSynthesis.resume()}catch(e){}},10000);
+if(!S.layerPushed){try{history.pushState({pdfAudio:1},"");S.layerPushed=true}catch(e){}}
+ui();speakPage(gen)}
+function gotoPage(n){if(!S.doc)return;n=Math.max(1,Math.min(S.total,Math.round(n)||1));
+S.page=n;S.chunks=[];S.i=0;savePos();
+if(S.on){const gen=++S.gen;S.paused=false;try{speechSynthesis.cancel()}catch(e){}ui();speakPage(gen)}
+else{pageText(n).then(t=>{$("pageText").textContent=t||L().noTextPage;ui()}).catch(()=>{});ui()}
+toast(L().goto(num(n),num(S.total)))}
+async function openPdf(file){
+if(!file)return;
+if(!/\.pdf$/i.test(file.name)&&file.type!=="application/pdf"){toast(L().onlyPdf);return}
+if(!window.pdfjsLib){toast(L().readerFail);return}
+stopAudio();
+if(S.doc){try{S.doc.destroy()}catch(e){}S.doc=null}
+S.title=file.name.replace(/\.pdf$/i,"")||"PDF";S.fileKey=fileKeyOf(file);
+$("playerCard").hidden=false;$("docTitle").textContent=S.title;$("status").textContent=L().opening;
+let doc;try{doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise}
+catch(e){toast(L().openFail);$("status").textContent=L().openFailStatus;return}
+S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;
+const sv=savedPos(S.fileKey);S.page=sv&&sv.page?Math.min(Math.max(1,sv.page),S.total):1;
+/* স্ক্যান করা PDF কিনা দ্রুত পরীক্ষা */
+let hasText=false;
+try{for(let pn=1;pn<=doc.numPages;pn++){const pg=await doc.getPage(pn);const tc=await pg.getTextContent();
+if(cleanPdfText(tc.items.map(it=>it.str).join(" ")).length>80){hasText=true;break}
+if(pn%25===0)$("status").textContent=L().scanning(num(pn),num(doc.numPages))}}catch(e){}
+savePos();
+if(!hasText){ui();$("pageText").textContent=L().noTextFound;
+toast(L().noTextToast);$("status").textContent=L().noTextStatus;return}
+toast(sv?L().resume(num(S.page)):L().starting(num(S.total)));
+ui();startAudio()}
+function drawRecent(){const all=posAll();
+const items=Object.values(all).filter(x=>x&&x.title).sort((a,b)=>(b.updated||0)-(a.updated||0)).slice(0,8);
+$("recentCard").hidden=!items.length;
+$("recentList").innerHTML=items.map(x=>'<div class="recentItem"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.5-4.2-2.2-7-2.2v14c2.8 0 5.2.7 7 2.2 1.8-1.5 4.2-2.2 7-2.2v-14c-2.8 0-5.2.7-7 2.2Z"/><path d="M12 6v14"/></svg></span><span class="rmeta"><b>'+esc(x.title)+'</b><small>'+esc(L().recentMeta(num(x.page||1),num(x.total||"?"),num(x.percent||0)))+'</small></span><button class="btn alt" style="padding:9px 15px;font-size:14px" data-repick="1">'+esc(L().repick)+'</button></div>').join("");
+document.querySelectorAll("[data-repick]").forEach(b=>b.onclick=()=>{toast(L().repickToast);$("fileIn").click()})}
+$("fileIn").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";openPdf(f)});
+const drop=$("drop");
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];openPdf(f)});
+$("playBtn").onclick=startAudio;$("miniToggle").onclick=startAudio;
+$("stopBtn").onclick=()=>{stopAudio();toast(L().stopped)};
+$("miniStop").onclick=$("stopBtn").onclick;
+$("prevPage").onclick=()=>gotoPage(S.page-1);
+$("nextPage").onclick=()=>gotoPage(S.page+1);
+$("jumpBtn").onclick=()=>gotoPage(+$("jump").value);
+$("restartBtn").onclick=()=>{clearPos();gotoPage(1)};
+$("rate").value=String(store.get("pdfaudio_rate",1));if(!$("rate").value)$("rate").value="1";
+$("rate").onchange=e=>{store.set("pdfaudio_rate",+e.target.value);if(S.on&&!S.paused)toast(L().rateNext)};
+$("sleep").onchange=e=>{const min=+e.target.value;clearTimeout(S.sleepH);S.sleepH=null;
+if(min>0){S.sleepH=setTimeout(()=>{stopAudio();toast(L().sleepDone)},min*60000);
+toast(L().sleepToast(num(min)))}};
+addEventListener("popstate",()=>{S.layerPushed=false;
+if(S.on){stopAudio();toast(L().backStopped)}});
+addEventListener("pagehide",()=>{savePos();try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}});
+if(window.speechSynthesis&&speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",()=>{});
+let deferredInstall=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installCard").hidden=false});
+$("installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();
+try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;$("installCard").hidden=true};
+applyLang();
+</script>
+</body>
+</html>
