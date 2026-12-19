@@ -245,7 +245,7 @@ h1{font-size:29px}.logo{width:58px;height:58px;border-radius:18px}
 <div id="recentList"></div>
 <p class="note" id="recentNote">নিরাপত্তার জন্য ব্রাউজার ফাইল মনে রাখতে পারে না — আবার শুনতে একই PDF আবার বেছে নিন, আগের জায়গা থেকেই শুরু হবে।</p>
 </div>
-<footer><b id="footName">PDF অডিও</b> · <span id="footSub">যেকোনো PDF অডিওতে শুনুন</span><br>Zenovia World — Read · Learn · Grow</footer>
+<footer><b id="footName">PDF অডিও</b> · <span id="footSub">যেকোনো PDF অডিওতে শুনুন</span><br>Zenovia World — Read · Learn · Grow<br><span id="appVersion" style="display:inline-block;margin-top:4px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ৮</span></footer>
 </div>
 
 <div id="mini" aria-label="অডিও প্লেয়ার">
@@ -263,7 +263,26 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let toastH;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastH);toastH=setTimeout(()=>t.classList.remove("show"),3200)}
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
+/* আপডেট ব্যবস্থা: নতুন সংস্করণ এলে নিজে থেকে ধরা পড়বে ও পেজ একবার রিলোড হবে,
+   যাতে পুরনো ক্যাশে আটকে না থাকে (সংস্করণ নম্বর ফুটারে দেখা যায়) */
+if("serviceWorker" in navigator){
+const hadController=!!navigator.serviceWorker.controller;
+let swReloading=false;
+navigator.serviceWorker.addEventListener("controllerchange",()=>{
+if(!hadController||swReloading)return;
+try{if(sessionStorage.getItem("pdfaudio_sw_reloaded"))return;
+sessionStorage.setItem("pdfaudio_sw_reloaded","1")}catch(e){}
+swReloading=true;location.reload()});
+addEventListener("load",()=>{
+navigator.serviceWorker.register("service-worker.js",{updateViaCache:"none"})
+.then(reg=>{
+const check=()=>{reg.update().catch(()=>{})};
+check();
+setInterval(check,60*60*1000);
+document.addEventListener("visibilitychange",()=>{
+if(document.visibilityState==="visible")check()});
+}).catch(()=>{})});
+}
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
 set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -311,7 +330,8 @@ repick:"আবার শুনুন",repickToast:"একই PDF ফাইলট
 delete:"মুছুন",clearAll:"সব মুছুন",
 confirmDelete:(t)=>"“"+t+"” তালিকা থেকে মুছে ফেলবেন? সেভ করা জায়গাটাও মুছে যাবে।",
 confirmClear:"আগে শোনা সব PDF তালিকা থেকে মুছে ফেলবেন? সেভ করা জায়গাগুলোও মুছে যাবে।",
-deleted:"তালিকা থেকে মুছে ফেলা হয়েছে",clearedAll:"সব PDF তালিকা থেকে মুছে ফেলা হয়েছে"},
+deleted:"তালিকা থেকে মুছে ফেলা হয়েছে",clearedAll:"সব PDF তালিকা থেকে মুছে ফেলা হয়েছে",
+version:"সংস্করণ ৮"},
 en:{title:"PDF Audio — Listen to any PDF · Zenovia World",appName:"PDF Audio",appSub:"Listen to any PDF as audio",
 pill1:"🎧 Whole book, non-stop",pill2:"Online + Offline",pill3:"Bengali + English voice",pill4:"Completely free",
 dropTitle:"Drop your PDF file here",
@@ -353,7 +373,8 @@ repick:"Listen again",repickToast:"Pick the same PDF file again",
 delete:"Delete",clearAll:"Clear all",
 confirmDelete:(t)=>"Delete “"+t+"” from the list? Its saved position will also be removed.",
 confirmClear:"Delete all recently listened PDFs from the list? Their saved positions will also be removed.",
-deleted:"Removed from the list",clearedAll:"All PDFs removed from the list"}};
+deleted:"Removed from the list",clearedAll:"All PDFs removed from the list",
+version:"Version 8"}};
 let LANG=store.get("pdfaudio_lang","bn")==="en"?"en":"bn";
 const L=()=>I18N[LANG];
 const BN_DIG="০১২৩৪৫৬৭৮৯";
@@ -362,6 +383,7 @@ function applyLang(){
 const d=L();document.documentElement.lang=LANG;document.title=d.title;
 $("appName").textContent=d.appName;$("appSub").textContent=d.appSub;
 $("footName").textContent=d.appName;$("footSub").textContent=d.appSub;
+$("appVersion").textContent=d.version;
 ["pill1","pill2","pill3","pill4","dropTitle","dropLead","pickLabel",
 "lblRate","lblSleep","lblJump","lblRestart","pageTextHeading",
 "installHeading","installNote","installBtn","recentHeading","recentNote"]
