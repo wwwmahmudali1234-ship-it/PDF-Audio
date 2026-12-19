@@ -129,6 +129,15 @@ background:linear-gradient(145deg,rgba(242,201,107,.9),rgba(217,164,65,.9));colo
 .recentItem .rmeta{flex:1;min-width:0}
 .recentItem b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15.5px}
 .recentItem small{color:var(--muted);font-size:12.5px}
+.recentHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.recentHead h2{margin-bottom:2px}
+.recentActions{display:flex;gap:8px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+.recentActions .btn{padding:9px 14px;font-size:14px}
+.btn.danger{background:rgba(220,60,60,.16);box-shadow:none;border:1px solid rgba(255,130,130,.5);color:#ffd9d9}
+.btn.danger:hover{background:rgba(220,60,60,.28)}
+#clearRecent{padding:8px 14px;font-size:13.5px}
+@media (max-width:480px){.recentItem{flex-wrap:wrap}.recentItem .rmeta{flex:1 1 calc(100% - 54px)}
+.recentActions{margin-left:54px;justify-content:flex-start}}
 /* ---------- install / footer ---------- */
 #installCard .btn{margin-top:6px}
 footer{text-align:center;color:var(--muted);font-size:13px;margin:26px 0 4px;line-height:1.8}
@@ -231,7 +240,8 @@ h1{font-size:29px}.logo{width:58px;height:58px;border-radius:18px}
 
 <div class="card" id="installCard" hidden><h2 id="installHeading">ফোনে অ্যাপ হিসেবে রাখুন</h2><p class="note" id="installNote">ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।</p><button class="btn" id="installBtn">📲 অ্যাপ ইনস্টল করুন</button></div>
 <div class="card" id="recentCard" hidden>
-<h2 id="recentHeading">আগে শোনা PDF</h2>
+<div class="recentHead"><h2 id="recentHeading">আগে শোনা PDF</h2>
+<button class="btn danger" id="clearRecent" type="button">সব মুছুন</button></div>
 <div id="recentList"></div>
 <p class="note" id="recentNote">নিরাপত্তার জন্য ব্রাউজার ফাইল মনে রাখতে পারে না — আবার শুনতে একই PDF আবার বেছে নিন, আগের জায়গা থেকেই শুরু হবে।</p>
 </div>
@@ -297,7 +307,11 @@ rateNext:"গতি পরের বাক্য থেকে বদলাবে
 sleepToast:(m)=>m+" মিনিট পর অডিও বন্ধ হবে",sleepDone:"ঘুমের টাইমারে অডিও বন্ধ হয়েছে",
 backStopped:"অডিও বন্ধ করা হয়েছে — জায়গা সেভ আছে",
 recentMeta:(p,t,pc)=>"পৃষ্ঠা "+p+"/"+t+" · "+pc+"% শোনা হয়েছে",
-repick:"আবার শুনুন",repickToast:"একই PDF ফাইলটা আবার বেছে নিন"},
+repick:"আবার শুনুন",repickToast:"একই PDF ফাইলটা আবার বেছে নিন",
+delete:"মুছুন",clearAll:"সব মুছুন",
+confirmDelete:(t)=>"“"+t+"” তালিকা থেকে মুছে ফেলবেন? সেভ করা জায়গাটাও মুছে যাবে।",
+confirmClear:"আগে শোনা সব PDF তালিকা থেকে মুছে ফেলবেন? সেভ করা জায়গাগুলোও মুছে যাবে।",
+deleted:"তালিকা থেকে মুছে ফেলা হয়েছে",clearedAll:"সব PDF তালিকা থেকে মুছে ফেলা হয়েছে"},
 en:{title:"PDF Audio — Listen to any PDF · Zenovia World",appName:"PDF Audio",appSub:"Listen to any PDF as audio",
 pill1:"🎧 Whole book, non-stop",pill2:"Online + Offline",pill3:"Bengali + English voice",pill4:"Completely free",
 dropTitle:"Drop your PDF file here",
@@ -335,7 +349,11 @@ rateNext:"Speed will change from the next sentence",
 sleepToast:(m)=>"Audio will stop after "+m+" minutes",sleepDone:"Audio stopped by the sleep timer",
 backStopped:"Audio stopped — position saved",
 recentMeta:(p,t,pc)=>"Page "+p+"/"+t+" · "+pc+"% listened",
-repick:"Listen again",repickToast:"Pick the same PDF file again"}};
+repick:"Listen again",repickToast:"Pick the same PDF file again",
+delete:"Delete",clearAll:"Clear all",
+confirmDelete:(t)=>"Delete “"+t+"” from the list? Its saved position will also be removed.",
+confirmClear:"Delete all recently listened PDFs from the list? Their saved positions will also be removed.",
+deleted:"Removed from the list",clearedAll:"All PDFs removed from the list"}};
 let LANG=store.get("pdfaudio_lang","bn")==="en"?"en":"bn";
 const L=()=>I18N[LANG];
 const BN_DIG="০১২৩৪৫৬৭৮৯";
@@ -357,6 +375,7 @@ $("stopBtn").textContent=d.stop;$("miniStop").textContent=d.stop;
 $("miniStop").setAttribute("aria-label",d.stop);
 $("jump").setAttribute("aria-label",d.jumpAria);
 $("jumpBtn").textContent=d.jump;$("restartBtn").textContent=d.restart;
+$("clearRecent").textContent=d.clearAll;
 $("mini").setAttribute("aria-label",d.miniAria);
 [...$("rate").options].forEach(o=>{o.textContent=num(o.value.replace(".",LANG==="bn"?".":"."))+"×"});
 [...$("sleep").options].forEach(o=>{o.textContent=+o.value===0?d.sleepOff:num(o.value)+" "+d.min});
@@ -415,12 +434,12 @@ out.push(t.slice(0,cut).trim());t=t.slice(cut).trim()}if(t)out.push(t)});
 return out.filter(Boolean)}
 
 /* প্লেয়ার অবস্থা */
-let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false};
+let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:""};
 function fileKeyOf(f){return f.name+"|"+f.size}
 function posAll(){return store.get("pdfaudio_pos",{})}
 function savedPos(key){const p=posAll()[key];return p&&p.percent>0&&p.percent<98?p:null}
 function pct(){return S.total?Math.min(100,((S.page-1)+(S.chunks.length?S.i/S.chunks.length:0))/S.total*100):0}
-function savePos(){if(!S.fileKey||!S.total)return;const all=posAll();
+function savePos(){if(!S.fileKey||!S.total||S.fileKey===S.noSaveKey)return;const all=posAll();
 all[S.fileKey]={page:S.page,total:S.total,percent:Math.round(pct()),title:S.title,updated:Date.now()};
 store.set("pdfaudio_pos",all);drawRecent()}
 function clearPos(){const all=posAll();delete all[S.fileKey];store.set("pdfaudio_pos",all)}
@@ -505,7 +524,7 @@ const did=S.spoke;stopAudio(did);
 toast(did?L().finishedShort:L().noTextToast);return}
 S.spoke=true;ui();speakNext(gen)}
 catch(e){if(gen===S.gen&&S.on){stopAudio();toast(L().readFail)}}}
-function startAudio(){if(!S.doc)return;
+function startAudio(){if(!S.doc)return;if(S.noSaveKey===S.fileKey)S.noSaveKey="";
 if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast(L().noTts);return}
 if(S.on&&!S.paused){try{speechSynthesis.pause()}catch(e){}S.paused=true;savePos();wakeOff();silentOff();ui();return}
 if(S.on&&S.paused){try{speechSynthesis.resume()}catch(e){}S.paused=false;wakeOn();silentOn();ui();return}
@@ -516,7 +535,7 @@ if(speechSynthesis.paused)speechSynthesis.resume();
 else if(!speechSynthesis.speaking&&!speechSynthesis.pending&&S.chunks.length&&S.i<S.chunks.length)speakNext(S.gen)}catch(e){}},8000);
 if(!S.layerPushed){try{history.pushState({pdfAudio:1},"");S.layerPushed=true}catch(e){}}
 ui();speakPage(gen)}
-function gotoPage(n){if(!S.doc)return;n=Math.max(1,Math.min(S.total,Math.round(n)||1));
+function gotoPage(n){if(!S.doc)return;if(S.noSaveKey===S.fileKey)S.noSaveKey="";n=Math.max(1,Math.min(S.total,Math.round(n)||1));
 S.page=n;S.chunks=[];S.i=0;savePos();
 if(S.on){const gen=++S.gen;S.paused=false;try{speechSynthesis.cancel()}catch(e){}ui();speakPage(gen)}
 else{pageText(n).then(t=>{$("pageText").textContent=t||L().noTextPage;ui()}).catch(()=>{});ui()}
@@ -527,7 +546,7 @@ if(!/\.pdf$/i.test(file.name)&&file.type!=="application/pdf"){toast(L().onlyPdf)
 if(!window.pdfjsLib){toast(L().readerFail);return}
 stopAudio();
 if(S.doc){try{S.doc.destroy()}catch(e){}S.doc=null}
-S.title=file.name.replace(/\.pdf$/i,"")||"PDF";S.fileKey=fileKeyOf(file);
+S.title=file.name.replace(/\.pdf$/i,"")||"PDF";S.fileKey=fileKeyOf(file);S.noSaveKey="";
 $("playerCard").hidden=false;$("docTitle").textContent=S.title;$("status").textContent=L().opening;
 let doc;try{doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise}
 catch(e){toast(L().openFail);$("status").textContent=L().openFailStatus;return}
@@ -543,11 +562,24 @@ if(!hasText){ui();$("pageText").textContent=L().noTextFound;
 toast(L().noTextToast);$("status").textContent=L().noTextStatus;return}
 toast(sv?L().resume(num(S.page)):L().starting(num(S.total)));
 ui();startAudio()}
+function deleteRecent(key){const all=posAll();const item=all[key];if(!item)return;
+if(!confirm(L().confirmDelete(item.title||"PDF")))return;
+if(key===S.fileKey){if(S.on)stopAudio();S.noSaveKey=key}
+const now=posAll();delete now[key];store.set("pdfaudio_pos",now);
+drawRecent();toast(L().deleted)}
+function clearRecentAll(){const all=posAll();if(!Object.keys(all).length)return;
+if(!confirm(L().confirmClear))return;
+if(S.doc&&S.fileKey&&all[S.fileKey]){if(S.on)stopAudio();S.noSaveKey=S.fileKey}
+store.set("pdfaudio_pos",{});drawRecent();toast(L().clearedAll)}
 function drawRecent(){const all=posAll();
-const items=Object.values(all).filter(x=>x&&x.title).sort((a,b)=>(b.updated||0)-(a.updated||0)).slice(0,8);
+const items=Object.entries(all).filter(([,x])=>x&&x.title)
+.sort((a,b)=>(b[1].updated||0)-(a[1].updated||0)).slice(0,8);
 $("recentCard").hidden=!items.length;
-$("recentList").innerHTML=items.map(x=>'<div class="recentItem"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.5-4.2-2.2-7-2.2v14c2.8 0 5.2.7 7 2.2 1.8-1.5 4.2-2.2 7-2.2v-14c-2.8 0-5.2.7-7 2.2Z"/><path d="M12 6v14"/></svg></span><span class="rmeta"><b>'+esc(x.title)+'</b><small>'+esc(L().recentMeta(num(x.page||1),num(x.total||"?"),num(x.percent||0)))+'</small></span><button class="btn alt" style="padding:9px 15px;font-size:14px" data-repick="1">'+esc(L().repick)+'</button></div>').join("");
-document.querySelectorAll("[data-repick]").forEach(b=>b.onclick=()=>{toast(L().repickToast);$("fileIn").click()})}
+$("clearRecent").hidden=!items.length;
+$("recentList").innerHTML=items.map(([key,x])=>'<div class="recentItem"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.5-4.2-2.2-7-2.2v14c2.8 0 5.2.7 7 2.2 1.8-1.5 4.2-2.2 7-2.2v-14c-2.8 0-5.2.7-7 2.2Z"/><path d="M12 6v14"/></svg></span><span class="rmeta"><b>'+esc(x.title)+'</b><small>'+esc(L().recentMeta(num(x.page||1),num(x.total||"?"),num(x.percent||0)))+'</small></span><span class="recentActions"><button class="btn alt" data-repick="1">'+esc(L().repick)+'</button><button class="btn danger" data-delete="'+esc(encodeURIComponent(key))+'" aria-label="'+esc(L().delete+" "+(x.title||"PDF"))+'">'+esc(L().delete)+'</button></span></div>').join("");
+document.querySelectorAll("[data-repick]").forEach(b=>b.onclick=()=>{toast(L().repickToast);$("fileIn").click()});
+document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteRecent(decodeURIComponent(b.getAttribute("data-delete"))))}
+$("clearRecent").onclick=clearRecentAll;
 $("fileIn").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";openPdf(f)});
 const drop=$("drop");
 ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
