@@ -208,7 +208,7 @@ h1{font-size:29px}.logo{width:58px;height:58px;border-radius:18px}
 <b id="dropTitle">PDF ফাইল এখানে ছেড়ে দিন</b>
 <p class="lead" id="dropLead">অথবা বোতাম চেপে ফোন থেকে PDF বেছে নিন। বই, গল্প, নোট — যেকোনো PDF একটানা অডিওতে চলবে, বই শেষ না হওয়া পর্যন্ত বা আপনি বন্ধ না করা পর্যন্ত।</p>
 <label class="btn gold"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg><span id="pickLabel">PDF বেছে শুনুন</span><input id="fileIn" type="file" accept="application/pdf,.pdf" hidden></label>
-<p class="note" id="dropNote">স্ক্যান করা/ছবির PDF-তে লেখা না থাকলে অডিও পড়া যাবে না — সেটা সঙ্গে সঙ্গে জানিয়ে দেওয়া হবে। <b>অনলাইন ও অফলাইন দুটোতেই চলবে:</b> প্রথমবার ইন্টারনেটে খুললেই অ্যাপ ফোনে সেভ হয়ে যাবে, তারপর ইন্টারনেট ছাড়াও PDF শোনা যাবে। বাংলা ভয়েস ফোনের ওপর নির্ভর করে। অ্যাপ থেকে বেরিয়ে গেলেও অডিও চলতে থাকার চেষ্টা করবে, আপনি বন্ধ না করা পর্যন্ত; তবে কিছু ফোনে স্ক্রিন বন্ধ হলে ব্রাউজার অডিও থামিয়ে দিতে পারে।</p>
+<p class="note" id="dropNote">ভাঙা লেখা বা স্ক্যান করা PDF হলেও ছবি থেকে পড়ে (OCR) পরিষ্কার করে শোনানো হবে — প্রথমবার ইন্টারনেট লাগবে ও একটু সময় লাগবে, তারপর সেভ থাকবে। <b>অনলাইন ও অফলাইন দুটোতেই চলবে:</b> প্রথমবার ইন্টারনেটে খুললেই অ্যাপ ফোনে সেভ হয়ে যাবে, তারপর ইন্টারনেট ছাড়াও PDF শোনা যাবে। বাংলা ভয়েস ফোনের ওপর নির্ভর করে। অ্যাপ থেকে বেরিয়ে গেলেও অডিও চলতে থাকার চেষ্টা করবে, আপনি বন্ধ না করা পর্যন্ত; তবে কিছু ফোনে স্ক্রিন বন্ধ হলে ব্রাউজার অডিও থামিয়ে দিতে পারে।</p>
 </div>
 </div>
 
@@ -245,7 +245,7 @@ h1{font-size:29px}.logo{width:58px;height:58px;border-radius:18px}
 <div id="recentList"></div>
 <p class="note" id="recentNote">নিরাপত্তার জন্য ব্রাউজার ফাইল মনে রাখতে পারে না — আবার শুনতে একই PDF আবার বেছে নিন, আগের জায়গা থেকেই শুরু হবে।</p>
 </div>
-<footer><b id="footName">PDF অডিও</b> · <span id="footSub">যেকোনো PDF অডিওতে শুনুন</span><br>Zenovia World — Read · Learn · Grow<br><span id="appVersion" style="display:inline-block;margin-top:4px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ৮</span></footer>
+<footer><b id="footName">PDF অডিও</b> · <span id="footSub">যেকোনো PDF অডিওতে শুনুন</span><br>Zenovia World — Read · Learn · Grow<br><span id="appVersion" style="display:inline-block;margin-top:4px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ৯</span></footer>
 </div>
 
 <div id="mini" aria-label="অডিও প্লেয়ার">
@@ -331,13 +331,16 @@ delete:"মুছুন",clearAll:"সব মুছুন",
 confirmDelete:(t)=>"“"+t+"” তালিকা থেকে মুছে ফেলবেন? সেভ করা জায়গাটাও মুছে যাবে।",
 confirmClear:"আগে শোনা সব PDF তালিকা থেকে মুছে ফেলবেন? সেভ করা জায়গাগুলোও মুছে যাবে।",
 deleted:"তালিকা থেকে মুছে ফেলা হয়েছে",clearedAll:"সব PDF তালিকা থেকে মুছে ফেলা হয়েছে",
-version:"সংস্করণ ৮"},
+version:"সংস্করণ ৯",
+ocr:(p,pc)=>"লেখা পরিষ্কার করা হচ্ছে… পৃষ্ঠা "+p+" · "+pc+"%",
+ocrFirst:"এই PDF-এর লেখা ভাঙা — ছবি থেকে পড়ে পরিষ্কার করা হচ্ছে। প্রথমবার একটু সময় লাগবে, পরে সেভ থাকবে।",
+ocrFail:"লেখা পরিষ্কার করা যায়নি — ইন্টারনেট চালু করে আবার চেষ্টা করুন"},
 en:{title:"PDF Audio — Listen to any PDF · Zenovia World",appName:"PDF Audio",appSub:"Listen to any PDF as audio",
 pill1:"🎧 Whole book, non-stop",pill2:"Online + Offline",pill3:"Bengali + English voice",pill4:"Completely free",
 dropTitle:"Drop your PDF file here",
 dropLead:"Or tap the button to pick a PDF from your phone. Books, stories, notes — any PDF plays as continuous audio until the book ends or you stop it.",
 pickLabel:"Pick a PDF & listen",
-dropNote:'Scanned/image PDFs with no text cannot be read aloud — you will be told right away. <b>Works online and offline:</b> open it once with internet and the app saves on your phone, then listen without internet too. Bengali and English voices depend on your phone. Audio tries to keep playing after you leave the app, until you stop it; on some phones the browser may still stop it when the screen is off.',
+dropNote:'Even broken-text or scanned PDFs are read from the page image (OCR) and cleaned up — first time needs internet and takes a little while, then it is saved. <b>Works online and offline:</b> open it once with internet and the app saves on your phone, then listen without internet too. Bengali and English voices depend on your phone. Audio tries to keep playing after you leave the app, until you stop it; on some phones the browser may still stop it when the screen is off.',
 prevPage:"Previous page",nextPage:"Next page",playPause:"Play or pause",stop:"Stop",
 lblRate:"Speed",lblSleep:"Sleep timer",lblJump:"Go to page",lblRestart:"Restart",
 sleepOff:"Off",min:"min",jump:"Go",jumpAria:"Page number",restart:"From start",
@@ -374,7 +377,10 @@ delete:"Delete",clearAll:"Clear all",
 confirmDelete:(t)=>"Delete “"+t+"” from the list? Its saved position will also be removed.",
 confirmClear:"Delete all recently listened PDFs from the list? Their saved positions will also be removed.",
 deleted:"Removed from the list",clearedAll:"All PDFs removed from the list",
-version:"Version 8"}};
+version:"Version 9",
+ocr:(p,pc)=>"Cleaning up the text… page "+p+" · "+pc+"%",
+ocrFirst:"This PDF has broken text — reading it from the page image to clean it up. First time takes a little while, then it is saved.",
+ocrFail:"Could not clean up the text — turn on internet and try again"}};
 let LANG=store.get("pdfaudio_lang","bn")==="en"?"en":"bn";
 const L=()=>I18N[LANG];
 const BN_DIG="০১২৩৪৫৬৭৮৯";
@@ -456,7 +462,7 @@ out.push(t.slice(0,cut).trim());t=t.slice(cut).trim()}if(t)out.push(t)});
 return out.filter(Boolean)}
 
 /* প্লেয়ার অবস্থা */
-let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:""};
+let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false};
 function fileKeyOf(f){return f.name+"|"+f.size}
 function posAll(){return store.get("pdfaudio_pos",{})}
 function savedPos(key){const p=posAll()[key];return p&&p.percent>0&&p.percent<98?p:null}
@@ -471,7 +477,7 @@ document.body.classList.toggle("playing",!!S.doc&&S.on&&!S.paused);
 $("playerCard").hidden=!S.doc;
 $("mini").classList.toggle("on",!!S.doc&&S.on);
 if(S.doc){$("docTitle").textContent=S.title;$("miniTitle").textContent=S.title;
-$("status").textContent=(S.on?(S.paused?L().stPaused:L().stPlaying):L().stReady)+meta();
+$("status").textContent=S.ocrMsg||((S.on?(S.paused?L().stPaused:L().stPlaying):L().stReady)+meta());
 $("miniMeta").textContent=(S.paused?L().miniPaused:L().miniPlaying)+meta();
 $("progBar").style.width=pct()+"%";$("miniBar").style.width=pct()+"%";
 $("jump").max=S.total;$("jump").placeholder=S.page}
@@ -534,8 +540,95 @@ const sameLine=Math.abs(it.transform[5]-prev.transform[5])<fs*0.6;
 if(sameLine&&gap>fs*0.28)out+=" ";}
 out+=it.str;if(it.hasEOL)out+="\n";prev=it}
 return out}
+
+/* ---------- ভাঙা লেখা ধরা + OCR (ছবি থেকে পড়া) ---------- */
+function garbleScore(raw){const t=String(raw||"");
+const bn=(t.match(/[\u0980-\u09FF]/g)||[]).length;
+if(bn<40)return{score:0,shortRatio:0,bn};
+let bad=0;
+bad+=(t.match(/\u0000/g)||[]).length*3;
+bad+=(t.match(/[{}²|]/g)||[]).length*2;
+bad+=(t.match(/(^|[\s"“(—-])[িেৈ][ক-হড়ঢ়য়]/g)||[]).length*3;
+bad+=(t.match(/[\u0980-\u09FF][\u09BE-\u09CD\u09D7]{2,}/g)||[]).length;
+bad+=(t.match(/(^|\s)[\u09BE-\u09CD\u09D7\u0981-\u0983]/g)||[]).length*2;
+const words=t.split(/\s+/).filter(Boolean);
+const shortBn=words.filter(w=>/^[\u0980-\u09FF]{1,2}$/.test(w)).length;
+return{score:bad/Math.max(1,words.length),shortRatio:shortBn/Math.max(1,words.length),bn}}
+function needsOcr(raw,cleaned){const g=garbleScore(raw);
+if(g.bn>=40&&(g.score>0.08||g.shortRatio>0.4))return true;
+if(String(cleaned||"").trim().length<20)return true;
+return false}
+const ocrMem=new Map();let ocrChain=Promise.resolve(),ocrWorkerP=null,ocrWorkerLangs="";
+function idb(){return new Promise((res,rej)=>{try{
+const r=indexedDB.open("pdfaudio-ocr",1);
+r.onupgradeneeded=()=>{r.result.createObjectStore("pages")};
+r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function ocrCacheGet(key){if(ocrMem.has(key))return ocrMem.get(key);
+try{const db=await idb();const v=await new Promise((res,rej)=>{
+const rq=db.transaction("pages").objectStore("pages").get(key);
+rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error)});
+if(v&&v.text){ocrMem.set(key,v.text);return v.text}}catch(e){}
+return null}
+async function ocrCacheSet(key,text){ocrMem.set(key,text);
+try{const db=await idb();db.transaction("pages","readwrite").objectStore("pages")
+.put({text:text,ts:Date.now()},key)}catch(e){}}
+async function ocrCacheDeletePrefix(prefix){for(const k of[...ocrMem.keys()])
+if(k.startsWith(prefix))ocrMem.delete(k);
+try{const db=await idb();const store=db.transaction("pages","readwrite").objectStore("pages");
+const rq=store.getAllKeys();rq.onsuccess=()=>{(rq.result||[])
+.filter(k=>String(k).startsWith(prefix)).forEach(k=>store.delete(k))}}catch(e){}}
+function loadScript(src){return new Promise((res,rej)=>{
+const sc=document.createElement("script");sc.src=src;
+sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+async function ocrWorker(langs){
+if(ocrWorkerP&&ocrWorkerLangs===langs)return ocrWorkerP;
+if(ocrWorkerP){try{const w=await ocrWorkerP;await w.terminate()}catch(e){}ocrWorkerP=null}
+ocrWorkerLangs=langs;
+ocrWorkerP=(async()=>{
+if(!window.Tesseract)await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js");
+return Tesseract.createWorker(langs.split("+"),1,{logger:m=>{
+if(m&&m.status==="recognizing text"&&S.ocrPage){
+S.ocrMsg=L().ocr(num(S.ocrPage),num(Math.round((m.progress||0)*100)));ui()}}})})();
+return ocrWorkerP}
+function ocrClean(t){return cleanPdfText(String(t||"")
+.replace(/[-_]{2,}/g," ").replace(/\s[-_]\s/g," ").replace(/[|]/g," "))}
+async function ocrPage(pn,rawHint){
+const key=S.fileKey+"|"+pn;
+const hit=await ocrCacheGet(key);if(hit)return hit;
+const job=async()=>{
+const hit2=await ocrCacheGet(key);if(hit2)return hit2;
+if(!S.ocrNoted){S.ocrNoted=true;toast(L().ocrFirst)}
+S.ocrPage=pn;S.ocrMsg=L().ocr(num(pn),num(0));ui();
+try{
+const pg=await S.doc.getPage(pn);
+let scale=200/72;const vp0=pg.getViewport({scale:1});
+if(vp0.width*scale>2000)scale=2000/vp0.width;
+const vp=pg.getViewport({scale:scale});
+const cv=document.createElement("canvas");
+cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
+const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);
+await pg.render({canvasContext:cx,viewport:vp}).promise;
+const bnHint=(String(rawHint||"").match(/[\u0980-\u09FF]/g)||[]).length;
+const worker=await ocrWorker(bnHint>=20?"ben":"ben+eng");
+const out=await worker.recognize(cv);
+const text=ocrClean(out&&out.data?out.data.text:"");
+if(text)await ocrCacheSet(key,text);
+return text;
+}finally{S.ocrPage=0;S.ocrMsg="";ui()}};
+const run=ocrChain.then(job,job);ocrChain=run.catch(()=>{});
+return run}
+function prefetchOcr(pn){if(!S.doc||pn<1||pn>S.total)return;
+const key=S.fileKey+"|"+pn;if(ocrMem.has(key))return;
+(async()=>{try{if(await ocrCacheGet(key))return;
+const pg=await S.doc.getPage(pn);const tc=await pg.getTextContent();
+const raw=joinItems(tc.items);
+if(needsOcr(raw,cleanPdfText(raw)))await ocrPage(pn,raw)}catch(e){}})()}
+
 async function pageText(pn){const pg=await S.doc.getPage(pn);const tc=await pg.getTextContent();
-return cleanPdfText(joinItems(tc.items))}
+const raw=joinItems(tc.items);const cleaned=cleanPdfText(raw);
+if(!needsOcr(raw,cleaned))return cleaned;
+try{const text=await ocrPage(pn,raw);if(text)return text}catch(e){toast(L().ocrFail)}
+return cleaned}
 async function speakPage(gen){try{const text=await pageText(S.page);
 if(gen!==S.gen||!S.on)return;
 $("pageText").textContent=text||L().noTextPage;
@@ -544,7 +637,7 @@ if(!S.chunks.length){
 if(S.page<S.total){S.page++;savePos();ui();setTimeout(()=>{if(gen===S.gen&&S.on)speakPage(gen)},120);return}
 const did=S.spoke;stopAudio(did);
 toast(did?L().finishedShort:L().noTextToast);return}
-S.spoke=true;ui();speakNext(gen)}
+S.spoke=true;ui();prefetchOcr(S.page+1);speakNext(gen)}
 catch(e){if(gen===S.gen&&S.on){stopAudio();toast(L().readFail)}}}
 function startAudio(){if(!S.doc)return;if(S.noSaveKey===S.fileKey)S.noSaveKey="";
 if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast(L().noTts);return}
@@ -574,25 +667,19 @@ let doc;try{doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).prom
 catch(e){toast(L().openFail);$("status").textContent=L().openFailStatus;return}
 S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;
 const sv=savedPos(S.fileKey);S.page=sv&&sv.page?Math.min(Math.max(1,sv.page),S.total):1;
-/* স্ক্যান করা PDF কিনা দ্রুত পরীক্ষা */
-let hasText=false;
-try{for(let pn=1;pn<=doc.numPages;pn++){const pg=await doc.getPage(pn);const tc=await pg.getTextContent();
-if(cleanPdfText(joinItems(tc.items)).length>80){hasText=true;break}
-if(pn%25===0)$("status").textContent=L().scanning(num(pn),num(doc.numPages))}}catch(e){}
-savePos();
-if(!hasText){ui();$("pageText").textContent=L().noTextFound;
-toast(L().noTextToast);$("status").textContent=L().noTextStatus;return}
+/* লেখা ভাঙা/স্ক্যান করা হলেও OCR দিয়ে পড়া হবে, তাই পুরো বই স্ক্যান করে সময় নষ্ট নয় */
+S.ocrNoted=false;savePos();
 toast(sv?L().resume(num(S.page)):L().starting(num(S.total)));
 ui();startAudio()}
 function deleteRecent(key){const all=posAll();const item=all[key];if(!item)return;
 if(!confirm(L().confirmDelete(item.title||"PDF")))return;
 if(key===S.fileKey){if(S.on)stopAudio();S.noSaveKey=key}
-const now=posAll();delete now[key];store.set("pdfaudio_pos",now);
+const now=posAll();delete now[key];store.set("pdfaudio_pos",now);ocrCacheDeletePrefix(key+"|");
 drawRecent();toast(L().deleted)}
 function clearRecentAll(){const all=posAll();if(!Object.keys(all).length)return;
 if(!confirm(L().confirmClear))return;
 if(S.doc&&S.fileKey&&all[S.fileKey]){if(S.on)stopAudio();S.noSaveKey=S.fileKey}
-store.set("pdfaudio_pos",{});drawRecent();toast(L().clearedAll)}
+store.set("pdfaudio_pos",{});Object.keys(all).forEach(k=>ocrCacheDeletePrefix(k+"|"));drawRecent();toast(L().clearedAll)}
 function drawRecent(){const all=posAll();
 const items=Object.entries(all).filter(([,x])=>x&&x.title)
 .sort((a,b)=>(b[1].updated||0)-(a[1].updated||0)).slice(0,8);

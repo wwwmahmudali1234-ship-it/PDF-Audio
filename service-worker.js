@@ -1,4 +1,4 @@
-var C = "pdf-audio-v8";
+var C = "pdf-audio-v9";
 var A = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png",
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"];
@@ -29,7 +29,9 @@ self.addEventListener("fetch", function (e) {
   var r = e.request, u = new URL(r.url);
   if (r.method !== "GET") return;
   var isPdfJs = u.hostname === "cdnjs.cloudflare.com" && u.pathname.indexOf("/pdf.js/") > -1;
-  if (u.origin !== location.origin && !isPdfJs) return;
+  /* OCR (Tesseract) ফাইলও ক্যাশে রাখা হয়, যাতে প্রথমবারের পর অফলাইনেও চলে */
+  var isOcr = u.hostname === "cdn.jsdelivr.net" || u.hostname === "tessdata.projectnaptha.com";
+  if (u.origin !== location.origin && !isPdfJs && !isOcr) return;
   /* অ্যাপের পেজ (index.html / navigation) ও manifest: আগে নেটওয়ার্ক,
      যাতে নতুন সংস্করণ সঙ্গে সঙ্গে আসে; ইন্টারনেট না থাকলে ক্যাশ থেকে চলবে */
   var isPage = r.mode === "navigate" || /\/(index\.html)?$/.test(u.pathname) ||
