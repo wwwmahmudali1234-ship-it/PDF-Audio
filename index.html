@@ -263,6 +263,11 @@ details.setSec[open]>summary::after{content:"▴"}
 .limitRow{display:flex;gap:10px;align-items:center;margin:14px 0 2px;
 background:rgba(0,0,0,.20);border:1px solid rgba(242,201,107,.28);border-radius:17px;padding:11px 13px}
 .limitRow label{font-size:14px;font-weight:800;color:var(--gold);white-space:nowrap}
+.speedRow{display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0 2px;flex-wrap:wrap}
+.speedRow .spLbl{font-size:14px;font-weight:800;color:var(--gold)}
+.speedRow button{min-width:52px;padding:10px 14px;font-size:15px}
+#speedVal{min-width:64px;text-align:center;font-weight:900;color:#fff;background:rgba(255,255,255,.12);
+border:1px solid rgba(242,201,107,.45);border-radius:999px;padding:8px 10px}
 .limitRow select{flex:1}
 .toggleRow{display:flex;gap:10px;align-items:center;font-weight:800;color:var(--gold);cursor:pointer;font-size:15px}
 .toggleRow input{width:22px;height:22px;accent-color:var(--gold);flex:0 0 auto}
@@ -334,6 +339,12 @@ body.viewerOpen{overflow:hidden}
 <button class="btn alt" id="stopBtn">বন্ধ</button>
 </div>
 <button class="btn gold" id="viewPdfBtn" type="button">👁 <span id="viewPdfLabel">PDF দেখুন</span></button>
+<div class="speedRow" role="group" aria-label="পড়ার গতি">
+<span class="spLbl" id="speedLbl">পড়ার গতি</span>
+<button class="btn alt" id="speedDown" type="button">− <span id="speedDownLbl">ধীরে</span></button>
+<span id="speedVal">০.৯×</span>
+<button class="btn alt" id="speedUp" type="button"><span id="speedUpLbl">দ্রুত</span> +</button>
+</div>
 <div class="limitRow"><label for="limitQuick" id="lblLimitQuick">কতটা শুনবেন</label>
 <select id="limitQuick"><option value="all">পুরো বই</option><option value="p5">৫ পৃষ্ঠা</option><option value="p10">১০ পৃষ্ঠা</option><option value="p20">২০ পৃষ্ঠা</option><option value="c1">১ অধ্যায়</option><option value="c2">২ অধ্যায়</option></select></div>
 <p class="note" id="mainTextNote" hidden></p>
@@ -425,7 +436,7 @@ body.viewerOpen{overflow:hidden}
 <summary id="secAbout">ℹ️ অ্যাপ সম্পর্কে</summary><div class="setBody">
 <p class="note" id="aboutNote"></p>
 <div class="card" id="installCard" hidden><h2 id="installHeading">ফোনে অ্যাপ হিসেবে রাখুন</h2><p class="note" id="installNote">ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।</p><button class="btn" id="installBtn">📲 অ্যাপ ইনস্টল করুন</button></div>
-<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ১৭</span>
+<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ১৮</span>
 </div></details>
 </div>
 </div>
@@ -531,7 +542,7 @@ resume:(p)=>"আগের জায়গা, পৃষ্ঠা "+p+" থেক
 starting:(t)=>"শোনা শুরু হচ্ছে · মোট "+t+" পৃষ্ঠা",
 goto:(p,t)=>"পৃষ্ঠা "+p+" / "+t,
 stopped:"অডিও বন্ধ — জায়গা সেভ আছে, ▶ চাপলে সেখান থেকেই চলবে",
-rateNext:"গতি পরের বাক্য থেকে বদলাবে",
+rateNext:"গতি পরের বাক্য থেকে বদলাবে",speedLbl:"পড়ার গতি",speedDownLbl:"ধীরে",speedUpLbl:"দ্রুত",speedToast:(v)=>"গতি "+v+"× — পরের বাক্য থেকে বদলাবে",
 sleepToast:(m)=>m+" মিনিট পর অডিও বন্ধ হবে",sleepDone:"ঘুমের টাইমারে অডিও বন্ধ হয়েছে",
 backStopped:"অডিও বন্ধ করা হয়েছে — জায়গা সেভ আছে",
 recentMeta:(p,t,pc)=>"পৃষ্ঠা "+p+"/"+t+" · "+pc+"% শোনা হয়েছে",
@@ -561,7 +572,7 @@ recDone:"রেকর্ড সেভ হয়েছে। আপনার ক�
 recFail:"রেকর্ড করা যায়নি — মাইক্রোফোনের অনুমতি দিন, তারপর আবার চেষ্টা করুন",
 recDeleted:"রেকর্ড মুছে ফেলা হয়েছে",
 recConfirmDel:"আপনার কণ্ঠের রেকর্ডটা মুছে ফেলবেন?",
-version:"সংস্করণ ১৭",
+version:"সংস্করণ ১৮",
 settingsBtnLabel:"সেটিংস",settingsTitle:"⚙ সেটিংস",settingsBackLabel:"ফিরে যান",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 শোনার সেটিং",secAbout:"ℹ️ অ্যাপ সম্পর্কে",
 aboutNote:"যেকোনো PDF অডিওতে শুনুন। ভাঙা/স্ক্যান PDF-ও ছবি থেকে পড়ে (OCR) পরিষ্কার শোনাবে। অনলাইন ও অফলাইন দুটোতেই চলবে। Zenovia World — Read · Learn · Grow",
@@ -624,7 +635,7 @@ resume:(p)=>"Resuming from page "+p,
 starting:(t)=>"Starting · "+t+" pages in total",
 goto:(p,t)=>"Page "+p+" / "+t,
 stopped:"Audio stopped — position saved, tap ▶ to continue from there",
-rateNext:"Speed will change from the next sentence",
+rateNext:"Speed will change from the next sentence",speedLbl:"Reading speed",speedDownLbl:"Slower",speedUpLbl:"Faster",speedToast:(v)=>"Speed "+v+"× — from the next sentence",
 sleepToast:(m)=>"Audio will stop after "+m+" minutes",sleepDone:"Audio stopped by the sleep timer",
 backStopped:"Audio stopped — position saved",
 recentMeta:(p,t,pc)=>"Page "+p+"/"+t+" · "+pc+"% listened",
@@ -654,7 +665,7 @@ recDone:"Recording saved. The closest voice style has been tuned for you.",
 recFail:"Could not record — please allow microphone permission and try again",
 recDeleted:"Recording deleted",
 recConfirmDel:"Delete your voice recording?",
-version:"Version 17",
+version:"Version 18",
 settingsBtnLabel:"Settings",settingsTitle:"⚙ Settings",settingsBackLabel:"Back",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 Listening settings",secAbout:"ℹ️ About the app",
 aboutNote:"Listen to any PDF as audio. Broken/scanned PDFs are read from the page image (OCR). Works online and offline. Zenovia World — Read · Learn · Grow",
@@ -698,7 +709,7 @@ $("appVersion").textContent=d.version;
 "voiceHeading","voiceNote","voiceTest","lblPitch","lblStyle",
 "myVoiceHeading","myVoiceNote","recScript",
 "settingsBtnLabel","settingsTitle","settingsBackLabel","secLang","secPlay","secAbout","aboutNote","lblMainText","mainTextSettingNote","lblAnnounce","announceNote","readHint",
-"viewPdfLabel","viewerBackLabel","zoomFit","viewerPrevLabel","viewerNextLabel","viewerGotoLabel","viewerListenLabel"]
+"viewPdfLabel","speedLbl","speedDownLbl","speedUpLbl","viewerBackLabel","zoomFit","viewerPrevLabel","viewerNextLabel","viewerGotoLabel","viewerListenLabel"]
 .forEach(id=>{$(id).textContent=d[id]});
 document.querySelectorAll("[data-preset]").forEach(b=>{
 b.textContent=d["preset"+b.dataset.preset[0].toUpperCase()+b.dataset.preset.slice(1)]||b.textContent;
@@ -720,7 +731,7 @@ $("settingsBtn").setAttribute("aria-label",d.settingsBtnLabel);
 $("zoomIn").setAttribute("aria-label",d.zoomIn);$("zoomOut").setAttribute("aria-label",d.zoomOut);
 $("miniView").setAttribute("aria-label",d.viewPdfLabel);$("viewerPageIn").setAttribute("aria-label",d.jumpAria);
 if(typeof drawViewerBar==="function")drawViewerBar();
-[...$("rate").options].forEach(o=>{o.textContent=num(o.value.replace(".",LANG==="bn"?".":"."))+"×"});
+[...$("rate").options].forEach(o=>{o.textContent=num(o.value.replace(".",LANG==="bn"?".":"."))+"×"});if(typeof drawSpeed==="function")drawSpeed();
 [...$("sleep").options].forEach(o=>{o.textContent=+o.value===0?d.sleepOff:num(o.value)+" "+d.min});
 ["limitQuick","limitSet"].forEach(id=>{[...$(id).options].forEach(o=>{o.textContent=d.limitOpt[o.value]||o.value});
 $(id).value=limitChoice()});
@@ -783,6 +794,13 @@ t=t.replace(/\s+([\u0982\u0983\u0981])/g,"$1");
 t=t.replace(/([\u0980-\u09FF]{2,})\s+([\u0980-\u09FF]{1,5})(?=[\s।,.!?…;:"”\)]|$)/g,(m,a,b)=>FRAG.has(b)?a+b:m);
 t=t.replace(/([\u0980-\u09FF]*[\u09C1\u09C2\u09C3])\s+([\u0980-\u09FF]{1,3})(?=[\s।,.!?…;:"”\)]|$)/g,(m,a,b)=>STOP.has(b)?m:a+b);}
 t=t.replace(/\s+(টা|টি|গুলো|গুলি|খানা|টুকু|টুকুই)(?=[\s।,.!?…]|$)/g,"$1");
+/* v18: স্পষ্ট পড়ার জন্য রক্ষণশীল পরিষ্কার */
+t=t.replace(/\u200d(?![\u0980-\u09FF])/g,"").replace(/(?<!\u09cd)\u200c/g,"");
+t=t.replace(/([।!?…])(?=[\u0980-\u09FFA-Za-z])/g,"$1 ");
+t=t.replace(/,(?=[\u0980-\u09FFA-Za-z])/g,", ");
+t=t.replace(/([\u0980-\u09FF]{2,})(\s+\1){2,}/g,"$1");
+const JOINED={"করতেহবে":"করতে হবে","হতেপারে":"হতে পারে","যেতেপারে":"যেতে পারে","বলতেপারি":"বলতে পারি","করতেপারি":"করতে পারি","দেখতেপাই":"দেখতে পাই","শুনতেপাই":"শুনতে পাই","বুঝতেপারি":"বুঝতে পারি","জানতেপারি":"জানতে পারি","থাকতেহবে":"থাকতে হবে","যেতেহবে":"যেতে হবে","আসতেহবে":"আসতে হবে","দিতেহবে":"দিতে হবে","নিতেহবে":"নিতে হবে"};
+for(const k in JOINED)t=t.split(k).join(JOINED[k]);
 /* TTS-এর জন্য যতিচিহ্ন ঠিক করা */
 t=t.replace(/,{2,}/g,",").replace(/\?{2,}/g,"?").replace(/!{2,}/g,"!").replace(/…{2,}/g,"…");
 t=t.replace(/\s+([।,.!?…;:])/g,"$1").replace(/([।!?,;:])\s*/g,"$1 ");
@@ -796,7 +814,7 @@ out+=(h===1?"একশো":BN_ONES[h]+"শো");n%=100;if(n)out+=" "}
 if(n)out+=BN_ONES[n];return out||BN_ONES[0]}
 function bnNumber(n){n=Math.floor(Math.abs(n));
 if(n<1000)return bnUnder1000(n);
-const parts=[];const units=[[10000000,"কোটি"],[100000,"লক্ষ"],[1000,"হাজার"]];
+const parts=[];const units=[[10000000,"কোটি"],[100000,"লাখ"],[1000,"হাজার"]];
 for(const[u,name]of units){if(n>=u){const q=Math.floor(n/u);
 parts.push((q===1&&u===1000?"এক":bnNumber(q))+" "+name);n%=u}}
 if(n)parts.push(bnUnder1000(n));return parts.join(" ")}
@@ -812,7 +830,7 @@ return String(n)}
 const toEnDigits=t=>String(t).replace(/[০-৯]/g,d=>BN_DIG.indexOf(d));
 function numberToWords(raw,lang){
 const clean=toEnDigits(raw).replace(/,/g,"");
-if(/^\d{7,}$/.test(clean))return clean.split("").map(d=>lang==="bn"?BN_ONES[+d]:EN_ONES[+d]).join(" ");
+if(/^\d{10,}$/.test(clean))return clean.split("").map(d=>lang==="bn"?BN_ONES[+d]:EN_ONES[+d]).join(" ");
 const m=clean.match(/^(\d+)(?:\.(\d+))?$/);if(!m)return raw;
 let out=lang==="bn"?bnNumber(+m[1]):enNumber(+m[1]);
 if(m[2])out+=(lang==="bn"?" দশমিক ":" point ")+m[2].split("").map(d=>lang==="bn"?BN_ONES[+d]:EN_ONES[+d]).join(" ");
@@ -822,6 +840,33 @@ let t=String(text||"").normalize("NFC");
 const lang=detectLang(t);
 t=t.replace(/https?:\/\/\S+|www\.\S+/gi,lang==="bn"?" লিংক ":" link ");
 t=t.replace(/\S+@\S+\.\S+/g,lang==="bn"?" ইমেইল ":" email ");
+/* v18: তারিখ ২১/১২/২০২৬ বা 21-12-2026 */
+const MONTHS_BN=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const MONTHS_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+t=t.replace(/([০-৯\d]{1,2})[\/\-.]([০-৯\d]{1,2})[\/\-.]([০-৯\d]{4})(?![০-৯\d])/g,(m,d,mo,y)=>{
+const dd=+toEnDigits(d),mm=+toEnDigits(mo),yy=+toEnDigits(y);
+if(dd<1||dd>31||mm<1||mm>12)return m;
+return lang==="bn"?bnNumber(dd)+" "+MONTHS_BN[mm-1]+" "+bnNumber(yy):MONTHS_EN[mm-1]+" "+enNumber(dd)+", "+enNumber(yy)});
+/* ভগ্নাংশ ১/২, ৩/৪ */
+t=t.replace(/([০-৯\d]+)\s*\/\s*([০-৯\d]+)(?![০-৯\d\/])/g,(m,a,b)=>{
+const x=+toEnDigits(a),y=+toEnDigits(b);if(!y||y>100)return m;
+if(lang==="bn"&&x===1&&y===2)return "অর্ধেক";
+return lang==="bn"?bnNumber(y)+" ভাগের "+bnNumber(x):enNumber(x)+" over "+enNumber(y)});
+/* সংখ্যার পরিসর ৫-১০ / ৫–১০ */
+t=t.replace(/([০-৯\d][০-৯\d,]*)\s*[-–—]\s*([০-৯\d][০-৯\d,]*)(?![০-৯\d])/g,(m,a,b)=>
+numberToWords(a,lang)+(lang==="bn"?" থেকে ":" to ")+numberToWords(b,lang));
+/* বাংলা লেখায় পরিচিত ইংরেজি শব্দের উচ্চারণ */
+if(/[\u0980-\u09FF]/.test(t)){
+const ENWORD={PDF:"পিডিএফ",Facebook:"ফেসবুক",WhatsApp:"হোয়াটসঅ্যাপ",Messenger:"মেসেঞ্জার",YouTube:"ইউটিউব",
+Google:"গুগল",Android:"অ্যান্ড্রয়েড",iPhone:"আইফোন",app:"অ্যাপ",App:"অ্যাপ",online:"অনলাইন",Online:"অনলাইন",
+offline:"অফলাইন",mobile:"মোবাইল",internet:"ইন্টারনেট",computer:"কম্পিউটার",email:"ইমেইল",website:"ওয়েবসাইট",
+video:"ভিডিও",audio:"অডিও",Zenovia:"জেনোভিয়া",Studio:"স্টুডিও",World:"ওয়ার্ল্ড",OK:"ওকে",AI:"এআই",
+SMS:"এসএমএস",SIM:"সিম",TV:"টিভি",Play:"প্লে",Store:"স্টোর",download:"ডাউনলোড",install:"ইনস্টল",
+settings:"সেটিংস",Settings:"সেটিংস",free:"ফ্রি",Free:"ফ্রি",book:"বুক",read:"রিড",learn:"লার্ন",grow:"গ্রো"};
+for(const k in ENWORD)t=t.replace(new RegExp("\\b"+k+"\\b","g"),ENWORD[k]);
+t=t.replace(/#\s*([০-৯\d]+)/g,(m,n)=>"নম্বর "+numberToWords(n,lang));
+t=t.replace(/@/g," অ্যাট ").replace(/#/g," ");
+}
 /* সময়: ৯:৩০ / 9:30 */
 t=t.replace(/([০-৯\d]{1,2}):([০-৯\d]{2})(?![০-৯\d])/g,(m,h,mi)=>{
 const hh=+toEnDigits(h),mm=+toEnDigits(mi);
@@ -833,6 +878,9 @@ t=t.replace(/([০-৯\d][০-৯\d,]*(?:\.[০-৯\d]+)?)\s*%/g,(m,n)=>numberTo
 t=t.replace(/৳\s*([০-৯\d][০-৯\d,]*(?:\.[০-৯\d]+)?)/g,(m,n)=>numberToWords(n,lang)+" টাকা");
 t=t.replace(/([০-৯\d][০-৯\d,]*)\s*টাকা/g,(m,n)=>numberToWords(n,lang)+" টাকা");
 t=t.replace(/\$\s*([০-৯\d][০-৯\d,]*(?:\.[০-৯\d]+)?)/g,(m,n)=>numberToWords(n,lang)+(lang==="bn"?" ডলার":" dollars"));
+t=t.replace(/([০-৯\d][০-৯\d,]*(?:\.[০-৯\d]+)?)\s*৳/g,(m,n)=>numberToWords(n,lang)+" টাকা");
+t=t.replace(/€\s*([০-৯\d][০-৯\d,]*(?:\.[০-৯\d]+)?)/g,(m,n)=>numberToWords(n,lang)+(lang==="bn"?" ইউরো":" euros"));
+t=t.replace(/£\s*([০-৯\d][০-৯\d,]*(?:\.[০-৯\d]+)?)/g,(m,n)=>numberToWords(n,lang)+(lang==="bn"?" পাউন্ড":" pounds"));
 /* ক্রমবাচক: ১ম, ২য়, ৩য়, ৪র্থ… */
 const ORD={1:"প্রথম",2:"দ্বিতীয়",3:"তৃতীয়",4:"চতুর্থ",5:"পঞ্চম",6:"ষষ্ঠ",7:"সপ্তম",8:"অষ্টম",9:"নবম",10:"দশম"};
 t=t.replace(/([০-৯\d]+)(ম|য়|র্থ|তম)(?=[\s।,.!?…;:]|$)/g,(m,n,suf)=>{
@@ -866,17 +914,17 @@ String(text||"").split(/\n{2,}/).forEach(para=>{
 const prepared=prepareForSpeech(para.replace(/\n/g," "));
 prepared.split(/(?<=[।.!?…])\s+/).forEach(part=>{
 let t=part.trim();if(!t)return;
-const endPause=/…$/.test(t)?650:/[?!]$/.test(t)?520:450;
-/* লম্বা বাক্য কমা/সংযোজকে ভাঙা, ছোট বিরতিসহ */
-while(t.length>150){
-let cut=-1;const zone=t.slice(50,150);
+const endPause=/…$/.test(t)?750:/[?!]$/.test(t)?600:550;
+/* v18: লম্বা বাক্য কমা/সেমিকোলনে ভেঙে ছোট বিরতি, যাতে প্রতিটি অংশ স্পষ্ট শোনা যায় */
+while(t.length>95){
+let cut=-1;const zone=t.slice(40,110);
 const cm=[...zone.matchAll(/[,;:]\s|\s(?:এবং|কিন্তু|তবে|কারণ|যেখানে|যখন|তখন|and|but|because)\s/g)];
-if(cm.length)cut=50+cm[cm.length-1].index+cm[cm.length-1][0].trimEnd().length;
-if(cut<50){cut=t.lastIndexOf(" ",150);if(cut<50)cut=150}
-out.push({t:t.slice(0,cut).trim(),pause:230});
+if(cm.length)cut=40+cm[cm.length-1].index+cm[cm.length-1][0].trimEnd().length;
+if(cut<40){cut=t.lastIndexOf(" ",110);if(cut<40)cut=110}
+out.push({t:t.slice(0,cut).trim(),pause:260});
 t=t.slice(cut).trim()}
 if(t)out.push({t:t,pause:endPause})});
-if(out.length)out[out.length-1].pause=Math.max(out[out.length-1].pause,700)});
+if(out.length)out[out.length-1].pause=Math.max(out[out.length-1].pause,850)});
 return out.filter(x=>x.t)}
 
 /* প্লেয়ার অবস্থা */
@@ -906,7 +954,7 @@ $("playBtn").textContent=S.on&&!S.paused?"❚❚":"▶";
 $("miniToggle").textContent=S.paused?"▶":"❚❚";if(S.doc)mediaSession()}
 function detectLang(text){const bn=(String(text||"").match(/[\u0980-\u09FF]/g)||[]).length;
 const en=(String(text||"").match(/[A-Za-z]/g)||[]).length;
-if(!bn&&!en)return LANG;return bn>=en?"bn":"en"}
+if(!bn&&!en)return LANG;return bn*1.5>=en?"bn":"en"}
 function clampPitch(v){v=+v;return isFinite(v)?Math.min(1.3,Math.max(0.7,v)):1}
 function voiceKey(v){return (v.voiceURI||"")+"|"+v.name+"|"+v.lang}
 function voiceScore(v,lang){
@@ -1374,7 +1422,17 @@ $("jumpBtn").onclick=()=>gotoPage(+$("jump").value);
 $("restartBtn").onclick=()=>{clearPos();gotoPage(1)};
 if(!store.get("pdfaudio_rate_v10",false)){store.set("pdfaudio_rate",0.9);store.set("pdfaudio_rate_v10",true)}
 $("rate").value=String(store.get("pdfaudio_rate",0.9));if(!$("rate").value)$("rate").value="0.9";
-$("rate").onchange=e=>{store.set("pdfaudio_rate",+e.target.value);if(S.on&&!S.paused)toast(L().rateNext)};
+function drawSpeed(){const el=$("speedVal");if(el)el.textContent=num($("rate").value)+"×"}
+function setRate(v,announce){$("rate").value=String(v);if(!$("rate").value)$("rate").value="0.9";
+store.set("pdfaudio_rate",+$("rate").value);drawSpeed();
+if(announce)toast(L().speedToast(num($("rate").value)))}
+$("rate").onchange=e=>setRate(+e.target.value,S.on&&!S.paused);
+function stepSpeed(dir){const vals=[...$("rate").options].map(o=>+o.value);
+let i=vals.indexOf(+$("rate").value);if(i<0)i=vals.indexOf(0.9);
+i=Math.min(vals.length-1,Math.max(0,i+dir));setRate(vals[i],true)}
+$("speedDown").onclick=()=>stepSpeed(-1);
+$("speedUp").onclick=()=>stepSpeed(1);
+drawSpeed();
 $("sleep").onchange=e=>{const min=+e.target.value;clearTimeout(S.sleepH);S.sleepH=null;
 if(min>0){S.sleepH=setTimeout(()=>{stopAudio();toast(L().sleepDone)},min*60000);
 toast(L().sleepToast(num(min)))}};
@@ -1514,7 +1572,7 @@ const myRate=+store.get("pdfaudio_my_rate",0);
 if(f0>60&&f0<300)pitch=Math.min(1.05,Math.max(0.72,f0/165));
 if(myRate>=0.75&&myRate<=1.1)rate=myRate}
 store.set("pdfaudio_rate",rate);store.set("pdfaudio_pitch",pitch);
-$("rate").value=String(rate);if(!$("rate").value)$("rate").value="0.9";
+$("rate").value=String(rate);if(!$("rate").value)$("rate").value="0.9";if(typeof drawSpeed==="function")drawSpeed();
 $("pitch").value=String(pitch);pitchLabel();drawVoices();
 document.querySelectorAll("[data-preset]").forEach(b=>
 b.classList.toggle("on",b.dataset.preset===name));
