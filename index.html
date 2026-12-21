@@ -344,6 +344,7 @@ font-size:15.5px;font-family:inherit;line-height:1.6}
 background:rgba(0,0,0,.28);border:1px dashed rgba(242,201,107,.5);border-radius:16px;
 padding:14px 16px;max-height:260px;overflow:auto;font-family:inherit;margin:6px 0 0}
 .reportBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#reportShotBtn{width:100%;font-size:18px;font-weight:900;padding:16px 14px;border-radius:16px;background:linear-gradient(135deg,#ffd98a,var(--gold));color:#2a1c04;border:2px solid rgba(220,38,38,.65);box-shadow:0 4px 16px rgba(242,201,107,.35)}
 #reportShotPreview{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 #reportShotPreview[hidden]{display:none}
 #reportShotImg{max-width:130px;max-height:170px;border-radius:12px;border:1px solid rgba(242,201,107,.55);object-fit:contain;background:rgba(0,0,0,.3)}
@@ -488,7 +489,7 @@ body.reportOpen{overflow:hidden}
 <summary id="secAbout">ℹ️ অ্যাপ সম্পর্কে</summary><div class="setBody">
 <p class="note" id="aboutNote"></p>
 <div class="card" id="installCard" hidden><h2 id="installHeading">ফোনে অ্যাপ হিসেবে রাখুন</h2><p class="note" id="installNote">ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।</p><button class="btn" id="installBtn">📲 অ্যাপ ইনস্টল করুন</button></div>
-<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ২২</span>
+<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ২৩</span>
 </div></details>
 </div>
 </div>
@@ -508,13 +509,13 @@ body.reportOpen{overflow:hidden}
 <option value="sound">শব্দ শোনা যাচ্ছে না</option>
 <option value="other">অন্য সমস্যা</option>
 </select></div>
-<div class="reportField"><label for="reportDesc" id="lblReportDesc">সমস্যাটা লিখুন</label>
-<textarea id="reportDesc" rows="4"></textarea></div>
 <div class="reportField"><label id="lblReportShot">স্ক্রিনশট (থাকলে যোগ করুন)</label>
 <button class="btn alt" id="reportShotBtn" type="button">🖼 <span id="reportShotBtnLabel">স্ক্রিনশট যোগ করুন</span></button>
 <input type="file" id="reportShotInput" accept="image/*" hidden>
 <div id="reportShotPreview" hidden><img id="reportShotImg" alt=""><span id="reportShotName"></span><button class="btn alt" id="reportShotRemove" type="button">✕ <span id="reportShotRemoveLabel">বাদ দিন</span></button></div>
 <p class="note" id="reportShotNote"></p></div>
+<div class="reportField"><label for="reportDesc" id="lblReportDesc">সমস্যাটা লিখুন</label>
+<textarea id="reportDesc" rows="4"></textarea></div>
 <label class="toggleRow" for="reportContext"><input type="checkbox" id="reportContext" checked><span id="lblReportContext">কোন PDF, কত পৃষ্ঠা আর কোন লাইনে সমস্যা — সেটাও পাঠান</span></label>
 <p class="note" id="reportContextNote"></p>
 <div class="reportField"><label for="reportContact" id="lblReportContact">আপনার নাম / যোগাযোগ (না দিলেও চলবে)</label>
@@ -663,7 +664,7 @@ recDone:"রেকর্ড সেভ হয়েছে। আপনার ক�
 recFail:"রেকর্ড করা যায়নি — মাইক্রোফোনের অনুমতি দিন, তারপর আবার চেষ্টা করুন",
 recDeleted:"রেকর্ড মুছে ফেলা হয়েছে",
 recConfirmDel:"আপনার কণ্ঠের রেকর্ডটা মুছে ফেলবেন?",
-version:"সংস্করণ ২২",
+version:"সংস্করণ ২৩",
 settingsBtnLabel:"সেটিংস",settingsTitle:"⚙ সেটিংস",settingsBackLabel:"ফিরে যান",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 শোনার সেটিং",secAbout:"ℹ️ অ্যাপ সম্পর্কে",
 aboutNote:"যেকোনো PDF অডিওতে শুনুন। ভাঙা/স্ক্যান PDF-ও ছবি থেকে পড়ে (OCR) পরিষ্কার শোনাবে। অনলাইন ও অফলাইন দুটোতেই চলবে। Zenovia World — Read · Learn · Grow",
@@ -689,7 +690,7 @@ pageBig:(p,t)=>"পৃষ্ঠা "+p+" <small>/ "+t+"</small>",
 miniPage:(p,t)=>"পৃষ্ঠা "+p+"/"+t,
 announcePage:(p)=>"পৃষ্ঠা "+p,
 readHint:"সোনালি চিহ্ন দেওয়া লাইনটাই এখন পড়া হচ্ছে। যেকোনো লাইনে চাপ দিলে সেখান থেকেই শোনা শুরু হবে। লাল চিহ্ন থাকলে সেটা সম্ভাব্য সমস্যা।",
-probLegend:"🔴 লাল চিহ্ন = সম্ভাব্য সমস্যা, যা নিজে থেকে ঠিক করা যায়নি। অভিযোগ জানানোর সময় এই পর্দার স্ক্রিনশট পাঠান, তাহলে আমরা দেখতে পাব।",
+probLegend:"🔴 লাল শব্দ = এখানে সমস্যা আছে। লিখতে হবে না — এই পর্দার স্ক্রিনশটটা অভিযোগে পাঠালেই আমরা বুঝব কোথায় কোথায় সমস্যা।",
 mainTextSettingNote:"চালু থাকলে কভার, লেখক-প্রকাশকের তথ্য, সূচিপত্র, পৃষ্ঠা নম্বর আর প্রতি পৃষ্ঠায় ফিরে আসা হেডার/ফুটার বাদ দিয়ে শুধু বইয়ের মূল লেখাটাই পড়া হবে। বন্ধ করলে সব লেখা পড়া হবে।",
 mainTextOn:(pg,ln)=>"📖 শুধু মূল লেখা চালু — এখন পর্যন্ত "+pg+"টি পৃষ্ঠা ও "+ln+"টি লাইন (কভার/সূচিপত্র/পৃষ্ঠা নম্বর) বাদ দেওয়া হয়েছে।",
 mainTextOffNote:"শুধু মূল লেখা বন্ধ — PDF-এর সব লেখা পড়া হবে।",
@@ -703,18 +704,18 @@ viewerPageOf:(t)=>"/ "+t,viewerReading:(p)=>"🎧 এখন শোনা হচ�
 reportBtnPlayerLabel:"অভিযোগ জানান",reportBtnSettingsLabel:"অভিযোগ জানান",secReport:"📮 অভিযোগ জানান",
 reportSettingNote:"অ্যাপে কোনো সমস্যা হলে এখান থেকে অভিযোগ জানান। অভিযোগ পৌঁছালে আগে মাহমুদকে জানিয়ে তাঁর অনুমতি নিয়ে তারপর ঠিক করা হবে।",
 reportBackLabel:"ফিরে যান",reportTitle:"📮 অভিযোগ জানান",
-reportIntro:"কী সমস্যা হচ্ছে বেছে নিন আর দু-এক লাইনে লিখুন। কথায় বোঝাতে না পারলে স্ক্রিনশট যোগ করুন — আমরা নিজেরাই দেখতে পাব। নিচে হুবহু যা পাঠানো হবে তা দেখা যাবে — পাঠানোর আগে দেখে নিন। আপনার নাম বা যোগাযোগ না দিলেও অভিযোগ পাঠানো যাবে।",
+reportIntro:"লিখতে হবে না — লাল চিহ্নসহ পর্দার স্ক্রিনশট পাঠালেই আমরা বুঝব কোথায় সমস্যা। প্রথমে স্ক্রিনশট যোগ করুন, তারপর “শেয়ার করুন” বা Messenger বোতামে পাঠান। চাইলে দু-এক লাইন লিখতেও পারেন, না লিখলেও চলবে।",
 lblReportType:"কী সমস্যা হচ্ছে?",
 reportTypes:{broken:"ভাঙা লেখা আসছে",wrong:"ভুল পড়ছে",sound:"শব্দ শোনা যাচ্ছে না",other:"অন্য সমস্যা"},
-lblReportDesc:"সমস্যাটা লিখুন",reportDescPh:"যেমন: এই পৃষ্ঠায় লেখা ভাঙা ভাঙা আসছে…",
+lblReportDesc:"সমস্যাটা লিখুন (না লিখলেও চলবে)",reportDescPh:"যেমন: এই পৃষ্ঠায় লেখা ভাঙা ভাঙা আসছে…",
 lblReportContext:"কোন PDF, কত পৃষ্ঠা আর কোন লাইনে সমস্যা — সেটাও পাঠান",
 reportContextNote:"চালু থাকলে PDF-এর নাম, পৃষ্ঠা নম্বর আর এখন যে লাইন পড়া হচ্ছে সেটা অভিযোগের সঙ্গে যাবে, যাতে সমস্যাটা খুঁজে পাওয়া যায়। বন্ধ করলে এগুলো যাবে না।",
 lblReportContact:"আপনার নাম / যোগাযোগ (না দিলেও চলবে)",reportContactPh:"নাম বা মোবাইল নম্বর",
 lblReportPreview:"যা পাঠানো হবে, হুবহু তাই এখানে দেখুন",
 reportMailLabel:"ইমেইলে পাঠান",reportMessengerLabel:"Messenger-এ পাঠান",reportShareLabel:"শেয়ার করুন",reportCopyLabel:"কপি করুন",
 reportSendNote:"“ইমেইলে পাঠান” চাপলে আপনার ফোনের ইমেইল অ্যাপ খুলবে, লেখা তৈরি থাকবে — শুধু পাঠানোর বোতাম চাপলেই হবে। “Messenger-এ পাঠান” চাপলে অভিযোগের লেখাটা কপি হয়ে Messenger খুলবে — সেখানে লেখাটা বসিয়ে (paste করে) পাঠিয়ে দিন। এছাড়া “শেয়ার করুন” বা “কপি করুন” দিয়েও পাঠানো যাবে। স্ক্রিনশট পাঠাতে “শেয়ার করুন” বা Messenger বোতাম ব্যবহার করুন — ইমেইল বোতামে ছবি যোগ করা যায় না।",
-lblReportShot:"স্ক্রিনশট (থাকলে যোগ করুন)",reportShotBtnLabel:"স্ক্রিনশট যোগ করুন",reportShotRemoveLabel:"বাদ দিন",
-reportShotNote:"অনেকে কথায় সমস্যা বোঝাতে পারেন না — স্ক্রিনশট দিলে আমরা নিজেরাই দেখতে পাব। স্ক্রিনশট পাঠাতে “শেয়ার করুন” বা Messenger বোতাম ব্যবহার করুন; ইমেইল বোতামে ছবি যোগ করা যায় না। স্ক্রিনশট আপনার ফোনেই থাকবে, আপনি পাঠালেই শুধু যাবে। লাল চিহ্ন দেওয়া সমস্যা থাকলে সেই পর্দার স্ক্রিনশট পাঠান।",
+lblReportShot:"🖼 স্ক্রিনশট পাঠান — লিখতে হবে না",reportShotBtnLabel:"স্ক্রিনশট যোগ করুন",reportShotRemoveLabel:"বাদ দিন",
+reportShotNote:"লিখতে হবে না — লাল চিহ্নসহ পর্দার স্ক্রিনশট পাঠালেই আমরা বুঝব কোথায় সমস্যা। স্ক্রিনশট পাঠাতে “শেয়ার করুন” বা Messenger বোতাম ব্যবহার করুন; ইমেইল বোতামে ছবি যোগ করা যায় না। স্ক্রিনশট আপনার ফোনেই থাকবে, আপনি পাঠালেই শুধু যাবে।",
 reportShotAdded:"স্ক্রিনশট যোগ হয়েছে — “শেয়ার করুন” বা Messenger দিয়ে পাঠান",
 reportShotRemoved:"স্ক্রিনশট বাদ দেওয়া হয়েছে",
 reportShotBad:"শুধু ছবি (স্ক্রিনশট) যোগ করা যাবে",
@@ -794,7 +795,7 @@ recDone:"Recording saved. The closest voice style has been tuned for you.",
 recFail:"Could not record — please allow microphone permission and try again",
 recDeleted:"Recording deleted",
 recConfirmDel:"Delete your voice recording?",
-version:"Version 22",
+version:"Version 23",
 settingsBtnLabel:"Settings",settingsTitle:"⚙ Settings",settingsBackLabel:"Back",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 Listening settings",secAbout:"ℹ️ About the app",
 aboutNote:"Listen to any PDF as audio. Broken/scanned PDFs are read from the page image (OCR). Works online and offline. Zenovia World — Read · Learn · Grow",
@@ -820,7 +821,7 @@ pageBig:(p,t)=>"Page "+p+" <small>/ "+t+"</small>",
 miniPage:(p,t)=>"Page "+p+"/"+t,
 announcePage:(p)=>"Page "+p,
 readHint:"The gold-marked line is the one being read now. Tap any line to start listening from there. A red mark means a possible problem.",
-probLegend:"🔴 Red mark = a possible problem that could not be fixed automatically. When you report it, send a screenshot of this screen so we can see it.",
+probLegend:"🔴 Red word = there is a problem here. No need to write — just send a screenshot of this screen with your report and we will see where the problems are.",
 mainTextSettingNote:"When on, the cover, author/publisher credits, table of contents, page numbers and repeating headers/footers are skipped and only the book's main text is read. Turn it off to read everything.",
 mainTextOn:(pg,ln)=>"📖 Main text only is on — so far "+pg+" page(s) and "+ln+" line(s) (cover/contents/page numbers) have been skipped.",
 mainTextOffNote:"Main text only is off — everything in the PDF will be read.",
@@ -834,18 +835,18 @@ viewerPageOf:(t)=>"/ "+t,viewerReading:(p)=>"🎧 Now listening to page "+p,view
 reportBtnPlayerLabel:"Report a problem",reportBtnSettingsLabel:"Report a problem",secReport:"📮 Report a problem",
 reportSettingNote:"If anything goes wrong in the app, report it here. When a report arrives, Mahmud is told first and the fix is made only with his permission.",
 reportBackLabel:"Back",reportTitle:"📮 Report a problem",
-reportIntro:"Choose the problem and describe it in a line or two. If words are hard, add a screenshot — we can see the problem ourselves. Below you can see exactly what will be sent — check it before sending. You may leave your name/contact empty.",
+reportIntro:"No need to write — just send a screenshot of the screen with the red marks and we will see where the problem is. First add the screenshot, then send it with the Share or Messenger button. You may also write a line or two, but it is optional.",
 lblReportType:"What is the problem?",
 reportTypes:{broken:"Broken/garbled text",wrong:"Reading wrongly",sound:"No sound",other:"Other problem"},
-lblReportDesc:"Describe the problem",reportDescPh:"For example: the text on this page looks broken…",
+lblReportDesc:"Describe the problem (optional)",reportDescPh:"For example: the text on this page looks broken…",
 lblReportContext:"Also send which PDF, page and line has the problem",
 reportContextNote:"When on, the PDF name, page number and the line being read go with the report so the problem can be found. Turn it off to leave them out.",
 lblReportContact:"Your name / contact (optional)",reportContactPh:"Name or mobile number",
 lblReportPreview:"Exactly what will be sent",
 reportMailLabel:"Send by email",reportMessengerLabel:"Send on Messenger",reportShareLabel:"Share",reportCopyLabel:"Copy",
 reportSendNote:"“Send by email” opens your phone's email app with the text ready — just tap send. “Send on Messenger” copies the report text and opens Messenger — paste it there and send. You can also use “Share” or “Copy”. To send a screenshot, use the “Share” or Messenger button — the email button cannot attach a picture.",
-lblReportShot:"Screenshot (add one if you have it)",reportShotBtnLabel:"Add a screenshot",reportShotRemoveLabel:"Remove",
-reportShotNote:"Many people cannot explain a problem in words — with a screenshot we can see it ourselves. To send the screenshot, use the “Share” or Messenger button; the email button cannot attach a picture. The screenshot stays on your phone until you send it. If a problem is marked in red, send a screenshot of that screen.",
+lblReportShot:"🖼 Send a screenshot — no need to write",reportShotBtnLabel:"Add a screenshot",reportShotRemoveLabel:"Remove",
+reportShotNote:"No need to write — just send a screenshot of the screen with the red marks and we will see where the problem is. To send the screenshot, use the “Share” or Messenger button; the email button cannot attach a picture. The screenshot stays on your phone until you send it.",
 reportShotAdded:"Screenshot added — send it with “Share” or Messenger",
 reportShotRemoved:"Screenshot removed",
 reportShotBad:"Only a picture (screenshot) can be added",
@@ -1263,27 +1264,41 @@ if(finished)clearPos();ui()}
 function announceOn(){return store.get("pdfaudio_announce",true)!==false}
 /* ---------- v21: সম্ভাব্য সমস্যা লাল চিহ্নে (যা নিজে থেকে ঠিক করা যায়নি) ---------- */
 /*PROBLEM_MARK_START*/
+/* v23: যেকোনো বাড়তি/ভাঙা/জোড়া লাগা লেখা লাল চিহ্নে — স্ক্রিনশটেই সমস্যা বোঝা যাবে */
 function markProblems(text){
 const src=String(text||"");
 const hasBn=/[\u0980-\u09FF]/.test(src);
-const PARTICLES=new Set(["ও","আর","যে","তো","এবং"]);
+const PARTICLES=new Set(["ও","আর","যে","তো","এবং","সে","কি","র"]);
+const JOIN_PRE2=["শুধুই","শুধু","খুবই","খুব","অনেকটা","অনেক","আবার","এখনো","এখন","তখনো","তখন","যখন","কখন","তারপর","এরপর","সেখানে","এখানে","ওখানে","কোথাও","কখনো","সবসময়","প্রতিদিন","ধীরে","আস্তে","হঠাৎ","সত্যিই","সত্যি","আসলে","প্রায়ই","বারবার","একবার","দুবার","একটু","সামান্য","একেবারে","পুরোপুরি","প্রায়","ভালোভাবে","কাজের","তার","নাম","একদিন","দেখা","পরিচিত","দশজনের","ভাইয়ের"];
+const JOIN_SUF=new Set("পাশ পাশে কাছে মধ্যে জন্য দিকে সঙ্গে সাথে থেকে হয়ে করে নিয়ে দিয়ে গিয়ে এসে মানুষ কথা দিন রাত সময় জায়গা বাড়ি পথে মতো একজন নাম আকাশ ভালো লাগে হয় হয়েছিল করতে বসে দাঁড়িয়ে হেঁটে".split(" "));
+const JOIN_OK=new Set(["মাঝেমাঝে","ধীরেধীরে","আস্তেআস্তে","বারবার","কখনোকখনো","শুধুই","খুবই","অনেকটা","ভালোবাসি","ভালোবাসা","ভালোবাসার"]);
+const isJoined=(w)=>{
+if(JOIN_OK.has(w))return false;
+if(typeof JOINED22!=="undefined"&&JOINED22[w]&&JOINED22[w]!==w)return true;
+for(const pre of JOIN_PRE2){if(w.length>pre.length+1&&w.startsWith(pre)&&JOIN_SUF.has(w.slice(pre.length)))return true}
+return false};
 let count=0,prevCore="";
 const isProblem=(w)=>{
 if(!w)return false;
-if(/[\uFFFD\uE000-\uF8FF]/.test(w))return true;
+if(/[\uFFFD\uE000-\uF8FF\u09F4]/.test(w))return true;
 if(/^[\u2600-\u27BF\u2B00-\u2BFF]+$/.test(w))return true;
-if(/^[*~•·=_#]{3,}$/.test(w))return true;
+if(/^[*~•·=_#]{2,}$/.test(w))return true;
 if(/^[ঙঞংঃঁৎ]+$/.test(w))return true;
 if(/^[অআইঈউঊঋকখগঘঙচছজঝঞটঠডঢণতথদনপফবভমযরলশষসহ]$/.test(w))return true;
 if(/^[\u0981-\u0983\u09BE-\u09CC\u09D7]/.test(w))return true;
 if(/\u09CD$/.test(w)||/\u09CD\u09CD/.test(w))return true;
 if((w.match(/\u09CD/g)||[]).length>=3)return true;
+if(/^[ঙঞটঠডঢণথধফভষঈঊঋ]\u09CD/.test(w))return true;
+if(/(দ্প|দ্ফ|ঙ্ক|ঙ্খ|ঙগ|ঞ্ছ|ঞঝ|ট্ক|ড্গ)/.test(w)&&!/^(অঙ্ক|শঙ্খ|লঙ্ঘন)/.test(w))return true;
+if(/(াা|িি|ীী|ুু|ূূ|েে|ৈৈ|োো|ৌৌ|য়৷|৷)/.test(w))return true;
 if(/[\u0980-\u09FF]/.test(w)&&/[A-Za-z]/.test(w))return true;
-if(/[\u0980-\u09FF][0-9০-৯][\u0980-\u09FF]/.test(w))return true;
+if(/[\u0985-\u09B9\u09DC\u09DD\u09DF][0-9০-৯]|[0-9০-৯][\u0985-\u09B9\u09DC\u09DD\u09DF]/.test(w))return true;
 if(/[\u0980-\u09FF][|~^_=<>\\@#][\u0980-\u09FF]/.test(w))return true;
 if(hasBn&&/^[A-Za-z]{4,}$/.test(w)&&!/[aeiouAEIOU]/.test(w))return true;
-if(w.length>30)return true;
+if(w.length>24)return true;
 if(/(.)\1{3,}/.test(w))return true;
+if(typeof SPELL_FIX!=="undefined"&&SPELL_FIX[w])return true;
+if(isJoined(w))return true;
 return false};
 const html=src.split(/(\s+)/).map(part=>{
 if(!part||/^\s+$/.test(part))return esc(part);
