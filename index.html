@@ -496,7 +496,7 @@ body.reportOpen{overflow:hidden}
 <summary id="secAbout">ℹ️ অ্যাপ সম্পর্কে</summary><div class="setBody">
 <p class="note" id="aboutNote"></p>
 <div class="card" id="installCard" hidden><h2 id="installHeading">ফোনে অ্যাপ হিসেবে রাখুন</h2><p class="note" id="installNote">ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।</p><button class="btn" id="installBtn">📲 অ্যাপ ইনস্টল করুন</button></div>
-<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ২৫</span>
+<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ২৬</span>
 </div></details>
 </div>
 </div>
@@ -672,7 +672,7 @@ recDone:"রেকর্ড সেভ হয়েছে। আপনার ক�
 recFail:"রেকর্ড করা যায়নি — মাইক্রোফোনের অনুমতি দিন, তারপর আবার চেষ্টা করুন",
 recDeleted:"রেকর্ড মুছে ফেলা হয়েছে",
 recConfirmDel:"আপনার কণ্ঠের রেকর্ডটা মুছে ফেলবেন?",
-version:"সংস্করণ ২৫",
+version:"সংস্করণ ২৬",
 settingsBtnLabel:"সেটিংস",settingsTitle:"⚙ সেটিংস",settingsBackLabel:"ফিরে যান",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 শোনার সেটিং",secAbout:"ℹ️ অ্যাপ সম্পর্কে",
 aboutNote:"যেকোনো PDF অডিওতে শুনুন। ভাঙা/স্ক্যান PDF-ও ছবি থেকে পড়ে (OCR) পরিষ্কার শোনাবে। অনলাইন ও অফলাইন দুটোতেই চলবে। Zenovia World — Read · Learn · Grow",
@@ -692,7 +692,7 @@ fixToastOff:"ঠিক আছে — এখন থেকে PDF-এ যেমন
 fixNote:(n)=>"✏️ ভুল ঠিক করে পড়া চালু — এখন পর্যন্ত "+n+"টি ভুল/বাড়তি লেখা ঠিক করা হয়েছে।",
 fixOffNote:"ভুল ঠিক করে পড়া বন্ধ — PDF-এ যেমন আছে তেমনই পড়া হবে।",
 fixReportTitle:"✏️ যা যা ঠিক করা হয়েছে",fixReportEmpty:"এখনো কোনো ভুল ঠিক করা হয়নি।",fixRemoved:"(বাদ দেওয়া হয়েছে)",fixPage:(n)=>"পৃষ্ঠা "+n,fixTapHint:"কোনো লাইনে চাপ দিলে সেই পৃষ্ঠায় যাওয়া যাবে।",
-announceNote:"চালু থাকলে শোনা শুরুর সময় আর প্রতিটি নতুন পৃষ্ঠায় গেলেই কণ্ঠে “পৃষ্ঠা এত” বলে দেবে, যাতে সবসময় জানা যায় কত নম্বর পৃষ্ঠা পর্যন্ত শোনা হলো।",
+announceNote:"চালু থাকলে শুধু যে পৃষ্ঠায় ছাপা পৃষ্ঠা নম্বর আছে, সেই পৃষ্ঠায় কণ্ঠে “পৃষ্ঠা এত” বলবে। নামের পৃষ্ঠা, লেখকের কথা, সূচিপত্র, অধ্যায়ের নাম — যেখানে ছাপা নম্বর নেই, সেখানে পৃষ্ঠা নম্বর বলা হবে না, শুধু লেখাটা পড়া হবে।",
 announceToastOn:"ঠিক আছে — এখন থেকে পৃষ্ঠা নম্বর বলা হবে",
 announceToastOff:"ঠিক আছে — এখন থেকে পৃষ্ঠা নম্বর বলা হবে না",
 pageBig:(p,t)=>"পৃষ্ঠা "+p+" <small>/ "+t+"</small>",
@@ -804,7 +804,7 @@ recDone:"Recording saved. The closest voice style has been tuned for you.",
 recFail:"Could not record — please allow microphone permission and try again",
 recDeleted:"Recording deleted",
 recConfirmDel:"Delete your voice recording?",
-version:"Version 25",
+version:"Version 26",
 settingsBtnLabel:"Settings",settingsTitle:"⚙ Settings",settingsBackLabel:"Back",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 Listening settings",secAbout:"ℹ️ About the app",
 aboutNote:"Listen to any PDF as audio. Broken/scanned PDFs are read from the page image (OCR). Works online and offline. Zenovia World — Read · Learn · Grow",
@@ -824,7 +824,7 @@ fixToastOff:"OK — the PDF will be read exactly as it is now",
 fixNote:(n)=>"✏️ Auto-correct is on — so far "+n+" mistake(s)/extra text fixed.",
 fixOffNote:"Auto-correct is off — the PDF will be read exactly as it is.",
 fixReportTitle:"✏️ What was corrected",fixReportEmpty:"Nothing has been corrected yet.",fixRemoved:"(removed)",fixPage:(n)=>"Page "+n,fixTapHint:"Tap an entry to jump to that page.",
-announceNote:"When on, the voice says the page number when listening starts and whenever a new page begins, so you always know how far you have listened.",
+announceNote:"When on, the voice says the page number only on pages that have a printed page number. Title pages, author's words, contents and chapter headings without a printed number are read without any page announcement.",
 announceToastOn:"OK — page numbers will be announced now",
 announceToastOff:"OK — page numbers will not be announced now",
 pageBig:(p,t)=>"Page "+p+" <small>/ "+t+"</small>",
@@ -1111,7 +1111,7 @@ if(out.length)out[out.length-1].pause=Math.max(out[out.length-1].pause,850)});
 return out.filter(x=>x.t)}
 
 /* প্লেয়ার অবস্থা */
-let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false,limitState:null,resumeChunk:0,resumeChunkPage:0,repeatLines:null,mainScan:null,skipInfo:{},fixInfo:{},fixReport:{},announcedPage:0,curChunk:-1};
+let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false,limitState:null,resumeChunk:0,resumeChunkPage:0,repeatLines:null,mainScan:null,skipInfo:{},fixInfo:{},fixReport:{},announcedPage:0,curChunk:-1,utt:null,printed:{}};
 function fileKeyOf(f){return f.name+"|"+f.size}
 function posAll(){return store.get("pdfaudio_pos",{})}
 function savedPos(key){const p=posAll()[key];return p&&p.percent>0&&p.percent<98?p:null}
@@ -1208,7 +1208,7 @@ document.addEventListener("visibilitychange",()=>{if(!S.on||S.paused)return;
 if(document.hidden){silentOn();mediaSession();return}
 wakeOn();silentOn();
 try{if(speechSynthesis.paused)speechSynthesis.resume();
-else if(!speechSynthesis.speaking&&!speechSynthesis.pending&&S.chunks.length&&S.i<S.chunks.length)speakNext(S.gen)}catch(e){}});
+else if(!uttActive(S.gen)&&!speechSynthesis.speaking&&!speechSynthesis.pending&&S.chunks.length&&S.i<S.chunks.length)speakNext(S.gen)}catch(e){}});
 let silentCtx=null,silentSrc=null;
 function silentOn(){try{if(silentSrc)return;
 const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
@@ -1267,12 +1267,53 @@ store.set("pdfaudio_limit",v);
 ["limitQuick","limitSet"].forEach(id=>{if($(id))$(id).value=v});
 if(S.doc)armLimit();
 toast(L().limitToast(L().limitOpt[v]))}
-function stopAudio(finished){savePos();S.gen++;S.on=false;S.paused=false;silentOff();
+function stopAudio(finished){savePos();S.gen++;S.on=false;S.paused=false;S.utt=null;S.pendingSpeak=false;silentOff();
 clearTimeout(S.sleepH);S.sleepH=null;clearInterval(S.keepH);S.keepH=null;wakeOff();
 try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
 if(finished)clearPos();ui()}
 /* ---------- v17: পৃষ্ঠা নম্বর বলা + চলমান লাইন চিহ্ন ---------- */
 function announceOn(){return store.get("pdfaudio_announce",true)!==false}
+/* ---------- v26: ছাপা পৃষ্ঠা নম্বর থাকলেই ঘোষণা ----------
+   পৃষ্ঠার ওপরের/নিচের ধারের লাইনে একা ছাপা নম্বর (১, - ২ -, [৩], পৃষ্ঠা ৪,
+   Page 5) থাকলে তবেই সেই নম্বর বলা হবে। নামের পৃষ্ঠা, লেখকের কথা,
+   সূচিপত্র, অধ্যায়ের শিরোনামে ছাপা নম্বর না থাকলে ঘোষণা নয়।
+   রোমান সংখ্যা (i, ii) সামনের অংশের চিহ্ন ধরে ঘোষণা করা হয় না। */
+/*PRINTED_PAGE_START*/
+function printedPageNumber(text,total){
+const lines=String(text||"").split("\n").map(x=>x.trim()).filter(Boolean);
+if(!lines.length)return null;
+const edge=[...lines.slice(0,2),...lines.slice(-2)];
+const toNum=d=>{const n=parseInt(String(d).replace(/[০-৯]/g,c=>"০১২৩৪৫৬৭৮৯".indexOf(c)),10);
+return isFinite(n)?n:null};
+for(const line of edge){
+const m=line.match(/^(?:পৃষ্ঠা|page)\s*[:.]?\s*([0-9০-৯]{1,4})$/i)
+||line.match(/^[\[(\-–—]\s*([0-9০-৯]{1,4})\s*[\])\-–—]$/) 
+||line.match(/^[-–—]\s*([0-9০-৯]{1,4})\s*[-–—]$/)
+||line.match(/^([0-9০-৯]{1,4})$/);
+if(!m)continue;
+const n=toNum(m[1]);
+if(n===null||n<1)continue;
+if(total&&n>total&&n>=1000)continue; /* সাল জাতীয় সংখ্যা পৃষ্ঠা নয় */
+return n}
+return null}
+/*PRINTED_PAGE_END*/
+/* ---------- v26: হাইলাইট শুধু এখন পড়া বাক্যে ----------
+   আগে watchdog (speaking=false দেখলেই) ও আগাম onend সোনালি চিহ্ন
+   পরের লাইনে নিয়ে যেত, পড়া শেষ হওয়ার আগেই। এখন: চলমান utterance
+   থাকলে কেউ এগোতে পারবে না; onend অস্বাভাবিক আগে এলে আনুমানিক
+   সর্বনিম্ন পড়ার সময় পর্যন্ত অপেক্ষা করে তবেই পরের বাক্য। */
+/*HIGHLIGHT_SYNC_START*/
+function estMinSpeakMs(text,rate){
+const chars=String(text||"").replace(/\s+/g,"").length;
+const cps=17*(rate>0?rate:0.9); /* সবচেয়ে দ্রুত সম্ভাব্য গতি ধরে সর্বনিম্ন সময় */
+return Math.round(chars/cps*1000)}
+function uttActive(gen){return !!(S.utt&&S.utt.gen===gen&&!S.utt.ended)}
+function advanceDelayMs(tok,now){
+if(!tok)return 0;
+if(tok.boundary>0&&tok.chars>0&&tok.boundary>=tok.chars*0.8)return 0; /* শেষের কাছাকাছি পৌঁছেছে, onend বিশ্বাসযোগ্য */
+const elapsed=(now-tok.started)-(tok.pausedMs||0);
+return Math.max(0,estMinSpeakMs(tok.text,tok.rate)-elapsed)}
+/*HIGHLIGHT_SYNC_END*/
 /* ---------- v21: সম্ভাব্য সমস্যা লাল চিহ্নে (যা নিজে থেকে ঠিক করা যায়নি) ---------- */
 /*PROBLEM_MARK_START*/
 /* v23: যেকোনো বাড়তি/ভাঙা/জোড়া লাগা লেখা লাল চিহ্নে — স্ক্রিনশটেই সমস্যা বোঝা যাবে */
@@ -1351,18 +1392,29 @@ if(S.on){const gen=++S.gen;S.paused=false;S.i=i;
 try{speechSynthesis.cancel()}catch(e){}
 wakeOn();silentOn();ui();speakNext(gen)}
 else{S.resumeChunk=i;S.resumeChunkPage=S.page;markCur(i);startAudio()}}
-function speakAnnounce(gen){
+function speakAnnounce(gen,printed){
 S.announcedPage=S.page;savePos();ui();
-const u=new SpeechSynthesisUtterance(L().announcePage(num(S.page)));
+const sayText=L().announcePage(num(printed));
+const u=new SpeechSynthesisUtterance(sayText);
 const v=pickVoice(LANG);
 if(v){u.voice=v;u.lang=v.lang}else u.lang=LANG==="bn"?"bn-BD":"en-US";
 u.rate=+$("rate").value||0.9;u.pitch=clampPitch(store.get("pdfaudio_pitch",1));
-let done=false;const adv=()=>{if(done||gen!==S.gen||!S.on)return;done=true;
+const tok={gen:gen,idx:-1,text:sayText,chars:sayText.replace(/\s+/g,"").length,
+rate:u.rate,started:Date.now(),pausedMs:0,boundary:0,ended:false,announce:true};
+S.utt=tok;
+let done=false;const adv=()=>{if(done||gen!==S.gen||!S.on)return;done=true;tok.ended=true;
+if(S.utt===tok)S.utt=null;
 setTimeout(()=>{if(gen!==S.gen||!S.on)return;
 if(S.paused){S.pendingSpeak=true;return}speakNext(gen)},250)};
-u.onend=adv;u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled"))return;adv()};
+u.onstart=()=>{tok.started=Date.now()};
+u.onboundary=e=>{if(e&&typeof e.charIndex==="number")tok.boundary=e.charIndex};
+u.onend=()=>{const wait=advanceDelayMs(tok,Date.now());
+if(wait>0)setTimeout(adv,wait);else adv()};
+u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled")){
+if(S.paused){tok.interrupted=true;return}return}adv()};
 try{speechSynthesis.speak(u)}catch(e){adv()}}
 function speakNext(gen){if(gen!==S.gen||!S.on)return;
+if(uttActive(gen))return; /* v26: এখন পড়া বাক্য শেষ না হলে এগোনো নয় */
 if(S.i>=S.chunks.length){
 const st=S.limitState;
 if(st&&st.mode==="pages"&&S.page>=st.endPage){limitStop(S.page+1,0);return}
@@ -1371,19 +1423,31 @@ const noChap=st&&st.mode==="chapters"&&!st.headingsFound;S.limitState=null;
 stopAudio(true);toast(noChap?L().limitNoChapter:L().finished);return}
 const chunk=S.chunks[S.i];
 if(chapterLimitHit(chunk)){limitStop(S.page,S.i);return}
-if(announceOn()&&S.announcedPage!==S.page){speakAnnounce(gen);return}
+const printed=S.printed[S.page];
+if(announceOn()&&S.announcedPage!==S.page&&printed){speakAnnounce(gen,printed);return}
+if(S.announcedPage!==S.page)S.announcedPage=S.page; /* ছাপা নম্বর নেই — ঘোষণা ছাড়াই পড়া */
 savePos();ui();markCur(S.i);
 const u=new SpeechSynthesisUtterance(chunk.t||chunk);
 const cl=detectLang(chunk.t||chunk);const v=pickVoice(cl);
 if(v){u.voice=v;u.lang=v.lang}else{u.lang=cl==="bn"?"bn-BD":"en-US";
 if(!S.warned[cl]){S.warned[cl]=true;toast(cl==="bn"?L().noVoiceBn:L().noVoiceEn)}}
 u.rate=+$("rate").value||0.9;u.pitch=clampPitch(store.get("pdfaudio_pitch",1));
-let done=false;const adv=()=>{if(done||gen!==S.gen||!S.on)return;done=true;
+const sayText=chunk.t||chunk;
+const tok={gen:gen,idx:S.i,text:sayText,chars:String(sayText).replace(/\s+/g,"").length,
+rate:u.rate,started:Date.now(),pausedMs:0,boundary:0,ended:false};
+S.utt=tok;
+let done=false;const adv=()=>{if(done||gen!==S.gen||!S.on)return;done=true;tok.ended=true;
+if(S.utt===tok)S.utt=null;
 const pause=(chunk&&chunk.pause)||350;S.i++;
 setTimeout(()=>{if(gen!==S.gen||!S.on)return;
 if(S.paused){S.pendingSpeak=true;return}speakNext(gen)},pause)};
-u.onend=adv;u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled"))return;adv()};
-try{speechSynthesis.speak(u)}catch(e){stopAudio();toast(L().cantPlay)}}
+u.onstart=()=>{tok.started=Date.now();markCur(tok.idx)}; /* চিহ্ন ঠিক পড়া শুরুর বাক্যেই */
+u.onboundary=e=>{if(e&&typeof e.charIndex==="number")tok.boundary=e.charIndex};
+u.onend=()=>{const wait=advanceDelayMs(tok,Date.now());
+if(wait>0)setTimeout(adv,wait);else adv()}; /* আগাম onend-এ চিহ্ন আগে যাবে না */
+u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled")){
+if(S.paused){tok.interrupted=true;return}return}adv()};
+try{speechSynthesis.speak(u)}catch(e){if(S.utt===tok)S.utt=null;stopAudio();toast(L().cantPlay)}}
 function joinItems(items){
 /* v20: লাইন ধরে সাজিয়ে পড়া — সাজসজ্জা/ঘোরানো লেখা বাদ, তারপর ওপর থেকে নিচে,
    বাঁ থেকে ডানে; যাতে কলাম/সাজ মিশে ভাঙা লেখা না আসে */
@@ -1913,6 +1977,7 @@ const raw=joinItems(tc.items);const cleaned=cleanPdfText(raw);
 let text=cleaned;
 if(needsOcr(raw,cleaned)){
 try{const ocr=await ocrPage(pn,raw);if(ocr)text=ocr}catch(e){toast(L().ocrFail)}}
+S.printed[pn]=printedPageNumber(text,S.total); /* v26: ছাপা নম্বর বাদ যাওয়ার আগেই ধরা */
 let repeat=null;
 if(mainTextOn()||autoCorrectOn()){
 try{repeat=await Promise.race([scanRepeatLines(),
@@ -1946,14 +2011,18 @@ S.spoke=true;ui();prefetchOcr(S.page+1);speakNext(gen)}
 catch(e){if(gen===S.gen&&S.on){stopAudio();toast(L().readFail)}}}
 function startAudio(){if(!S.doc)return;if(S.noSaveKey===S.fileKey)S.noSaveKey="";
 if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast(L().noTts);return}
-if(S.on&&!S.paused){try{speechSynthesis.pause()}catch(e){}S.paused=true;savePos();wakeOff();silentOff();ui();return}
+if(S.on&&!S.paused){try{speechSynthesis.pause()}catch(e){}S.paused=true;
+if(S.utt)S.utt.pauseStartedAt=Date.now(); /* চিহ্ন এখন পড়া বাক্যেই থাকে */
+savePos();wakeOff();silentOff();ui();return}
 if(S.on&&S.paused){try{speechSynthesis.resume()}catch(e){}S.paused=false;wakeOn();silentOn();ui();
+if(S.utt&&S.utt.pauseStartedAt){S.utt.pausedMs=(S.utt.pausedMs||0)+(Date.now()-S.utt.pauseStartedAt);S.utt.pauseStartedAt=0}
+if(S.utt&&S.utt.interrupted){S.utt=null;speakNext(S.gen);return} /* থামানোয় কণ্ঠ কেটে গেলে একই বাক্য আবার */
 if(S.pendingSpeak){S.pendingSpeak=false;speakNext(S.gen)}return}
 const gen=++S.gen;S.on=true;S.paused=false;S.spoke=false;S.announcedPage=0;armLimit();
 wakeOn();silentOn();mediaSession();clearInterval(S.keepH);
 S.keepH=setInterval(()=>{try{if(!S.on||S.paused)return;
 if(speechSynthesis.paused)speechSynthesis.resume();
-else if(!speechSynthesis.speaking&&!speechSynthesis.pending&&S.chunks.length&&S.i<S.chunks.length)speakNext(S.gen)}catch(e){}},8000);
+else if(!uttActive(S.gen)&&!speechSynthesis.speaking&&!speechSynthesis.pending&&S.chunks.length&&S.i<S.chunks.length)speakNext(S.gen)}catch(e){}},8000);
 if(!S.layerPushed){try{history.pushState({pdfAudio:1},"");S.layerPushed=true}catch(e){}}
 ui();speakPage(gen)}
 function gotoPage(n){if(!S.doc)return;if(S.noSaveKey===S.fileKey)S.noSaveKey="";n=Math.max(1,Math.min(S.total,Math.round(n)||1));
@@ -1972,7 +2041,7 @@ S.title=file.name.replace(/\.pdf$/i,"")||"PDF";S.fileKey=fileKeyOf(file);S.noSav
 $("playerCard").hidden=false;$("docTitle").textContent=S.title;$("status").textContent=L().opening;
 let doc;try{doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise}
 catch(e){toast(L().openFail);$("status").textContent=L().openFailStatus;return}
-S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;S.curChunk=-1;S.announcedPage=0;S.repeatLines=null;S.mainScan=null;S.skipInfo={};S.fixInfo={};S.fixReport={};drawMainTextNote();drawFixNote();drawFixReport();
+S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;S.curChunk=-1;S.announcedPage=0;S.repeatLines=null;S.mainScan=null;S.skipInfo={};S.fixInfo={};S.fixReport={};S.printed={};S.utt=null;drawMainTextNote();drawFixNote();drawFixReport();
 const sv=savedPos(S.fileKey);S.page=sv&&sv.page?Math.min(Math.max(1,sv.page),S.total):1;
 S.resumeChunk=sv&&sv.chunk?sv.chunk:0;S.resumeChunkPage=S.resumeChunk?S.page:0;S.limitState=null;
 /* লেখা ভাঙা/স্ক্যান করা হলেও OCR দিয়ে পড়া হবে, তাই পুরো বই স্ক্যান করে সময় নষ্ট নয় */
