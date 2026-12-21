@@ -348,6 +348,7 @@ body.viewerOpen{overflow:hidden}
 <div class="limitRow"><label for="limitQuick" id="lblLimitQuick">কতটা শুনবেন</label>
 <select id="limitQuick"><option value="all">পুরো বই</option><option value="p5">৫ পৃষ্ঠা</option><option value="p10">১০ পৃষ্ঠা</option><option value="p20">২০ পৃষ্ঠা</option><option value="c1">১ অধ্যায়</option><option value="c2">২ অধ্যায়</option></select></div>
 <p class="note" id="mainTextNote" hidden></p>
+<p class="note" id="fixNote" hidden></p>
 <details class="more"><summary id="moreLabel">আরো অপশন</summary>
 <div class="settings">
 <div class="field"><label for="jump" id="lblJump">পৃষ্ঠায় যান</label>
@@ -429,6 +430,8 @@ body.viewerOpen{overflow:hidden}
 <p class="note" id="mainTextSettingNote"></p>
 <label class="toggleRow" for="announceToggle" style="margin-top:14px"><input type="checkbox" id="announceToggle" checked><span id="lblAnnounce">পৃষ্ঠা নম্বর বলুন</span></label>
 <p class="note" id="announceNote"></p>
+<label class="toggleRow" for="fixToggle" style="margin-top:14px"><input type="checkbox" id="fixToggle" checked><span id="lblFix">ভুল ঠিক করে পড়ুন</span></label>
+<p class="note" id="fixSettingNote"></p>
 <p class="note" id="limitNote"></p>
 </div></details>
 
@@ -436,7 +439,7 @@ body.viewerOpen{overflow:hidden}
 <summary id="secAbout">ℹ️ অ্যাপ সম্পর্কে</summary><div class="setBody">
 <p class="note" id="aboutNote"></p>
 <div class="card" id="installCard" hidden><h2 id="installHeading">ফোনে অ্যাপ হিসেবে রাখুন</h2><p class="note" id="installNote">ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।</p><button class="btn" id="installBtn">📲 অ্যাপ ইনস্টল করুন</button></div>
-<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ১৮</span>
+<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ১৯</span>
 </div></details>
 </div>
 </div>
@@ -572,7 +575,7 @@ recDone:"রেকর্ড সেভ হয়েছে। আপনার ক�
 recFail:"রেকর্ড করা যায়নি — মাইক্রোফোনের অনুমতি দিন, তারপর আবার চেষ্টা করুন",
 recDeleted:"রেকর্ড মুছে ফেলা হয়েছে",
 recConfirmDel:"আপনার কণ্ঠের রেকর্ডটা মুছে ফেলবেন?",
-version:"সংস্করণ ১৮",
+version:"সংস্করণ ১৯",
 settingsBtnLabel:"সেটিংস",settingsTitle:"⚙ সেটিংস",settingsBackLabel:"ফিরে যান",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 শোনার সেটিং",secAbout:"ℹ️ অ্যাপ সম্পর্কে",
 aboutNote:"যেকোনো PDF অডিওতে শুনুন। ভাঙা/স্ক্যান PDF-ও ছবি থেকে পড়ে (OCR) পরিষ্কার শোনাবে। অনলাইন ও অফলাইন দুটোতেই চলবে। Zenovia World — Read · Learn · Grow",
@@ -585,6 +588,12 @@ limitToast:(x)=>x==="পুরো বই"?"ঠিক আছে — পুরো 
 limitDone:"শোনা শেষ — সেট করা পর্যন্ত শোনা হয়েছে। ▶ চাপলে পরের জায়গা থেকে চলবে",
 lblMainText:"শুধু মূল লেখা পড়ুন",
 lblAnnounce:"পৃষ্ঠা নম্বর বলুন",
+lblFix:"ভুল ঠিক করে পড়ুন",
+fixSettingNote:"চালু থাকলে PDF-এর বাড়তি লেখা, ভাঙা লাইন আর পরিচিত বানান ভুল নিজে থেকে ঠিক করে শুধু সঠিক লেখাটাই পড়া হবে। নাম বা গল্পের কথা বদলানো হবে না। বন্ধ করলে PDF-এ যেমন আছে তেমনই পড়া হবে।",
+fixToastOn:"ঠিক আছে — এখন থেকে ভুল ঠিক করে পড়া হবে",
+fixToastOff:"ঠিক আছে — এখন থেকে PDF-এ যেমন আছে তেমনই পড়া হবে",
+fixNote:(n)=>"✏️ ভুল ঠিক করে পড়া চালু — এখন পর্যন্ত "+n+"টি ভুল/বাড়তি লেখা ঠিক করা হয়েছে।",
+fixOffNote:"ভুল ঠিক করে পড়া বন্ধ — PDF-এ যেমন আছে তেমনই পড়া হবে।",
 announceNote:"চালু থাকলে শোনা শুরুর সময় আর প্রতিটি নতুন পৃষ্ঠায় গেলেই কণ্ঠে “পৃষ্ঠা এত” বলে দেবে, যাতে সবসময় জানা যায় কত নম্বর পৃষ্ঠা পর্যন্ত শোনা হলো।",
 announceToastOn:"ঠিক আছে — এখন থেকে পৃষ্ঠা নম্বর বলা হবে",
 announceToastOff:"ঠিক আছে — এখন থেকে পৃষ্ঠা নম্বর বলা হবে না",
@@ -665,7 +674,7 @@ recDone:"Recording saved. The closest voice style has been tuned for you.",
 recFail:"Could not record — please allow microphone permission and try again",
 recDeleted:"Recording deleted",
 recConfirmDel:"Delete your voice recording?",
-version:"Version 18",
+version:"Version 19",
 settingsBtnLabel:"Settings",settingsTitle:"⚙ Settings",settingsBackLabel:"Back",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 Listening settings",secAbout:"ℹ️ About the app",
 aboutNote:"Listen to any PDF as audio. Broken/scanned PDFs are read from the page image (OCR). Works online and offline. Zenovia World — Read · Learn · Grow",
@@ -678,6 +687,12 @@ limitToast:(x)=>x==="Whole book"?"OK — the whole book will play non-stop":"OK 
 limitDone:"Listening finished — the set amount is done. Tap ▶ to continue from the next place",
 lblMainText:"Read main text only",
 lblAnnounce:"Announce page number",
+lblFix:"Auto-correct before reading",
+fixSettingNote:"When on, extra text, broken lines and known spelling mistakes in the PDF are fixed automatically and only the correct text is read. Names and the story itself are never changed. Turn it off to read the PDF exactly as it is.",
+fixToastOn:"OK — mistakes will be auto-corrected now",
+fixToastOff:"OK — the PDF will be read exactly as it is now",
+fixNote:(n)=>"✏️ Auto-correct is on — so far "+n+" mistake(s)/extra text fixed.",
+fixOffNote:"Auto-correct is off — the PDF will be read exactly as it is.",
 announceNote:"When on, the voice says the page number when listening starts and whenever a new page begins, so you always know how far you have listened.",
 announceToastOn:"OK — page numbers will be announced now",
 announceToastOff:"OK — page numbers will not be announced now",
@@ -708,7 +723,7 @@ $("appVersion").textContent=d.version;
 "installHeading","installNote","installBtn","recentHeading",
 "voiceHeading","voiceNote","voiceTest","lblPitch","lblStyle",
 "myVoiceHeading","myVoiceNote","recScript",
-"settingsBtnLabel","settingsTitle","settingsBackLabel","secLang","secPlay","secAbout","aboutNote","lblMainText","mainTextSettingNote","lblAnnounce","announceNote","readHint",
+"settingsBtnLabel","settingsTitle","settingsBackLabel","secLang","secPlay","secAbout","aboutNote","lblMainText","mainTextSettingNote","lblAnnounce","announceNote","lblFix","fixSettingNote","readHint",
 "viewPdfLabel","speedLbl","speedDownLbl","speedUpLbl","viewerBackLabel","zoomFit","viewerPrevLabel","viewerNextLabel","viewerGotoLabel","viewerListenLabel"]
 .forEach(id=>{$(id).textContent=d[id]});
 document.querySelectorAll("[data-preset]").forEach(b=>{
@@ -738,7 +753,7 @@ $(id).value=limitChoice()});
 $("langBn").classList.toggle("on",LANG==="bn");
 $("langEn").classList.toggle("on",LANG==="en");
 if(!S.doc)$("status").textContent=d.preparing;
-drawRecent();drawMainTextNote();if(S.chunks.length)renderReading();ui()}
+drawRecent();drawMainTextNote();drawFixNote();if(S.chunks.length)renderReading();ui()}
 function setLang(l){LANG=l==="en"?"en":"bn";store.set("pdfaudio_lang",LANG);applyLang()}
 $("langBn").onclick=()=>setLang("bn");$("langEn").onclick=()=>setLang("en");
 /* সেটিংস প্যানেল: হোমে শুধু PDF, বাকি সব অপশন এখানে */
@@ -928,7 +943,7 @@ if(out.length)out[out.length-1].pause=Math.max(out[out.length-1].pause,850)});
 return out.filter(x=>x.t)}
 
 /* প্লেয়ার অবস্থা */
-let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false,limitState:null,resumeChunk:0,resumeChunkPage:0,repeatLines:null,mainScan:null,skipInfo:{},announcedPage:0,curChunk:-1};
+let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false,limitState:null,resumeChunk:0,resumeChunkPage:0,repeatLines:null,mainScan:null,skipInfo:{},fixInfo:{},announcedPage:0,curChunk:-1};
 function fileKeyOf(f){return f.name+"|"+f.size}
 function posAll(){return store.get("pdfaudio_pos",{})}
 function savedPos(key){const p=posAll()[key];return p&&p.percent>0&&p.percent<98?p:null}
@@ -1296,6 +1311,109 @@ while(out.length&&out[out.length-1]==="")out.pop();
 const joined=out.join("\n").replace(/([A-Za-z\u0980-\u09FF])-\n(?=[a-z\u0980-\u09FF])/g,"$1");
 return{text:joined,skippedLines:skipped,skippedPage:false,reason:""}}
 /*MAIN_TEXT_END*/
+
+/* ---------- v19: ভুল ঠিক করে পড়া (বাড়তি লেখা বাদ, ভাঙা লাইন জোড়া, পরিচিত বানান শুদ্ধ) ---------- */
+function autoCorrectOn(){return store.get("pdfaudio_autocorrect",true)!==false}
+/* শুধু অভিধানের পরিচিত ভুল-রূপই বদলায়; নাম, সংলাপের অর্থ, ঠিক শব্দ ছোঁয়া হয় না */
+const SPELL_FIX={"একাকীত্ব":"একাকিত্ব","একাকীত্বের":"একাকিত্বের","একাকিত্ত":"একাকিত্ব","একাকিত্তের":"একাকিত্বের",
+"বিশ্বীস":"বিশ্বাস","অবিশ্বীস":"অবিশ্বাস","আশ্বীস":"আশ্বাস","সূন্ষ্ন":"সূক্ষ্ম","সুক্ষ্ন":"সূক্ষ্ম","সূক্ষ্ন":"সূক্ষ্ম",
+"পরিপক্ব":"পরিপক্ক","পরিপক্বতা":"পরিপক্কতা","কীপুনি":"কাঁপুনি","কীঁপুনিকে":"কাঁপুনিকে","নিখুত":"নিখুঁত",
+"ছিড়ে":"ছিঁড়ে","বেধে":"বেঁধে","গুরুতৃপূর্ণ":"গুরুত্বপূর্ণ","ব্যক্তিতৃটা":"ব্যক্তিত্বটা","দায়িতেের":"দায়িত্বের",
+"অস্তিতুটুকুই":"অস্তিত্বটুকুই","ক্লীন্ত":"ক্লান্ত","ক্লাস্তিটাকে":"ক্লান্তিটাকে","যতিচিহন":"যতিচিহ্ন","সপর্শ":"স্পর্শ",
+"স্পর্ষ":"স্পর্শ","হৃদয়স্পশী":"হৃদয়স্পর্শী","অপ্লয়োজনীয়":"অপ্রয়োজনীয়","প্লকাশ":"প্রকাশ","প্লাচীর":"প্রাচীর",
+"প্লায়ই":"প্রায়ই","প্লার্থনা":"প্রার্থনা","স্কুদ্র":"ক্ষুদ্র","শতক্তি":"শক্তি","গল্পন":"গল্প","ছোষ্ট":"ছোট্ট",
+"উঠঠল":"উঠল","জগত":"জগৎ","ভূল":"ভুল","ভূলে":"ভুলে","মৃূল্য":"মূল্য","রত্ব":"রত্ন","আহান্ন":"আহ্বান",
+"অগ্নি্পরীক্ষায়":"অগ্নিপরীক্ষায়","অসমাগপ্ড":"অসমাপ্ত","আগ্নহে":"আগ্রহে","কল্নাগুলোর":"কল্পনাগুলোর",
+"গণ্তিতে":"গণ্ডিতে","তীর্থহানের":"তীর্থস্থানের","ধীরহ্ছির":"ধীরস্থির","নিস্তন্ধতাকে":"নিস্তব্ধতাকে",
+"পাঙুলিপির":"পাণ্ডুলিপির","যত্রের":"যত্নের","শেকড়":"শিকড়","সঙন্ধিক্ষণেই":"সন্ধিক্ষণেই","সমুদ্লটাকে":"সমুদ্রটাকে",
+"ঝুঁড়ি":"ঝুড়ি","ঠাণ্ডা":"ঠান্ডা","সৌদা":"সোঁদা","দুূরে":"দূরে","বুঝাই":"বোঝাই","ভবিষ্যতকে":"ভবিষ্যৎকে",
+"প্রযোজন":"প্রয়োজন","প্রযোজনীয়":"প্রয়োজনীয়","ব্যাবহার":"ব্যবহার","ব্যাবস্থা":"ব্যবস্থা","মূহুর্ত":"মুহূর্ত",
+"মূহূর্ত":"মুহূর্ত","অনুভুতি":"অনুভূতি","অনুভূতী":"অনুভূতি","ভালবাসা":"ভালোবাসা","সৃতি":"স্মৃতি","স্মৃতী":"স্মৃতি",
+"প্রিতি":"প্রীতি","বন্ধুত্ত":"বন্ধুত্ব","সত্বা":"সত্তা","মহত্ব":"মহত্ত্ব","কতৃপক্ষ":"কর্তৃপক্ষ","কর্তিপক্ষ":"কর্তৃপক্ষ",
+"প্রতিক্ষা":"প্রতীক্ষা","পরিক্ষা":"পরীক্ষা","নিরিক্ষা":"নিরীক্ষা","দিক্ষা":"দীক্ষা","সুর্য":"সূর্য","পূর্ন":"পূর্ণ",
+"পূর্নিমা":"পূর্ণিমা","দির্ঘ":"দীর্ঘ","শির্ষ":"শীর্ষ","তৃষ্না":"তৃষ্ণা","প্রস্ন":"প্রশ্ন","সপ্ন":"স্বপ্ন",
+"কারন":"কারণ","মরন":"মরণ","চরন":"চরণ","শরন":"শরণ","বরন":"বরণ","হরন":"হরণ","পূরন":"পূরণ","স্মরন":"স্মরণ",
+"উচ্চারন":"উচ্চারণ","ব্যাকরন":"ব্যাকরণ","পরিমান":"পরিমাণ","প্রমান":"প্রমাণ","নির্মান":"নির্মাণ",
+"বিশয়":"বিষয়","সেষ":"শেষ","জানিনা":"জানি না",
+"কিছু ক্ষণ":"কিছুক্ষণ","একটু খানি":"একটুখানি","অন্য রকম":"অন্যরকম","মুহূর্তে ও":"মুহূর্তেও","মুহূর্তে ই":"মুহূর্তেই",
+"সম্পর্ক ও":"সম্পর্কও","সম্পর্ক কে":"সম্পর্ককে","সম্পর্ক টাও":"সম্পর্কটাও","সবকিছু কে":"সবকিছুকে","সবকিছু তে":"সবকিছুতে",
+"বন্ধু দের":"বন্ধুদের","আলাইকু ম":"আলাইকুম","কিছু তেই":"কিছুতেই","অনুভূ তি":"অনুভূতি","নতু ন":"নতুন",
+"তু মি":"তুমি","ভু ল":"ভুল","চু প":"চুপ","ক্ষো ভ":"ক্ষোভ","করি নি":"করিনি","বুঝি নি":"বুঝিনি","লাগে নি":"লাগেনি",
+"কয়েক শো":"কয়েকশো","শত বার":"শতবার","যত দিন":"যতদিন","পরিবর্ত নে":"পরিবর্তনে","পরিবর্ত নের":"পরিবর্তনের",
+"অনাকাঙ্ক্ষি ত":"অনাকাঙ্ক্ষিত","অপরিবর্তি ত":"অপরিবর্তিত","কাঙ্ক্ষি ত":"কাঙ্ক্ষিত","নির্দি ষ্ট":"নির্দিষ্ট",
+"নির্ভ য়ে":"নির্ভয়ে","নির্ভ র":"নির্ভর","আক্রো শে":"আক্রোশে","কর্ক শ":"কর্কশ","প্রকৃ ত":"প্রকৃত",
+"দুর্দি নের":"দুর্দিনের","আলোকবর্তি কা":"আলোকবর্তিকা","বোধটুকু র":"বোধটুকুর","মুহূর্ত কে":"মুহূর্তকে",
+"মুহূর্ত টাকে":"মুহূর্তটাকে","অংশটুকু ও":"অংশটুকুও","তারা ও":"তারাও","যে মনভাবে":"যেমনভাবে","মাথা চাড়া":"মাথাচাড়া"};
+const BNCH="\\u0980-\\u09FF";
+function autoCorrectText(text,repeatLines){
+let count=0;let t=String(text||"");
+const bump=(re,fn)=>{t=t.replace(re,(...a)=>{const r=fn(...a);if(r!==a[0])count++;return r})};
+/* বানান: অভিধান ধরে, শব্দের সীমানা মেনে */
+for(const wrong in SPELL_FIX){
+const re=new RegExp("(?<!["+BNCH+"])"+wrong.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?!["+BNCH+"])","g");
+bump(re,()=>SPELL_FIX[wrong])}
+/* বাংলা শব্দের ভেতরে ঢুকে যাওয়া অঙ্ক (OCR/ভাঙা লেখা): মাহমু১দ → মাহমুদ */
+const BNLET="\\u0985-\\u09B9\\u09BE-\\u09CC\\u09D7";
+bump(new RegExp("(?<=["+BNLET+"])[0-9০-৯]{1,2}(?=["+BNLET+"])","g"),()=>"");
+/* লাইনের শেষে/মাঝে বাড়তি সংখ্যা (সাজসজ্জা/পৃষ্ঠা-চিহ্ন): “…হাঁটা, ৩৩” */
+const NUMCTX=/(পৃষ্ঠা|অধ্যায়|পরিচ্ছেদ|সাল|বছর|টাকা|নম্বর|খ্রিষ্টাব্দ|বঙ্গাব্দ|তারিখ|সময়|ঘণ্টা|মিনিট|সেকেন্ড|জন|টি|টা|খানা|বার|দিন|মাস|কেজি|গ্রাম|কিলোমিটার|মিটার|শতাংশ|ভাগ|অংশ|পর্ব|খণ্ড|সংখ্যা|নং|মোট|দাম|মূল্য|বয়স|ওজন|দৈর্ঘ্য|প্রস্থ|উচ্চতা|পরিমাণ|আয়|ব্যয়|খরচ|লাভ|ক্ষতি|বেতন|ভাড়া|জমা|ঋণ|পাওনা|দেনা|প্রায়|মাত্র)\s*$/;
+t=t.split("\n").map(line=>{
+let l=line;
+l=l.replace(/([।.!?…])\s*[0-9০-৯]{1,4}\s*$/,(m,p)=>{count++;return p});
+l=l.replace(/([,;:])\s*[0-9০-৯]{1,3}\s*$/,(m,p)=>{count++;return p});
+l=l.replace(/([।,;:])\s*[0-9০-৯]{1,3}\s+(?=[\u0980-\u09FF])/g,(m,p)=>{count++;return p+" "});
+const tail=l.match(/^(.*?[\u0980-\u09FF])\s+([0-9০-৯]{1,4})\s*$/);
+if(tail&&!/^[0-9০-৯]{4}$/.test(tail[2])&&!NUMCTX.test(tail[1])&&tail[1].length>=25){count++;l=tail[1]}
+return l}).join("\n");
+/* চিহ্ন-মাত্র টুকরো ও ভাঙা লেখার অদ্ভুত লাতিন টুকরো */
+bump(/(^|\s)[|~^_=<>\\]{1,3}(?=\s|$)/g,(m,a)=>a);
+const KEEP_LATIN=new Set("PDF OK AI TV SMS SIM Dr Mr Mrs Ms Prof St AM PM".split(" "));
+bump(/(^|\s)([A-Za-z]{4,})(?=[\s।,.!?…;:]|$)/g,(m,a,w)=>{
+if(KEEP_LATIN.has(w)||/[aeiouAEIOU]/.test(w))return m;
+if(!/[\u0980-\u09FF]/.test(t))return m;return a});
+/* লাইন ধরে: হেডার-টুকরো, ওয়াটারমার্ক-শব্দ, পরপর একই লাইন বাদ */
+const seenCount={};const outLines=[];let prevNorm="";
+for(const raw of t.split("\n")){
+const l=raw.trim();const norm=l.replace(/\s+/g," ").toLowerCase();
+if(!l){outLines.push("");continue}
+if(norm===prevNorm&&l.length>=4){count++;continue}
+if(repeatLines&&l.length<=60&&!/[।.!?…]$/.test(l)&&repeatLines.has(mtNorm(l))){count++;continue}
+if(l.length<=40&&/(draft|sample|watermark|নমুনা কপি|খসড়া কপি)/i.test(l)){count++;continue}
+seenCount[norm]=(seenCount[norm]||0)+1;
+if(seenCount[norm]>=3&&l.length<=30&&!/[।.!?…]$/.test(l)){count++;continue}
+prevNorm=norm;outLines.push(l)}
+t=outLines.join("\n");
+/* ভাঙা লাইন জোড়া: বাক্য শেষ না হলে পরের লাইন একই বাক্যে */
+const CONT=/^(এবং|কিন্তু|তবে|কারণ|যেখানে|যখন|তখন|আর|ও|যে|যা|তার|এর|সে|তারা|আমি|তুমি|করে|হয়ে|দিয়ে|নিয়ে|থেকে|কাছে|মধ্যে|জন্য|মতো|বলে|শুনে|দেখে|এসে|গিয়ে|হলো|ছিল|আছে|নেই|হবে|করল|বলল)(?=$|[\s।,.!?…;:])/;
+const paras=t.split(/\n{2,}/);const joinedParas=[];
+for(const para of paras){
+const lines=para.split("\n").map(x=>x.trim()).filter(Boolean);
+if(!lines.length)continue;
+let cur=lines[0];
+for(let i=1;i<lines.length;i++){
+const next=lines[i];
+if(!/[।.!?…:”"]$/.test(cur)&&cur.length>=25&&/^[\u0980-\u09FF]/.test(next)){cur=cur+" "+next;count++}
+else{joinedParas.push(cur);cur=next}}
+joinedParas.push(cur)}
+t=joinedParas.join("\n\n");
+/* অনুচ্ছেদ ভেঙে বাক্য চললে জোড়া */
+t=t.replace(/([^\n।.!?…:”"])\n\n(?=[\u0980-\u09FF])/g,(m,a,off,str)=>{
+const rest=str.slice(off+3,off+40);
+if(CONT.test(rest)){count++;return a+" "}return m});
+/* পরপর একই বাক্য বাদ */
+const sents=t.split(/(?<=[।.!?…])\s+/);const kept=[];let prevS="";
+for(const snt of sents){const n=snt.trim().replace(/\s+/g," ");
+if(n&&n===prevS&&n.length>=10){count++;continue}
+prevS=n;kept.push(snt)}
+t=kept.join(" ");
+t=t.replace(/\s+([।,.!?…;:])/g,"$1").replace(/[ \t]{2,}/g," ").replace(/\n{3,}/g,"\n\n").trim();
+return{text:t,count:count}}
+function drawFixNote(){const el=$("fixNote");if(!el)return;
+if(!S.doc){el.hidden=true;return}
+el.hidden=false;
+if(!autoCorrectOn()){el.textContent=L().fixOffNote;return}
+let n=0;for(const k in S.fixInfo)n+=S.fixInfo[k]||0;
+el.textContent=L().fixNote(num(n))}
 function drawMainTextNote(){const el=$("mainTextNote");if(!el)return;
 if(!S.doc){el.hidden=true;return}
 el.hidden=false;
@@ -1330,14 +1448,20 @@ const raw=joinItems(tc.items);const cleaned=cleanPdfText(raw);
 let text=cleaned;
 if(needsOcr(raw,cleaned)){
 try{const ocr=await ocrPage(pn,raw);if(ocr)text=ocr}catch(e){toast(L().ocrFail)}}
-if(mainTextOn()){
 let repeat=null;
+if(mainTextOn()||autoCorrectOn()){
 try{repeat=await Promise.race([scanRepeatLines(),
-new Promise(r=>setTimeout(()=>r(null),6000))])}catch(e){}
+new Promise(r=>setTimeout(()=>r(null),6000))])}catch(e){}}
+if(mainTextOn()){
 const f=filterMainText(text,pn,S.total,repeat);
 S.skipInfo[pn]={page:f.skippedPage?1:0,lines:f.skippedPage?0:f.skippedLines};
 drawMainTextNote();
-return f.text}
+text=f.text}
+if(autoCorrectOn()&&text){
+const fx=autoCorrectText(text,repeat);
+S.fixInfo[pn]=fx.count;drawFixNote();
+return fx.text}
+S.fixInfo[pn]=0;drawFixNote();
 return text}
 async function speakPage(gen){try{const text=await pageText(S.page);
 if(gen!==S.gen||!S.on)return;
@@ -1383,7 +1507,7 @@ S.title=file.name.replace(/\.pdf$/i,"")||"PDF";S.fileKey=fileKeyOf(file);S.noSav
 $("playerCard").hidden=false;$("docTitle").textContent=S.title;$("status").textContent=L().opening;
 let doc;try{doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise}
 catch(e){toast(L().openFail);$("status").textContent=L().openFailStatus;return}
-S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;S.curChunk=-1;S.announcedPage=0;S.repeatLines=null;S.mainScan=null;S.skipInfo={};drawMainTextNote();
+S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;S.curChunk=-1;S.announcedPage=0;S.repeatLines=null;S.mainScan=null;S.skipInfo={};S.fixInfo={};drawMainTextNote();drawFixNote();
 const sv=savedPos(S.fileKey);S.page=sv&&sv.page?Math.min(Math.max(1,sv.page),S.total):1;
 S.resumeChunk=sv&&sv.chunk?sv.chunk:0;S.resumeChunkPage=S.resumeChunk?S.page:0;S.limitState=null;
 /* লেখা ভাঙা/স্ক্যান করা হলেও OCR দিয়ে পড়া হবে, তাই পুরো বই স্ক্যান করে সময় নষ্ট নয় */
@@ -1449,6 +1573,14 @@ $("announceToggle").onchange=e=>{
 store.set("pdfaudio_announce",!!e.target.checked);
 if(e.target.checked)S.announcedPage=0;
 toast(e.target.checked?L().announceToastOn:L().announceToastOff)};
+$("fixToggle").checked=autoCorrectOn();
+$("fixToggle").onchange=e=>{
+store.set("pdfaudio_autocorrect",!!e.target.checked);
+toast(e.target.checked?L().fixToastOn:L().fixToastOff);
+drawFixNote();
+if(S.doc&&S.on){const gen=++S.gen;S.paused=false;S.announcedPage=0;
+try{speechSynthesis.cancel()}catch(err){}ui();speakPage(gen)}
+else if(S.doc){pageText(S.page).then(t=>{S.chunks=splitSentences(t);S.curChunk=-1;renderReading(t);ui()}).catch(()=>{})}};
 $("limitQuick").onchange=e=>setLimitChoice(e.target.value);
 $("limitSet").onchange=e=>setLimitChoice(e.target.value);
 addEventListener("popstate",()=>{if(!$("viewerPage").hidden)return;S.layerPushed=false;savePos()});
