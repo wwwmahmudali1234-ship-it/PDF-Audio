@@ -316,6 +316,16 @@ padding:0 2px;text-decoration:underline wavy #f87171 2px;text-underline-offset:3
 .pageImgWrap{background:rgba(0,0,0,.30);border:1px solid rgba(242,201,107,.35);border-radius:18px;padding:10px;margin:8px 0;text-align:center}
 #pageImg{width:100%;height:auto;display:block;border-radius:10px;background:#fff;box-shadow:0 14px 36px rgba(0,0,0,.5)}
 #pageImgMsg{color:var(--muted);font-size:14px;padding:18px 8px}
+/* v29: সোনালি চিহ্ন সরাসরি আসল পৃষ্ঠার ছবির লাইনের ওপরে */
+.pageStage{position:relative;line-height:0}
+#pageOverlay{position:absolute;inset:0;pointer-events:none;border-radius:10px;overflow:hidden}
+.ovLine{position:absolute;background:rgba(242,201,107,.42);border-radius:3px;mix-blend-mode:multiply}
+.ovLine.cur{background:rgba(245,176,32,.66);outline:1.5px solid rgba(160,105,0,.85)}
+.ovLine.prob{background:rgba(220,50,50,.34);outline:1.5px solid rgba(190,30,30,.8)}
+.ovBand{position:absolute;left:0;right:0;background:rgba(242,201,107,.30);mix-blend-mode:multiply}
+.ovBand.cur{background:rgba(245,176,32,.5)}
+#textDetails{margin-top:8px;text-align:left}
+#textDetails>summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:14px;padding:6px 2px}
 .pageNavRow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .pageNavRow .btn{flex:1;padding:12px 8px;font-size:15px;min-width:100px}
 .pageNavRow .skipBtn{background:linear-gradient(135deg,#ffd98a,var(--gold));color:#2a1c04;font-weight:900}
@@ -419,11 +429,14 @@ body.reportOpen{overflow:hidden}
 <button class="btn alt" id="restartBtn" style="padding:10px 16px;font-size:15px;width:100%">শুরু থেকে</button></div>
 </div></details>
 <details class="more" id="readPanel" open><summary id="pageTextHeading">এই পৃষ্ঠার পুরো লেখা</summary>
-<div class="pageImgWrap"><div id="pageImgMsg">পৃষ্ঠা তৈরি হচ্ছে…</div><canvas id="pageImg" hidden></canvas></div>
+<div class="pageImgWrap"><div id="pageImgMsg">পৃষ্ঠা তৈরি হচ্ছে…</div><div class="pageStage" id="pageStage" hidden><canvas id="pageImg"></canvas><div id="pageOverlay"></div></div></div>
 <div class="pageNavRow"><button class="btn alt" id="navPrevBtn" type="button">⏮ <span id="navPrevLabel">আগের পৃষ্ঠা</span></button><button class="btn skipBtn" id="skipPageBtn" type="button">⏭ <span id="skipPageLabel">এই পৃষ্ঠা শুনব না</span></button><button class="btn alt" id="navNextBtn" type="button"><span id="navNextLabel">পরের পৃষ্ঠা</span> ⏭</button></div>
 <div class="pageJumpRow"><label for="pageJumpIn" id="pageJumpLabel" style="font-weight:800;color:var(--gold)">পৃষ্ঠায় যান</label><input type="number" id="pageJumpIn" min="1" aria-label="পৃষ্ঠা নম্বর"><button class="btn alt" id="pageJumpBtn" type="button" style="padding:10px 18px;font-size:15px">যান</button></div>
-<div class="readBtnRow"><button class="btn alt" id="expandTextBtn" type="button">↕ <span id="expandTextLabel">পুরো লেখা বড় করে দেখুন</span></button><button class="btn gold" id="fullPageBtn2" type="button">📄 <span id="fullPageLabel2">পুরো পৃষ্ঠা দেখুন</span></button></div>
-<div id="pageText">—</div><p class="probLegend" id="probLegend" hidden></p><p class="readHint" id="readHint"></p></details>
+<div class="readBtnRow"><button class="btn gold" id="fullPageBtn2" type="button">📄 <span id="fullPageLabel2">পুরো পৃষ্ঠা দেখুন</span></button></div>
+<p class="probLegend" id="probLegend" hidden></p><p class="readHint" id="readHint"></p>
+<details id="textDetails"><summary id="textShowLabel">লেখা দেখুন (সমস্যা থাকলে)</summary>
+<button class="btn alt" id="expandTextBtn" type="button" style="margin:6px 0">↕ <span id="expandTextLabel">পুরো লেখা বড় করে দেখুন</span></button>
+<div id="pageText">—</div></details></details>
 </div>
 
 <div class="card" id="recentCard" hidden>
@@ -510,7 +523,7 @@ body.reportOpen{overflow:hidden}
 <summary id="secAbout">ℹ️ অ্যাপ সম্পর্কে</summary><div class="setBody">
 <p class="note" id="aboutNote"></p>
 <div class="card" id="installCard" hidden><h2 id="installHeading">ফোনে অ্যাপ হিসেবে রাখুন</h2><p class="note" id="installNote">ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।</p><button class="btn" id="installBtn">📲 অ্যাপ ইনস্টল করুন</button></div>
-<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ২৮</span>
+<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ২৯</span>
 </div></details>
 </div>
 </div>
@@ -632,7 +645,7 @@ dropNote:'ভাঙা লেখা বা স্ক্যান করা PDF �
 prevPage:"আগের পৃষ্ঠা",nextPage:"পরের পৃষ্ঠা",playPause:"চালান বা থামান",stop:"বন্ধ",
 lblRate:"গতি",lblSleep:"ঘুমের টাইমার",lblLimit:"কতটা শুনবেন",lblLimitQuick:"কতটা শুনবেন",lblJump:"পৃষ্ঠায় যান",lblRestart:"আবার শুরু",
 sleepOff:"বন্ধ",min:"মি.",jump:"যান",jumpAria:"পৃষ্ঠা নম্বর",restart:"শুরু থেকে",
-pageTextHeading:"এই পৃষ্ঠা (সোনালি = পড়া হয়ে গেছে, গাঢ় সোনালি = এখন পড়া হচ্ছে)",navPrevLabel:"আগের পৃষ্ঠা",navNextLabel:"পরের পৃষ্ঠা",skipPageLabel:"এই পৃষ্ঠা শুনব না",pageJumpLabel:"পৃষ্ঠায় যান",pageImgLoading:"পৃষ্ঠা তৈরি হচ্ছে…",skipToast:(p)=>"ঠিক আছে — এই পৃষ্ঠা বাদ, পৃষ্ঠা "+p+" থেকে শুনুন",lastPageToast:"এটাই শেষ পৃষ্ঠা",fullPageLabel:"পুরো পৃষ্ঠা দেখুন",fullPageLabel2:"পুরো পৃষ্ঠা দেখুন",zoomPage:"পুরো পৃষ্ঠা",expandTextLabel:"পুরো লেখা বড় করে দেখুন",expandTextLabelOff:"লেখা ছোট করুন",moreLabel:"আরো অপশন",installHeading:"ফোনে অ্যাপ হিসেবে রাখুন",
+pageTextHeading:"এই পৃষ্ঠা (সোনালি = পড়া হয়ে গেছে, গাঢ় সোনালি = এখন পড়া হচ্ছে)",navPrevLabel:"আগের পৃষ্ঠা",navNextLabel:"পরের পৃষ্ঠা",skipPageLabel:"এই পৃষ্ঠা শুনব না",pageJumpLabel:"পৃষ্ঠায় যান",pageImgLoading:"পৃষ্ঠা তৈরি হচ্ছে…",textShowLabel:"লেখা দেখুন (সমস্যা থাকলে)",skipToast:(p)=>"ঠিক আছে — এই পৃষ্ঠা বাদ, পৃষ্ঠা "+p+" থেকে শুনুন",lastPageToast:"এটাই শেষ পৃষ্ঠা",fullPageLabel:"পুরো পৃষ্ঠা দেখুন",fullPageLabel2:"পুরো পৃষ্ঠা দেখুন",zoomPage:"পুরো পৃষ্ঠা",expandTextLabel:"পুরো লেখা বড় করে দেখুন",expandTextLabelOff:"লেখা ছোট করুন",moreLabel:"আরো অপশন",installHeading:"ফোনে অ্যাপ হিসেবে রাখুন",
 installNote:"ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।",installBtn:"📲 অ্যাপ ইনস্টল করুন",
 recentHeading:"আগে শোনা PDF",
 recentNote:"নিরাপত্তার জন্য ব্রাউজার ফাইল মনে রাখতে পারে না — আবার শুনতে একই PDF আবার বেছে নিন, আগের জায়গা থেকেই শুরু হবে।",
@@ -686,7 +699,7 @@ recDone:"রেকর্ড সেভ হয়েছে। আপনার ক�
 recFail:"রেকর্ড করা যায়নি — মাইক্রোফোনের অনুমতি দিন, তারপর আবার চেষ্টা করুন",
 recDeleted:"রেকর্ড মুছে ফেলা হয়েছে",
 recConfirmDel:"আপনার কণ্ঠের রেকর্ডটা মুছে ফেলবেন?",
-version:"সংস্করণ ২৮",
+version:"সংস্করণ ২৯",
 settingsBtnLabel:"সেটিংস",settingsTitle:"⚙ সেটিংস",settingsBackLabel:"ফিরে যান",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 শোনার সেটিং",secAbout:"ℹ️ অ্যাপ সম্পর্কে",
 aboutNote:"যেকোনো PDF অডিওতে শুনুন। ভাঙা/স্ক্যান PDF-ও ছবি থেকে পড়ে (OCR) পরিষ্কার শোনাবে। অনলাইন ও অফলাইন দুটোতেই চলবে। Zenovia World — Read · Learn · Grow",
@@ -764,7 +777,7 @@ dropNote:'Even broken-text or scanned PDFs are read from the page image (OCR) an
 prevPage:"Previous page",nextPage:"Next page",playPause:"Play or pause",stop:"Stop",
 lblRate:"Speed",lblSleep:"Sleep timer",lblLimit:"How much to listen",lblLimitQuick:"How much to listen",lblJump:"Go to page",lblRestart:"Restart",
 sleepOff:"Off",min:"min",jump:"Go",jumpAria:"Page number",restart:"From start",
-pageTextHeading:"This page (gold = already read, deep gold = being read now)",navPrevLabel:"Previous page",navNextLabel:"Next page",skipPageLabel:"Skip this page",pageJumpLabel:"Go to page",pageImgLoading:"Preparing page…",skipToast:(p)=>"OK — page skipped, listening from page "+p,lastPageToast:"This is the last page",fullPageLabel:"See full page",fullPageLabel2:"See full page",zoomPage:"Full page",expandTextLabel:"Expand full text",expandTextLabelOff:"Shrink text",moreLabel:"More options",installHeading:"Keep it as an app on your phone",
+pageTextHeading:"This page (gold = already read, deep gold = being read now)",navPrevLabel:"Previous page",navNextLabel:"Next page",skipPageLabel:"Skip this page",pageJumpLabel:"Go to page",pageImgLoading:"Preparing page…",textShowLabel:"Show text (if there is a problem)",skipToast:(p)=>"OK — page skipped, listening from page "+p,lastPageToast:"This is the last page",fullPageLabel:"See full page",fullPageLabel2:"See full page",zoomPage:"Full page",expandTextLabel:"Expand full text",expandTextLabelOff:"Shrink text",moreLabel:"More options",installHeading:"Keep it as an app on your phone",
 installNote:"Install it to open from your home screen, even offline.",installBtn:"📲 Install app",
 recentHeading:"Recently listened PDFs",
 recentNote:"For security the browser cannot remember files — pick the same PDF again to continue from where you left off.",
@@ -818,7 +831,7 @@ recDone:"Recording saved. The closest voice style has been tuned for you.",
 recFail:"Could not record — please allow microphone permission and try again",
 recDeleted:"Recording deleted",
 recConfirmDel:"Delete your voice recording?",
-version:"Version 28",
+version:"Version 29",
 settingsBtnLabel:"Settings",settingsTitle:"⚙ Settings",settingsBackLabel:"Back",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 Listening settings",secAbout:"ℹ️ About the app",
 aboutNote:"Listen to any PDF as audio. Broken/scanned PDFs are read from the page image (OCR). Works online and offline. Zenovia World — Read · Learn · Grow",
@@ -896,7 +909,7 @@ const d=L();document.documentElement.lang=LANG;document.title=d.title;
 $("appName").textContent=d.appName;$("appSub").textContent=d.appSub;
 $("appVersion").textContent=d.version;
 ["pickLabel",
-"lblRate","lblSleep","lblLimit","lblLimitQuick","limitNote","lblJump","lblRestart","pageTextHeading","moreLabel",
+"lblRate","lblSleep","lblLimit","lblLimitQuick","limitNote","lblJump","lblRestart","pageTextHeading","moreLabel","textShowLabel",
 "installHeading","installNote","installBtn","recentHeading",
 "voiceHeading","voiceNote","voiceTest","lblPitch","lblStyle",
 "myVoiceHeading","myVoiceNote","recScript",
@@ -1125,7 +1138,7 @@ if(out.length)out[out.length-1].pause=Math.max(out[out.length-1].pause,850)});
 return out.filter(x=>x.t)}
 
 /* প্লেয়ার অবস্থা */
-let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false,limitState:null,resumeChunk:0,resumeChunkPage:0,repeatLines:null,mainScan:null,skipInfo:{},fixInfo:{},fixReport:{},announcedPage:0,curChunk:-1,utt:null,printed:{},readUpTo:{}};
+let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false,limitState:null,resumeChunk:0,resumeChunkPage:0,repeatLines:null,mainScan:null,skipInfo:{},fixInfo:{},fixReport:{},announcedPage:0,curChunk:-1,utt:null,printed:{},readUpTo:{},lineBoxes:{}};
 function fileKeyOf(f){return f.name+"|"+f.size}
 function posAll(){return store.get("pdfaudio_pos",{})}
 function savedPos(key){const p=posAll()[key];return p&&p.percent>0&&p.percent<98?p:null}
@@ -1396,7 +1409,7 @@ const marked=markProblems(c.t||c);probCount+=marked.count;
 return '<span class="sent" data-sent="'+i+'">'+marked.html+'</span>'}).join(" ");
 if(legend){legend.hidden=!probCount;legend.textContent=L().probLegend}
 box.querySelectorAll("[data-sent]").forEach(el=>{el.onclick=()=>tapSentence(+el.dataset.sent)});
-markCur(S.curChunk,false)}
+markCur(S.curChunk,false);if(typeof drawOverlay==="function")drawOverlay()}
 function markCur(i,scroll){
 S.curChunk=i;const box=$("pageText");if(!box)return;
 if(i>=0){const prev=S.readUpTo[S.page];if(prev===undefined||i>prev)S.readUpTo[S.page]=i}
@@ -1408,7 +1421,8 @@ el.classList.toggle("cur",on);
 el.classList.toggle("done",!on&&idx<=doneUpTo);
 if(on)cur=el});
 if(cur&&scroll!==false){
-try{box.scrollTop=Math.max(0,cur.offsetTop-box.clientHeight/2+cur.offsetHeight/2)}catch(e){}}}
+try{box.scrollTop=Math.max(0,cur.offsetTop-box.clientHeight/2+cur.offsetHeight/2)}catch(e){}}
+if(typeof drawOverlay==="function")drawOverlay()}
 function tapSentence(i){
 if(!S.doc||i<0||i>=S.chunks.length)return;
 if(S.on){const gen=++S.gen;S.paused=false;S.i=i;
@@ -1523,7 +1537,7 @@ function needsOcr(raw,cleaned){const g=garbleScore(raw);
 if(g.bn>=40&&(g.score>0.08||g.shortRatio>0.4))return true;
 if(String(cleaned||"").trim().length<20)return true;
 return false}
-const ocrMem=new Map();let ocrChain=Promise.resolve(),ocrWorkerP=null,ocrWorkerLangs="";
+const ocrMem=new Map(),ocrBoxMem=new Map();let ocrChain=Promise.resolve(),ocrWorkerP=null,ocrWorkerLangs="";
 function idb(){return new Promise((res,rej)=>{try{
 const r=indexedDB.open("pdfaudio-ocr",1);
 r.onupgradeneeded=()=>{r.result.createObjectStore("pages")};
@@ -1532,11 +1546,11 @@ async function ocrCacheGet(key){if(ocrMem.has(key))return ocrMem.get(key);
 try{const db=await idb();const v=await new Promise((res,rej)=>{
 const rq=db.transaction("pages").objectStore("pages").get(key);
 rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error)});
-if(v&&v.text){ocrMem.set(key,v.text);return v.text}}catch(e){}
+if(v&&v.text){ocrMem.set(key,v.text);if(v.boxes)ocrBoxMem.set(key,v.boxes);return v.text}}catch(e){}
 return null}
-async function ocrCacheSet(key,text){ocrMem.set(key,text);
+async function ocrCacheSet(key,text,boxes){ocrMem.set(key,text);if(boxes)ocrBoxMem.set(key,boxes);
 try{const db=await idb();db.transaction("pages","readwrite").objectStore("pages")
-.put({text:text,ts:Date.now()},key)}catch(e){}}
+.put({text:text,boxes:boxes||null,ts:Date.now()},key)}catch(e){}}
 async function ocrCacheDeletePrefix(prefix){for(const k of[...ocrMem.keys()])
 if(k.startsWith(prefix))ocrMem.delete(k);
 try{const db=await idb();const store=db.transaction("pages","readwrite").objectStore("pages");
@@ -1613,7 +1627,7 @@ function ocrClean(t){return cleanPdfText(collapseGarbage(stripOrnamentsText(Stri
    বাড়তি অক্ষর আসত। বর্ডার না থাকলে ছবি যেমন আছে তেমনই যায়। */
 function prepOcrCanvas(cv){
 try{
-const w=cv.width,h=cv.height;if(w<400||h<400)return cv;
+const w=cv.width,h=cv.height;if(w<400||h<400){cv._crop={x0:0,y0:0,W:w,H:h};return cv}
 const cx=cv.getContext("2d",{willReadFrequently:true});
 const img=cx.getImageData(0,0,w,h),d=img.data;
 const lum=(x,y)=>{const i=(y*w+x)*4;return (d[i]*3+d[i+1]*6+d[i+2])/10};
@@ -1634,7 +1648,7 @@ if(rowLight(Math.floor(h*.5))>0.6){
 y0=scanIn(rowLight,0,Math.floor(h*.14),4);
 y1=scanIn(rowLight,h-1,Math.floor(h*.86),-4)}
 const cw=x1-x0+1,ch=y1-y0+1;
-if(cw<w*.55||ch<h*.55)return cv;
+if(cw<w*.55||ch<h*.55){cv._crop={x0:0,y0:0,W:w,H:h};return cv}
 const out=document.createElement("canvas");out.width=cw;out.height=ch;
 const ox=out.getContext("2d");ox.fillStyle="#fff";ox.fillRect(0,0,cw,ch);
 ox.drawImage(cv,x0,y0,cw,ch,0,0,cw,ch);
@@ -1644,13 +1658,13 @@ for(let i=0;i<d2.length;i+=4){
 let g=(d2[i]*3+d2[i+1]*6+d2[i+2])/10;
 g=g<150?g*.55:(g>215?255:150+(g-150)*1.62);
 d2[i]=d2[i+1]=d2[i+2]=g}
-ox.putImageData(im2,0,0);
-return out}catch(e){return cv}}
+ox.putImageData(im2,0,0);out._crop={x0:x0,y0:y0,W:w,H:h};
+return out}catch(e){cv._crop={x0:0,y0:0,W:cv.width,H:cv.height};return cv}}
 async function ocrPage(pn,rawHint){
-const key=S.fileKey+"|ocr5|"+pn;
-const hit=await ocrCacheGet(key);if(hit)return hit;
+const key=S.fileKey+"|ocr6|"+pn;
+const hit=await ocrCacheGet(key);if(hit){const bx=ocrBoxMem.get(key);if(bx)S.lineBoxes[pn]=bx;return hit}
 const job=async()=>{
-const hit2=await ocrCacheGet(key);if(hit2)return hit2;
+const hit2=await ocrCacheGet(key);if(hit2){const bx=ocrBoxMem.get(key);if(bx)S.lineBoxes[pn]=bx;return hit2}
 if(!S.ocrNoted){S.ocrNoted=true;toast(L().ocrFirst)}
 S.ocrPage=pn;S.ocrMsg=L().ocr(num(pn),num(0));ui();
 try{
@@ -1667,22 +1681,26 @@ const bnHint=(String(rawHint||"").match(/[\u0980-\u09FF]/g)||[]).length;
 const worker=await ocrWorker(bnHint>=20?"ben":"ben+eng");
 let rawText="";
 try{await worker.setParameters({tessedit_pageseg_mode:"4",preserve_interword_spaces:"1"})}catch(e){}
-const outA=await worker.recognize(ocrCv);
+let outA;try{outA=await worker.recognize(ocrCv,{},{text:true,blocks:true})}
+catch(e){outA=await worker.recognize(ocrCv)}
 const textA=outA&&outA.data?outA.data.text:"";
+const boxesA=ocrLineBoxes(outA&&outA.data,ocrCv._crop);
 try{
 await worker.setParameters({tessedit_pageseg_mode:"6",preserve_interword_spaces:"1"});
-const outB=await worker.recognize(ocrCv);
+let outB;try{outB=await worker.recognize(ocrCv,{},{text:true,blocks:true})}
+catch(e){outB=await worker.recognize(ocrCv)}
 const textB=outB&&outB.data?outB.data.text:"";
 rawText=textB?ocrVote(textA,textB):textA;
 }catch(e){rawText=textA}
 const text=ocrClean(rawText);
-if(text)await ocrCacheSet(key,text);
+if(boxesA&&boxesA.length)S.lineBoxes[pn]=boxesA;
+if(text)await ocrCacheSet(key,text,boxesA);
 return text;
 }finally{S.ocrPage=0;S.ocrMsg="";ui()}};
 const run=ocrChain.then(job,job);ocrChain=run.catch(()=>{});
 return run}
 function prefetchOcr(pn){if(!S.doc||pn<1||pn>S.total)return;
-const key=S.fileKey+"|ocr5|"+pn;if(ocrMem.has(key))return;
+const key=S.fileKey+"|ocr6|"+pn;if(ocrMem.has(key))return;
 (async()=>{try{if(await ocrCacheGet(key))return;
 const pg=await S.doc.getPage(pn);const tc=await pg.getTextContent();
 const raw=joinItems(tc.items);
@@ -2197,6 +2215,7 @@ return S.mainScan}
 async function pageText(pn){const pg=await S.doc.getPage(pn);const tc=await pg.getTextContent();
 const raw=joinItems(tc.items);const cleaned=cleanPdfText(raw);
 let text=cleaned;
+if(!needsOcr(raw,cleaned)){const tb=textLayerBoxes(pg,tc);if(tb)S.lineBoxes[pn]=tb}
 if(needsOcr(raw,cleaned)){
 try{const ocr=await ocrPage(pn,raw);if(ocr)text=ocr}catch(e){toast(L().ocrFail)}}
 S.printed[pn]=printedPageNumber(text,S.total); /* v26: ছাপা নম্বর বাদ যাওয়ার আগেই ধরা */
@@ -2269,7 +2288,7 @@ S.title=file.name.replace(/\.pdf$/i,"")||"PDF";S.fileKey=fileKeyOf(file);S.noSav
 $("playerCard").hidden=false;$("docTitle").textContent=S.title;$("status").textContent=L().opening;
 let doc;try{doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise}
 catch(e){toast(L().openFail);$("status").textContent=L().openFailStatus;return}
-S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;S.curChunk=-1;S.announcedPage=0;S.repeatLines=null;S.mainScan=null;S.skipInfo={};S.fixInfo={};S.fixReport={};S.printed={};S.utt=null;S.readUpTo={};pageImgShown=0;drawMainTextNote();drawFixNote();drawFixReport();
+S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;S.curChunk=-1;S.announcedPage=0;S.repeatLines=null;S.mainScan=null;S.skipInfo={};S.fixInfo={};S.fixReport={};S.printed={};S.utt=null;S.readUpTo={};S.lineBoxes={};pageImgShown=0;drawMainTextNote();drawFixNote();drawFixReport();
 const sv=savedPos(S.fileKey);S.page=sv&&sv.page?Math.min(Math.max(1,sv.page),S.total):1;
 S.resumeChunk=sv&&sv.chunk?sv.chunk:0;S.resumeChunkPage=S.resumeChunk?S.page:0;S.limitState=null;
 /* লেখা ভাঙা/স্ক্যান করা হলেও OCR দিয়ে পড়া হবে, তাই পুরো বই স্ক্যান করে সময় নষ্ট নয় */
@@ -2355,12 +2374,91 @@ $("installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.pro
 try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;$("installCard").hidden=true};
 
 
+
+/* ---------- v29: পৃষ্ঠার ছবির ওপরে সোনালি লাইন-চিহ্ন ---------- */
+function ocrLineBoxes(data,crop){
+try{
+if(!data||!crop)return null;
+const rawLines=[];
+const pushLine=l=>{if(l&&l.bbox&&String(l.text||"").trim())rawLines.push(l)};
+if(Array.isArray(data.lines))data.lines.forEach(pushLine);
+if(Array.isArray(data.blocks))for(const b of data.blocks)
+for(const pa of (b.paragraphs||[]))for(const l of (pa.lines||[]))pushLine(l);
+const seen=new Set(),boxes=[];
+for(const l of rawLines){
+const t=String(l.text||"").trim();
+if(!/[\u0980-\u09FFA-Za-z0-9]/.test(t))continue;
+if(l.confidence!==undefined&&l.confidence<25)continue;
+const bb=l.bbox,x=(crop.x0+bb.x0)/crop.W,y=(crop.y0+bb.y0)/crop.H;
+const w=(bb.x1-bb.x0)/crop.W,h=(bb.y1-bb.y0)/crop.H;
+if(w<0.02||h<0.004||h>0.09||x<0||y<0||x>1||y>1)continue;
+const k=Math.round(y*400)+":"+t.slice(0,12);if(seen.has(k))continue;seen.add(k);
+boxes.push({x:x,y:y,w:Math.min(w,1-x),h:h,text:t})}
+boxes.sort((a,b)=>a.y-b.y||a.x-b.x);
+return boxes.length?boxes:null}catch(e){return null}}
+function textLayerBoxes(pg,tc){
+try{
+const vp=pg.getViewport({scale:1});
+const items=(tc.items||[]).filter(it=>it&&String(it.str||"").trim()&&Array.isArray(it.transform));
+if(!items.length)return null;
+const lines=[];
+for(const it of items){
+const fs=Math.abs(it.transform[3])||10,y=it.transform[5];
+let line=lines.find(l=>Math.abs(l.y-y)<Math.max(fs,l.fs)*0.55);
+if(!line){line={y:y,fs:fs,items:[]};lines.push(line)}
+line.items.push(it)}
+const boxes=lines.map(l=>{
+const x0=Math.min(...l.items.map(i=>i.transform[4]));
+const x1=Math.max(...l.items.map(i=>i.transform[4]+(i.width||0)));
+const text=l.items.slice().sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(" ").trim();
+return{x:x0/vp.width,y:1-(l.y+l.fs*0.9)/vp.height,w:(x1-x0)/vp.width,
+h:(l.fs*1.25)/vp.height,text:text}})
+.filter(b=>b.w>0.02&&b.h>0.003&&b.h<0.09&&b.y>=0&&b.y<1);
+boxes.sort((a,b)=>a.y-b.y||a.x-b.x);
+return boxes.length?boxes:null}catch(e){return null}}
+function readFractions(){
+const lens=S.chunks.map(c=>Math.max(1,String(c.t||c).length));
+const total=lens.reduce((a,b)=>a+b,0)||1;
+const doneUpTo=(S.readUpTo[S.page]!==undefined?S.readUpTo[S.page]:-1);
+let acc=0,done=0,curStart=-1,curEnd=-1;
+lens.forEach((n,i)=>{const st=acc/total;acc+=n;const en=acc/total;
+if(i<=doneUpTo)done=en;
+if(i===S.curChunk){curStart=st;curEnd=en}});
+return{done:done,curStart:curStart,curEnd:curEnd}}
+function drawOverlay(){
+const ov=$("pageOverlay");if(!ov)return;
+ov.innerHTML="";
+if(!S.doc||!S.chunks.length)return;
+const fr=readFractions();
+const boxes=S.lineBoxes[S.page];
+if(!boxes||!boxes.length){
+/* বাক্স না পেলে অনুপাত অনুযায়ী হালকা সোনালি পর্দা */
+if(fr.done>0){const d=document.createElement("div");d.className="ovBand";
+d.style.top="0";d.style.height=(fr.done*100)+"%";ov.appendChild(d)}
+if(fr.curStart>=0){const d=document.createElement("div");d.className="ovBand cur";
+d.style.top=(fr.curStart*100)+"%";d.style.height=Math.max(1.5,(fr.curEnd-fr.curStart)*100)+"%";
+ov.appendChild(d)}
+return}
+const lens=boxes.map(b=>Math.max(1,String(b.text||"").length));
+const total=lens.reduce((a,b)=>a+b,0)||1;let acc=0;
+boxes.forEach((b,i)=>{
+const st=acc/total;acc+=lens[i];const en=acc/total;
+const isCur=fr.curStart>=0&&en>fr.curStart&&st<fr.curEnd;
+const isDone=en<=fr.done+0.001||st<fr.done-0.001;
+const isProb=typeof markProblems==="function"&&markProblems(b.text).count>0;
+if(!isDone&&!isCur&&!isProb)return;
+const d=document.createElement("div");
+d.className="ovLine"+(isCur?" cur":isProb&&!isDone?" prob":"");
+d.style.left=(b.x*100)+"%";d.style.top=(b.y*100)+"%";
+d.style.width=(b.w*100)+"%";d.style.height=(b.h*100)+"%";
+ov.appendChild(d)})}
+
 /* ---------- v28: পড়ার জায়গায় আসল পৃষ্ঠা পৃষ্ঠার আকারে ---------- */
 let pageImgGen=0,pageImgTask=null,pageImgShown=0;
 async function renderPageImg(){
-const cv=$("pageImg"),msg=$("pageImgMsg");if(!cv||!msg)return;
-if(!S.doc){cv.hidden=true;msg.hidden=false;msg.textContent=L().pageImgLoading;return}
-if(pageImgShown===S.page&&!cv.hidden)return;
+const cv=$("pageImg"),msg=$("pageImgMsg"),stage=$("pageStage");if(!cv||!msg)return;
+if(!S.doc){if(stage)stage.hidden=true;msg.hidden=false;msg.textContent=L().pageImgLoading;return}
+if(pageImgShown===S.page&&stage&&!stage.hidden){drawOverlay();return}
 const gen=++pageImgGen;const pn=S.page;
 if(pageImgTask){try{pageImgTask.cancel()}catch(e){}pageImgTask=null}
 msg.hidden=false;msg.textContent=L().pageImgLoading;
@@ -2375,7 +2473,7 @@ cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
 pageImgTask=pg.render({canvasContext:cv.getContext("2d"),viewport:vp});
 await pageImgTask.promise;
 if(gen!==pageImgGen||pn!==S.page)return;
-pageImgTask=null;pageImgShown=pn;msg.hidden=true;cv.hidden=false;
+pageImgTask=null;pageImgShown=pn;msg.hidden=true;if(stage)stage.hidden=false;drawOverlay();
 }catch(e){if(e&&e.name==="RenderingCancelledException")return;
 if(gen===pageImgGen){msg.hidden=false;msg.textContent=L().viewerFail||""}}}
 function skipPage(){
