@@ -308,6 +308,38 @@ box-shadow:0 2px 10px rgba(242,201,107,.45)}
 .readHint{font-size:12.5px;color:var(--muted);margin-top:6px}
 body.viewerOpen{overflow:hidden}
 @media (max-width:480px){.vBtn{padding:9px 11px;font-size:14px}.viewerHead b{font-size:14.5px}}
+/* ---------- v20: অভিযোগ জানান ---------- */
+.reportRow{display:flex;justify-content:flex-end;margin-top:10px}
+#reportBtnPlayer{padding:9px 15px;font-size:14px}
+#reportBtnSettings{width:100%;margin-top:6px}
+#reportPage{position:fixed;inset:0;z-index:27;overflow-y:auto;-webkit-overflow-scrolling:touch;
+padding:20px 16px calc(40px + env(safe-area-inset-bottom,0px));
+background:radial-gradient(760px 460px at 88% -8%,rgba(242,201,107,.28),transparent 62%),
+radial-gradient(820px 620px at -14% 16%,rgba(34,197,94,.32),transparent 62%),
+linear-gradient(165deg,#062a1a 0%,#04170e 52%,#020d07 100%)}
+#reportPage[hidden]{display:none}
+.reportWrap{max-width:720px;margin:auto}
+.reportHead{display:flex;align-items:center;gap:14px;margin:4px 2px 6px}
+.reportHead h2{font-size:23px;margin:0}
+.reportHead h2::before{display:none}
+#reportBack{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.10);
+border:1px solid rgba(255,255,255,.22);color:var(--ink);font-family:inherit;font-weight:800;
+font-size:15px;padding:10px 16px;border-radius:99px;cursor:pointer}
+#reportBack:active{transform:scale(.95)}
+.reportField{margin:14px 0}
+.reportField label{display:block;font-size:14px;font-weight:800;color:var(--gold);margin-bottom:7px}
+.reportField select,.reportField textarea,.reportField input[type=text]{
+width:100%;background:rgba(255,255,255,.12);color:#fff;min-width:0;
+border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:11px 12px;
+font-size:15.5px;font-family:inherit;line-height:1.6}
+.reportField textarea{min-height:96px;resize:vertical}
+.reportField select option{color:#111}
+#reportPreview{white-space:pre-wrap;word-break:break-word;line-height:1.8;font-size:14.5px;
+background:rgba(0,0,0,.28);border:1px dashed rgba(242,201,107,.5);border-radius:16px;
+padding:14px 16px;max-height:260px;overflow:auto;font-family:inherit;margin:6px 0 0}
+.reportBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.reportBtns .btn{flex:1 1 150px;padding:13px 16px;font-size:16px}
+body.reportOpen{overflow:hidden}
 </style>
 
 </head>
@@ -349,6 +381,7 @@ body.viewerOpen{overflow:hidden}
 <select id="limitQuick"><option value="all">পুরো বই</option><option value="p5">৫ পৃষ্ঠা</option><option value="p10">১০ পৃষ্ঠা</option><option value="p20">২০ পৃষ্ঠা</option><option value="c1">১ অধ্যায়</option><option value="c2">২ অধ্যায়</option></select></div>
 <p class="note" id="mainTextNote" hidden></p>
 <p class="note" id="fixNote" hidden></p>
+<div class="reportRow"><button class="btn alt" id="reportBtnPlayer" type="button">📮 <span id="reportBtnPlayerLabel">অভিযোগ জানান</span></button></div>
 <details class="more"><summary id="moreLabel">আরো অপশন</summary>
 <div class="settings">
 <div class="field"><label for="jump" id="lblJump">পৃষ্ঠায় যান</label>
@@ -436,11 +469,51 @@ body.viewerOpen{overflow:hidden}
 </div></details>
 
 <details class="card setSec">
+<summary id="secReport">📮 অভিযোগ জানান</summary><div class="setBody">
+<p class="note" id="reportSettingNote"></p>
+<button class="btn gold" id="reportBtnSettings" type="button">📮 <span id="reportBtnSettingsLabel">অভিযোগ জানান</span></button>
+</div></details>
+
+<details class="card setSec">
 <summary id="secAbout">ℹ️ অ্যাপ সম্পর্কে</summary><div class="setBody">
 <p class="note" id="aboutNote"></p>
 <div class="card" id="installCard" hidden><h2 id="installHeading">ফোনে অ্যাপ হিসেবে রাখুন</h2><p class="note" id="installNote">ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।</p><button class="btn" id="installBtn">📲 অ্যাপ ইনস্টল করুন</button></div>
-<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ১৯</span>
+<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ২০</span>
 </div></details>
+</div>
+</div>
+
+<div id="reportPage" hidden role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+<div class="reportWrap">
+<div class="reportHead">
+<button id="reportBack" type="button"><span aria-hidden="true">‹</span> <span id="reportBackLabel">ফিরে যান</span></button>
+<h2 id="reportTitle">📮 অভিযোগ জানান</h2>
+</div>
+<div class="card">
+<p class="note" id="reportIntro" style="margin-top:0"></p>
+<div class="reportField"><label for="reportType" id="lblReportType">কী সমস্যা হচ্ছে?</label>
+<select id="reportType">
+<option value="broken">ভাঙা লেখা আসছে</option>
+<option value="wrong">ভুল পড়ছে</option>
+<option value="sound">শব্দ শোনা যাচ্ছে না</option>
+<option value="other">অন্য সমস্যা</option>
+</select></div>
+<div class="reportField"><label for="reportDesc" id="lblReportDesc">সমস্যাটা লিখুন</label>
+<textarea id="reportDesc" rows="4"></textarea></div>
+<label class="toggleRow" for="reportContext"><input type="checkbox" id="reportContext" checked><span id="lblReportContext">কোন PDF, কত পৃষ্ঠা আর কোন লাইনে সমস্যা — সেটাও পাঠান</span></label>
+<p class="note" id="reportContextNote"></p>
+<div class="reportField"><label for="reportContact" id="lblReportContact">আপনার নাম / যোগাযোগ (না দিলেও চলবে)</label>
+<input type="text" id="reportContact" autocomplete="name"></div>
+<div class="reportField"><label id="lblReportPreview">যা পাঠানো হবে, হুবহু তাই এখানে দেখুন</label>
+<pre id="reportPreview"></pre></div>
+<div class="reportBtns">
+<button class="btn gold" id="reportMail" type="button">✉️ <span id="reportMailLabel">ইমেইলে পাঠান</span></button>
+<button class="btn gold" id="reportMessenger" type="button">💬 <span id="reportMessengerLabel">Messenger-এ পাঠান</span></button>
+<button class="btn alt" id="reportShare" type="button">↗ <span id="reportShareLabel">শেয়ার করুন</span></button>
+<button class="btn alt" id="reportCopy" type="button">⧉ <span id="reportCopyLabel">কপি করুন</span></button>
+</div>
+<p class="note" id="reportSendNote"></p>
+</div>
 </div>
 </div>
 
@@ -575,7 +648,7 @@ recDone:"রেকর্ড সেভ হয়েছে। আপনার ক�
 recFail:"রেকর্ড করা যায়নি — মাইক্রোফোনের অনুমতি দিন, তারপর আবার চেষ্টা করুন",
 recDeleted:"রেকর্ড মুছে ফেলা হয়েছে",
 recConfirmDel:"আপনার কণ্ঠের রেকর্ডটা মুছে ফেলবেন?",
-version:"সংস্করণ ১৯",
+version:"সংস্করণ ২০",
 settingsBtnLabel:"সেটিংস",settingsTitle:"⚙ সেটিংস",settingsBackLabel:"ফিরে যান",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 শোনার সেটিং",secAbout:"ℹ️ অ্যাপ সম্পর্কে",
 aboutNote:"যেকোনো PDF অডিওতে শুনুন। ভাঙা/স্ক্যান PDF-ও ছবি থেকে পড়ে (OCR) পরিষ্কার শোনাবে। অনলাইন ও অফলাইন দুটোতেই চলবে। Zenovia World — Read · Learn · Grow",
@@ -610,7 +683,30 @@ limitNoChapter:"শোনা শেষ। এই বইয়ে অধ্যা
 viewPdfLabel:"PDF দেখুন",viewerBackLabel:"ফিরে যান",zoomFit:"পুরো চওড়া",zoomIn:"বড় করুন",zoomOut:"ছোট করুন",
 viewerPrevLabel:"আগের পৃষ্ঠা",viewerNextLabel:"পরের পৃষ্ঠা",viewerGotoLabel:"শোনার পৃষ্ঠায় যান",viewerListenLabel:"এই পৃষ্ঠা থেকে শুনুন",
 viewerLoading:"পৃষ্ঠা তৈরি হচ্ছে…",viewerFail:"এই পৃষ্ঠাটা দেখানো যায়নি",viewerNoPdf:"আগে একটা PDF বেছে নিন",
-viewerPageOf:(t)=>"/ "+t,viewerReading:(p)=>"🎧 এখন শোনা হচ্ছে পৃষ্ঠা "+p,viewerListenToast:(p)=>"পৃষ্ঠা "+p+" থেকে শোনা শুরু হচ্ছে"},
+viewerPageOf:(t)=>"/ "+t,viewerReading:(p)=>"🎧 এখন শোনা হচ্ছে পৃষ্ঠা "+p,viewerListenToast:(p)=>"পৃষ্ঠা "+p+" থেকে শোনা শুরু হচ্ছে",
+reportBtnPlayerLabel:"অভিযোগ জানান",reportBtnSettingsLabel:"অভিযোগ জানান",secReport:"📮 অভিযোগ জানান",
+reportSettingNote:"অ্যাপে কোনো সমস্যা হলে এখান থেকে অভিযোগ জানান। অভিযোগ পৌঁছালে আগে মাহমুদকে জানিয়ে তাঁর অনুমতি নিয়ে তারপর ঠিক করা হবে।",
+reportBackLabel:"ফিরে যান",reportTitle:"📮 অভিযোগ জানান",
+reportIntro:"কী সমস্যা হচ্ছে বেছে নিন আর দু-এক লাইনে লিখুন। নিচে হুবহু যা পাঠানো হবে তা দেখা যাবে — পাঠানোর আগে দেখে নিন। আপনার নাম বা যোগাযোগ না দিলেও অভিযোগ পাঠানো যাবে।",
+lblReportType:"কী সমস্যা হচ্ছে?",
+reportTypes:{broken:"ভাঙা লেখা আসছে",wrong:"ভুল পড়ছে",sound:"শব্দ শোনা যাচ্ছে না",other:"অন্য সমস্যা"},
+lblReportDesc:"সমস্যাটা লিখুন",reportDescPh:"যেমন: এই পৃষ্ঠায় লেখা ভাঙা ভাঙা আসছে…",
+lblReportContext:"কোন PDF, কত পৃষ্ঠা আর কোন লাইনে সমস্যা — সেটাও পাঠান",
+reportContextNote:"চালু থাকলে PDF-এর নাম, পৃষ্ঠা নম্বর আর এখন যে লাইন পড়া হচ্ছে সেটা অভিযোগের সঙ্গে যাবে, যাতে সমস্যাটা খুঁজে পাওয়া যায়। বন্ধ করলে এগুলো যাবে না।",
+lblReportContact:"আপনার নাম / যোগাযোগ (না দিলেও চলবে)",reportContactPh:"নাম বা মোবাইল নম্বর",
+lblReportPreview:"যা পাঠানো হবে, হুবহু তাই এখানে দেখুন",
+reportMailLabel:"ইমেইলে পাঠান",reportMessengerLabel:"Messenger-এ পাঠান",reportShareLabel:"শেয়ার করুন",reportCopyLabel:"কপি করুন",
+reportSendNote:"“ইমেইলে পাঠান” চাপলে আপনার ফোনের ইমেইল অ্যাপ খুলবে, লেখা তৈরি থাকবে — শুধু পাঠানোর বোতাম চাপলেই হবে। “Messenger-এ পাঠান” চাপলে অভিযোগের লেখাটা কপি হয়ে Messenger খুলবে — সেখানে লেখাটা বসিয়ে (paste করে) পাঠিয়ে দিন। এছাড়া “শেয়ার করুন” বা “কপি করুন” দিয়েও পাঠানো যাবে।",
+reportMessengerCopied:"লেখাটা কপি হয়ে গেছে — Messenger-এ বসিয়ে পাঠান",
+reportSubject:"PDF অডিও অভিযোগ",
+reportBodyHead:"PDF অডিও অ্যাপ থেকে অভিযোগ",
+reportBodyType:"সমস্যার ধরন: ",reportBodyDesc:"সমস্যার বিবরণ: ",reportBodyNone:"(লেখা হয়নি)",
+reportBodyVersion:"অ্যাপ সংস্করণ: ",reportBodyPdf:"PDF: ",reportBodyPage:"পৃষ্ঠা: ",
+reportBodyLine:"যে লাইনে সমস্যা: ",reportBodyContact:"নাম / যোগাযোগ: ",
+reportCopied:"অভিযোগ কপি হয়েছে — যেখানে খুশি বসিয়ে পাঠিয়ে দিন",
+reportCopyFail:"কপি করা যায়নি — নিচের লেখাটা চেপে ধরে নিজে কপি করুন",
+reportShared:"শেয়ার করার পর্দা খুলেছে — যাকে পাঠাতে চান বেছে নিন",
+reportNeedDesc:"আগে সমস্যাটা দু-এক লাইনে লিখুন, তারপর পাঠান"},
 en:{title:"PDF Audio — Listen to any PDF · Zenovia World",appName:"PDF Audio",appSub:"Listen to any PDF as audio",
 pill1:"🎧 Whole book, non-stop",pill2:"Online + Offline",pill3:"Bengali + English voice",pill4:"Completely free",
 dropTitle:"Drop your PDF file here",
@@ -674,7 +770,7 @@ recDone:"Recording saved. The closest voice style has been tuned for you.",
 recFail:"Could not record — please allow microphone permission and try again",
 recDeleted:"Recording deleted",
 recConfirmDel:"Delete your voice recording?",
-version:"Version 19",
+version:"Version 20",
 settingsBtnLabel:"Settings",settingsTitle:"⚙ Settings",settingsBackLabel:"Back",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 Listening settings",secAbout:"ℹ️ About the app",
 aboutNote:"Listen to any PDF as audio. Broken/scanned PDFs are read from the page image (OCR). Works online and offline. Zenovia World — Read · Learn · Grow",
@@ -709,7 +805,30 @@ limitNoChapter:"Listening finished. No chapter heading was found in this book, s
 viewPdfLabel:"View PDF",viewerBackLabel:"Back",zoomFit:"Fit width",zoomIn:"Zoom in",zoomOut:"Zoom out",
 viewerPrevLabel:"Previous page",viewerNextLabel:"Next page",viewerGotoLabel:"Go to listening page",viewerListenLabel:"Listen from this page",
 viewerLoading:"Preparing page…",viewerFail:"This page could not be shown",viewerNoPdf:"Pick a PDF first",
-viewerPageOf:(t)=>"/ "+t,viewerReading:(p)=>"🎧 Now listening to page "+p,viewerListenToast:(p)=>"Listening from page "+p+" "}};
+viewerPageOf:(t)=>"/ "+t,viewerReading:(p)=>"🎧 Now listening to page "+p,viewerListenToast:(p)=>"Listening from page "+p+" ",
+reportBtnPlayerLabel:"Report a problem",reportBtnSettingsLabel:"Report a problem",secReport:"📮 Report a problem",
+reportSettingNote:"If anything goes wrong in the app, report it here. When a report arrives, Mahmud is told first and the fix is made only with his permission.",
+reportBackLabel:"Back",reportTitle:"📮 Report a problem",
+reportIntro:"Choose the problem and describe it in a line or two. Below you can see exactly what will be sent — check it before sending. You may leave your name/contact empty.",
+lblReportType:"What is the problem?",
+reportTypes:{broken:"Broken/garbled text",wrong:"Reading wrongly",sound:"No sound",other:"Other problem"},
+lblReportDesc:"Describe the problem",reportDescPh:"For example: the text on this page looks broken…",
+lblReportContext:"Also send which PDF, page and line has the problem",
+reportContextNote:"When on, the PDF name, page number and the line being read go with the report so the problem can be found. Turn it off to leave them out.",
+lblReportContact:"Your name / contact (optional)",reportContactPh:"Name or mobile number",
+lblReportPreview:"Exactly what will be sent",
+reportMailLabel:"Send by email",reportMessengerLabel:"Send on Messenger",reportShareLabel:"Share",reportCopyLabel:"Copy",
+reportSendNote:"“Send by email” opens your phone's email app with the text ready — just tap send. “Send on Messenger” copies the report text and opens Messenger — paste it there and send. You can also use “Share” or “Copy”.",
+reportMessengerCopied:"Text copied — paste it in Messenger and send",
+reportSubject:"PDF Audio problem report",
+reportBodyHead:"Problem report from the PDF Audio app",
+reportBodyType:"Problem type: ",reportBodyDesc:"Description: ",reportBodyNone:"(not written)",
+reportBodyVersion:"App version: ",reportBodyPdf:"PDF: ",reportBodyPage:"Page: ",
+reportBodyLine:"Problem line: ",reportBodyContact:"Name / contact: ",
+reportCopied:"Report copied — paste it anywhere to send",
+reportCopyFail:"Could not copy — press and hold the text below to copy it yourself",
+reportShared:"Share sheet opened — choose who to send it to",
+reportNeedDesc:"Please describe the problem in a line or two first"}};
 let LANG=store.get("pdfaudio_lang","bn")==="en"?"en":"bn";
 const L=()=>I18N[LANG];
 const BN_DIG="০১২৩৪৫৬৭৮৯";
@@ -724,7 +843,8 @@ $("appVersion").textContent=d.version;
 "voiceHeading","voiceNote","voiceTest","lblPitch","lblStyle",
 "myVoiceHeading","myVoiceNote","recScript",
 "settingsBtnLabel","settingsTitle","settingsBackLabel","secLang","secPlay","secAbout","aboutNote","lblMainText","mainTextSettingNote","lblAnnounce","announceNote","lblFix","fixSettingNote","readHint",
-"viewPdfLabel","speedLbl","speedDownLbl","speedUpLbl","viewerBackLabel","zoomFit","viewerPrevLabel","viewerNextLabel","viewerGotoLabel","viewerListenLabel"]
+"viewPdfLabel","speedLbl","speedDownLbl","speedUpLbl","viewerBackLabel","zoomFit","viewerPrevLabel","viewerNextLabel","viewerGotoLabel","viewerListenLabel",
+"reportBtnPlayerLabel","reportBtnSettingsLabel","secReport","reportSettingNote","reportBackLabel","reportTitle","reportIntro","lblReportType","lblReportDesc","lblReportContext","reportContextNote","lblReportContact","lblReportPreview","reportMailLabel","reportMessengerLabel","reportShareLabel","reportCopyLabel","reportSendNote"]
 .forEach(id=>{$(id).textContent=d[id]});
 document.querySelectorAll("[data-preset]").forEach(b=>{
 b.textContent=d["preset"+b.dataset.preset[0].toUpperCase()+b.dataset.preset.slice(1)]||b.textContent;
@@ -746,6 +866,9 @@ $("settingsBtn").setAttribute("aria-label",d.settingsBtnLabel);
 $("zoomIn").setAttribute("aria-label",d.zoomIn);$("zoomOut").setAttribute("aria-label",d.zoomOut);
 $("miniView").setAttribute("aria-label",d.viewPdfLabel);$("viewerPageIn").setAttribute("aria-label",d.jumpAria);
 if(typeof drawViewerBar==="function")drawViewerBar();
+[...$("reportType").options].forEach(o=>{o.textContent=d.reportTypes[o.value]||o.value});
+$("reportDesc").placeholder=d.reportDescPh;$("reportContact").placeholder=d.reportContactPh;
+if(typeof drawReportPreview==="function")drawReportPreview();
 [...$("rate").options].forEach(o=>{o.textContent=num(o.value.replace(".",LANG==="bn"?".":"."))+"×"});if(typeof drawSpeed==="function")drawSpeed();
 [...$("sleep").options].forEach(o=>{o.textContent=+o.value===0?d.sleepOff:num(o.value)+" "+d.min});
 ["limitQuick","limitSet"].forEach(id=>{[...$(id).options].forEach(o=>{o.textContent=d.limitOpt[o.value]||o.value});
@@ -769,8 +892,8 @@ else settingsPushed=false;
 $("settingsBtn").focus({preventScroll:true})}
 $("settingsBtn").onclick=openSettings;
 $("settingsBack").onclick=()=>closeSettings(false);
-addEventListener("popstate",()=>{if(!$("viewerPage").hidden)return;if(!$("settingsPage").hidden)closeSettings(true)});
-addEventListener("keydown",e=>{if(e.key==="Escape"&&$("viewerPage").hidden)closeSettings(false)});
+addEventListener("popstate",()=>{if(!$("reportPage").hidden)return;if(!$("viewerPage").hidden)return;if(!$("settingsPage").hidden)closeSettings(true)});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("reportPage").hidden)closeReport(false);else if($("viewerPage").hidden)closeSettings(false)});
 
 
 /* বাংলা লেখা পরিষ্কার করা */
@@ -1157,14 +1280,39 @@ setTimeout(()=>{if(gen!==S.gen||!S.on)return;
 if(S.paused){S.pendingSpeak=true;return}speakNext(gen)},pause)};
 u.onend=adv;u.onerror=e=>{if(e&&(e.error==="interrupted"||e.error==="canceled"))return;adv()};
 try{speechSynthesis.speak(u)}catch(e){stopAudio();toast(L().cantPlay)}}
-function joinItems(items){let out="",prev=null;
-for(const it of items){if(!it||typeof it.str!=="string")continue;
-if(prev&&out&&!/[\s\n]$/.test(out)&&!/^\s/.test(it.str)){
+function joinItems(items){
+/* v20: লাইন ধরে সাজিয়ে পড়া — সাজসজ্জা/ঘোরানো লেখা বাদ, তারপর ওপর থেকে নিচে,
+   বাঁ থেকে ডানে; যাতে কলাম/সাজ মিশে ভাঙা লেখা না আসে */
+const raw=(items||[]).filter(it=>it&&typeof it.str==="string"&&it.str.trim()&&Array.isArray(it.transform));
+if(!raw.length)return "";
+const sizes=raw.map(it=>Math.abs(it.transform[3])||10).sort((a,b)=>a-b);
+const med=sizes[Math.floor(sizes.length/2)]||10;
+const kept=raw.filter(it=>{
+const fs=Math.abs(it.transform[3])||med;
+const rot=Math.abs(it.transform[1]||0)+Math.abs(it.transform[2]||0);
+if(rot>fs*0.35&&it.str.trim().length<=40)return false; /* ঘোরানো সাজসজ্জার লেখা */
+if(fs>med*2.6&&it.str.trim().length<=3)return false; /* বড় সাজসজ্জার অক্ষর */
+return true});
+const use=kept.length?kept:raw;
+const lines=[];
+for(const it of use){
+const y=it.transform[5],fs=Math.abs(it.transform[3])||med;
+let line=lines.find(l=>Math.abs(l.y-y)<Math.max(fs,l.fs)*0.55);
+if(!line){line={y:y,fs:fs,items:[]};lines.push(line)}
+line.items.push(it)}
+lines.sort((a,b)=>b.y-a.y);
+let out="";
+for(const line of lines){
+line.items.sort((a,b)=>a.transform[4]-b.transform[4]);
+let prev=null,lineOut="";
+for(const it of line.items){
+if(prev&&lineOut&&!/\s$/.test(lineOut)&&!/^\s/.test(it.str)){
 const gap=it.transform[4]-(prev.transform[4]+(prev.width||0));
-const fs=Math.abs(it.transform[3])||Math.abs(prev.transform[3])||10;
-const sameLine=Math.abs(it.transform[5]-prev.transform[5])<fs*0.6;
-if(sameLine&&gap>fs*0.28)out+=" ";}
-out+=it.str;if(it.hasEOL)out+="\n";prev=it}
+const fs=Math.abs(it.transform[3])||Math.abs(prev.transform[3])||med;
+if(gap>fs*0.28)lineOut+=" "}
+lineOut+=it.str;prev=it}
+lineOut=lineOut.replace(/[ \t]+/g," ").trim();
+if(lineOut)out+=lineOut+"\n"}
 return out}
 
 /* ---------- ভাঙা লেখা ধরা + OCR (ছবি থেকে পড়া) ---------- */
@@ -1343,11 +1491,36 @@ const SPELL_FIX={"একাকীত্ব":"একাকিত্ব","এক�
 "অনাকাঙ্ক্ষি ত":"অনাকাঙ্ক্ষিত","অপরিবর্তি ত":"অপরিবর্তিত","কাঙ্ক্ষি ত":"কাঙ্ক্ষিত","নির্দি ষ্ট":"নির্দিষ্ট",
 "নির্ভ য়ে":"নির্ভয়ে","নির্ভ র":"নির্ভর","আক্রো শে":"আক্রোশে","কর্ক শ":"কর্কশ","প্রকৃ ত":"প্রকৃত",
 "দুর্দি নের":"দুর্দিনের","আলোকবর্তি কা":"আলোকবর্তিকা","বোধটুকু র":"বোধটুকুর","মুহূর্ত কে":"মুহূর্তকে",
-"মুহূর্ত টাকে":"মুহূর্তটাকে","অংশটুকু ও":"অংশটুকুও","তারা ও":"তারাও","যে মনভাবে":"যেমনভাবে","মাথা চাড়া":"মাথাচাড়া"};
+"মুহূর্ত টাকে":"মুহূর্তটাকে","অংশটুকু ও":"অংশটুকুও","তারা ও":"তারাও","যে মনভাবে":"যেমনভাবে","মাথা চাড়া":"মাথাচাড়া",
+"ক্রান্তি":"ক্লান্তি","ক্রান্তিটুকু":"ক্লান্তিটুকু","ক্রান্তিটুকুকেই":"ক্লান্তিটুকুকেই","ক্রান্তিকুনিস্তোকেই":"ক্লান্তিটুকুকেই",
+"ক্লান্তিকুনিস্তোকেই":"ক্লান্তিটুকুকেই","ক্লান্তিটুকু কেই":"ক্লান্তিটুকুকেই","আক্রান্তি":"আক্লান্তি"};
 const BNCH="\\u0980-\\u09FF";
 function autoCorrectText(text,repeatLines){
 let count=0;let t=String(text||"");
 const bump=(re,fn)=>{t=t.replace(re,(...a)=>{const r=fn(...a);if(r!==a[0])count++;return r})};
+/* v20: আরো শক্ত ভাঙা-লেখা মেরামত (পড়ার প্যানেল ও কণ্ঠ দুটোতেই) */
+/* একা দাঁড়িয়ে থাকা কণা/এক-অক্ষরের টুকরো লাইন বাদ (সাজসজ্জা/কলাম মিশে যাওয়া) */
+t=t.split("\n").filter(line=>{
+const l=line.trim();
+if(/^(ও|আর|এবং|যে|তো|কি|না|এ|সে|তে|কে|।|,|;|:|—|–|-)$/.test(l)){count++;return false}
+if(/^[\u0980-\u09FF]$/.test(l)&&t.length>200){count++;return false}
+return true}).join("\n");
+/* পরপর একই কণা শব্দ (ও ও / আর আর / যে যে…) একবার — সংলাপের ইচ্ছাকৃত পুনরাবৃত্তি
+   (না না, হ্যাঁ হ্যাঁ, আসো আসো) ছোঁয়া হয় না, উদ্ধৃতির ভেতরেও বদল হয় না */
+const PARTICLE="ও|আর|এবং|যে|তো|এর|তার|এ|সে|কি|কে|তে|থেকে|জন্য|মতো|করে|হয়ে|দিয়ে|নিয়ে|কাছে|মধ্যে";
+t=t.split(/(“[^”]*”|"[^"]*")/).map(part=>{
+if(/^[“"]/.test(part))return part;
+return part.replace(new RegExp("(?<![\\u0980-\\u09FF])("+PARTICLE+")(\\s+\\1)+(?![\\u0980-\\u09FF])","g"),
+(m,w)=>{count++;return w})}).join("");
+/* লাইনের শুরুতে আটকে থাকা একক কণা, যার পরে বাক্য শুরু (কলাম মেশার চিহ্ন) */
+bump(/(^|\n)(আর|এবং|তো)\s+(?=[\u0980-\u09FF]{3,})/gm,(m,a)=>a);
+bump(/(^|\n)ও\s+(?=সে|তারা|আমি|তুমি|আপনি|এটা|সেটা|ওটা)/gm,(m,a)=>a);
+/* বাক্যের শেষে ঝুলে থাকা কণা-টুকরো: “…ছেলেটাই ও ও।” ধরনের বাড়তি শেষ */
+bump(/\s(ও|আর|এবং|তো)(\s+\1)*\s*([।.!?…])/g,(m,w,x,p)=>p);
+/* অসম্ভব যুক্তাক্ষর-গুচ্ছের গড়বড় শব্দ: ৩+ হসন্ত বা পরপর অদ্ভুত মাত্রা থাকলে
+   পরিচিত প্রত্যয় (কেই/টাকেই/গুলো/দের/তে/কে) রেখে গড়বড় অংশ বাদ নয় —
+   বরং শব্দটা যেমন আছে তেমনই থাকে, শুধু স্পষ্ট ভাঙা চিহ্ন (হসন্তে শেষ) ঠিক হয় */
+bump(/([\u0980-\u09FF]+)\u09CD(?=[\s।,.!?…;:]|$)/g,(m,w)=>w);
 /* বানান: অভিধান ধরে, শব্দের সীমানা মেনে */
 for(const wrong in SPELL_FIX){
 const re=new RegExp("(?<!["+BNCH+"])"+wrong.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?!["+BNCH+"])","g");
@@ -1805,6 +1978,95 @@ recStatusDraw();toast(L().recDone)};
 try{rec.start()}catch(e){recState.recording=false;
 document.body.classList.remove("recording");toast(L().recFail)}};
 recLoad();
+
+/* ---------- v20: অভিযোগ জানান ---------- */
+const REPORT_EMAIL="zenovia-studio@muse.ai";
+let reportPushed=false;
+function reportContextLine(){
+const c=S.chunks[S.curChunk>=0?S.curChunk:S.i];
+return c?String(c.t||c).trim():""}
+/*REPORT_BODY_START*/
+function complaintBody(f){
+const d=I18N[f.lang]||I18N.bn;
+const lines=[d.reportBodyHead,"",
+d.reportBodyType+(d.reportTypes[f.type]||f.type),
+d.reportBodyDesc+(f.desc&&f.desc.trim()?f.desc.trim():d.reportBodyNone),
+d.reportBodyVersion+f.version];
+if(f.includeContext){
+if(f.pdf)lines.push(d.reportBodyPdf+f.pdf);
+if(f.page)lines.push(d.reportBodyPage+f.page+(f.total?" / "+f.total:""));
+if(f.line)lines.push(d.reportBodyLine+f.line)}
+if(f.contact&&f.contact.trim())lines.push(d.reportBodyContact+f.contact.trim());
+return lines.join("\n")}
+/*REPORT_BODY_END*/
+function reportFields(){
+return{lang:LANG,type:$("reportType").value,desc:$("reportDesc").value,
+contact:$("reportContact").value,includeContext:$("reportContext").checked,
+version:L().version,pdf:S.doc?S.title:"",page:S.doc?num(S.page):"",
+total:S.doc?num(S.total):"",line:S.doc?reportContextLine():""}}
+function drawReportPreview(){
+const el=$("reportPreview");if(!el)return;
+el.textContent=complaintBody(reportFields())}
+function saveLastComplaint(){
+const f=reportFields();
+store.set("pdfaudio_last_complaint",{type:f.type,desc:f.desc,contact:f.contact,
+includeContext:f.includeContext,ts:Date.now()})}
+function openReport(){
+const last=store.get("pdfaudio_last_complaint",null);
+if(last){
+if(last.type)$("reportType").value=last.type;
+if(typeof last.desc==="string")$("reportDesc").value=last.desc;
+if(typeof last.contact==="string")$("reportContact").value=last.contact;
+if(typeof last.includeContext==="boolean")$("reportContext").checked=last.includeContext}
+$("reportPage").hidden=false;document.body.classList.add("reportOpen");
+$("reportPage").scrollTop=0;drawReportPreview();
+if(!reportPushed){try{history.pushState({pdfAudioReport:1},"");reportPushed=true}catch(e){}}
+$("reportBack").focus({preventScroll:true})}
+function closeReport(fromBack){
+if($("reportPage").hidden)return;
+saveLastComplaint();
+$("reportPage").hidden=true;document.body.classList.remove("reportOpen");
+if(reportPushed&&!fromBack){reportPushed=false;try{history.back()}catch(e){}}
+else reportPushed=false}
+function reportReady(){
+if(!$("reportDesc").value.trim()){toast(L().reportNeedDesc);$("reportDesc").focus();return false}
+saveLastComplaint();return true}
+$("reportBtnPlayer").onclick=openReport;
+$("reportBtnSettings").onclick=openReport;
+$("reportBack").onclick=()=>closeReport(false);
+["reportType","reportDesc","reportContact","reportContext"].forEach(id=>{
+$(id).addEventListener("input",drawReportPreview);
+$(id).addEventListener("change",drawReportPreview)});
+$("reportMail").onclick=()=>{
+if(!reportReady())return;
+const url="mailto:"+REPORT_EMAIL+"?subject="+encodeURIComponent(L().reportSubject)+
+"&body="+encodeURIComponent(complaintBody(reportFields()));
+location.href=url};
+$("reportShare").onclick=async()=>{
+if(!reportReady())return;
+const text=complaintBody(reportFields());
+if(navigator.share){
+try{await navigator.share({title:L().reportSubject,text:text});toast(L().reportShared)}
+catch(e){if(e&&e.name!=="AbortError")copyReport(text)}}
+else copyReport(text)};
+async function copyReport(text,msg){
+try{await navigator.clipboard.writeText(text);toast(msg||L().reportCopied);return true}catch(e){}
+try{const ta=document.createElement("textarea");ta.value=text;
+ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+ta.select();const ok=document.execCommand("copy");ta.remove();
+if(ok){toast(msg||L().reportCopied);return true}throw new Error("copy failed")}
+catch(e){toast(L().reportCopyFail);return false}}
+$("reportCopy").onclick=()=>{if(reportReady())copyReport(complaintBody(reportFields()))};
+const REPORT_MESSENGER="https://m.me/mamod.shah.5";
+$("reportMessenger").onclick=async()=>{
+if(!reportReady())return;
+const text=complaintBody(reportFields());
+const win=window.open("about:blank","_blank");
+const copied=await copyReport(text,L().reportMessengerCopied);
+if(win&&!win.closed){try{win.location.href=REPORT_MESSENGER}catch(e){location.href=REPORT_MESSENGER}}
+else location.href=REPORT_MESSENGER;
+if(!copied)toast(L().reportCopyFail)};
+addEventListener("popstate",()=>{if(!$("reportPage").hidden)closeReport(true)});
 
 applyLang();
 </script>
