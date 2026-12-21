@@ -312,6 +312,17 @@ box-shadow:0 2px 10px rgba(242,201,107,.45)}
 .readHint{font-size:12.5px;color:var(--muted);margin-top:6px}
 #pageText .prob{background:rgba(220,38,38,.30);color:#fecaca;font-weight:800;border-radius:4px;
 padding:0 2px;text-decoration:underline wavy #f87171 2px;text-underline-offset:3px}
+/* v28: আসল পৃষ্ঠা পৃষ্ঠার আকারে + পড়া লাইন সোনালি */
+.pageImgWrap{background:rgba(0,0,0,.30);border:1px solid rgba(242,201,107,.35);border-radius:18px;padding:10px;margin:8px 0;text-align:center}
+#pageImg{width:100%;height:auto;display:block;border-radius:10px;background:#fff;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+#pageImgMsg{color:var(--muted);font-size:14px;padding:18px 8px}
+.pageNavRow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pageNavRow .btn{flex:1;padding:12px 8px;font-size:15px;min-width:100px}
+.pageNavRow .skipBtn{background:linear-gradient(135deg,#ffd98a,var(--gold));color:#2a1c04;font-weight:900}
+.pageJumpRow{display:flex;gap:8px;align-items:center;margin:0 0 10px}
+.pageJumpRow input{max-width:110px;text-align:center}
+#pageText .sent.done{background:rgba(242,201,107,.28);color:#ffe9b8}
+#pageText .sent.done .prob{background:rgba(220,38,38,.45);color:#fecaca}
 #pageText .sent.cur .prob{background:rgba(220,38,38,.50);color:#7f1d1d}
 .probLegend{font-size:13px;font-weight:700;color:#fca5a5;background:rgba(220,38,38,.14);
 border:1px solid rgba(248,113,113,.5);border-radius:12px;padding:9px 12px;margin-top:8px;line-height:1.6}
@@ -408,6 +419,9 @@ body.reportOpen{overflow:hidden}
 <button class="btn alt" id="restartBtn" style="padding:10px 16px;font-size:15px;width:100%">শুরু থেকে</button></div>
 </div></details>
 <details class="more" id="readPanel" open><summary id="pageTextHeading">এই পৃষ্ঠার পুরো লেখা</summary>
+<div class="pageImgWrap"><div id="pageImgMsg">পৃষ্ঠা তৈরি হচ্ছে…</div><canvas id="pageImg" hidden></canvas></div>
+<div class="pageNavRow"><button class="btn alt" id="navPrevBtn" type="button">⏮ <span id="navPrevLabel">আগের পৃষ্ঠা</span></button><button class="btn skipBtn" id="skipPageBtn" type="button">⏭ <span id="skipPageLabel">এই পৃষ্ঠা শুনব না</span></button><button class="btn alt" id="navNextBtn" type="button"><span id="navNextLabel">পরের পৃষ্ঠা</span> ⏭</button></div>
+<div class="pageJumpRow"><label for="pageJumpIn" id="pageJumpLabel" style="font-weight:800;color:var(--gold)">পৃষ্ঠায় যান</label><input type="number" id="pageJumpIn" min="1" aria-label="পৃষ্ঠা নম্বর"><button class="btn alt" id="pageJumpBtn" type="button" style="padding:10px 18px;font-size:15px">যান</button></div>
 <div class="readBtnRow"><button class="btn alt" id="expandTextBtn" type="button">↕ <span id="expandTextLabel">পুরো লেখা বড় করে দেখুন</span></button><button class="btn gold" id="fullPageBtn2" type="button">📄 <span id="fullPageLabel2">পুরো পৃষ্ঠা দেখুন</span></button></div>
 <div id="pageText">—</div><p class="probLegend" id="probLegend" hidden></p><p class="readHint" id="readHint"></p></details>
 </div>
@@ -496,7 +510,7 @@ body.reportOpen{overflow:hidden}
 <summary id="secAbout">ℹ️ অ্যাপ সম্পর্কে</summary><div class="setBody">
 <p class="note" id="aboutNote"></p>
 <div class="card" id="installCard" hidden><h2 id="installHeading">ফোনে অ্যাপ হিসেবে রাখুন</h2><p class="note" id="installNote">ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।</p><button class="btn" id="installBtn">📲 অ্যাপ ইনস্টল করুন</button></div>
-<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ২৭</span>
+<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ২৮</span>
 </div></details>
 </div>
 </div>
@@ -618,7 +632,7 @@ dropNote:'ভাঙা লেখা বা স্ক্যান করা PDF �
 prevPage:"আগের পৃষ্ঠা",nextPage:"পরের পৃষ্ঠা",playPause:"চালান বা থামান",stop:"বন্ধ",
 lblRate:"গতি",lblSleep:"ঘুমের টাইমার",lblLimit:"কতটা শুনবেন",lblLimitQuick:"কতটা শুনবেন",lblJump:"পৃষ্ঠায় যান",lblRestart:"আবার শুরু",
 sleepOff:"বন্ধ",min:"মি.",jump:"যান",jumpAria:"পৃষ্ঠা নম্বর",restart:"শুরু থেকে",
-pageTextHeading:"এই পৃষ্ঠার পুরো লেখা (সোনালি চিহ্ন = এখন পড়া হচ্ছে)",fullPageLabel:"পুরো পৃষ্ঠা দেখুন",fullPageLabel2:"পুরো পৃষ্ঠা দেখুন",zoomPage:"পুরো পৃষ্ঠা",expandTextLabel:"পুরো লেখা বড় করে দেখুন",expandTextLabelOff:"লেখা ছোট করুন",moreLabel:"আরো অপশন",installHeading:"ফোনে অ্যাপ হিসেবে রাখুন",
+pageTextHeading:"এই পৃষ্ঠা (সোনালি = পড়া হয়ে গেছে, গাঢ় সোনালি = এখন পড়া হচ্ছে)",navPrevLabel:"আগের পৃষ্ঠা",navNextLabel:"পরের পৃষ্ঠা",skipPageLabel:"এই পৃষ্ঠা শুনব না",pageJumpLabel:"পৃষ্ঠায় যান",pageImgLoading:"পৃষ্ঠা তৈরি হচ্ছে…",skipToast:(p)=>"ঠিক আছে — এই পৃষ্ঠা বাদ, পৃষ্ঠা "+p+" থেকে শুনুন",lastPageToast:"এটাই শেষ পৃষ্ঠা",fullPageLabel:"পুরো পৃষ্ঠা দেখুন",fullPageLabel2:"পুরো পৃষ্ঠা দেখুন",zoomPage:"পুরো পৃষ্ঠা",expandTextLabel:"পুরো লেখা বড় করে দেখুন",expandTextLabelOff:"লেখা ছোট করুন",moreLabel:"আরো অপশন",installHeading:"ফোনে অ্যাপ হিসেবে রাখুন",
 installNote:"ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।",installBtn:"📲 অ্যাপ ইনস্টল করুন",
 recentHeading:"আগে শোনা PDF",
 recentNote:"নিরাপত্তার জন্য ব্রাউজার ফাইল মনে রাখতে পারে না — আবার শুনতে একই PDF আবার বেছে নিন, আগের জায়গা থেকেই শুরু হবে।",
@@ -672,7 +686,7 @@ recDone:"রেকর্ড সেভ হয়েছে। আপনার ক�
 recFail:"রেকর্ড করা যায়নি — মাইক্রোফোনের অনুমতি দিন, তারপর আবার চেষ্টা করুন",
 recDeleted:"রেকর্ড মুছে ফেলা হয়েছে",
 recConfirmDel:"আপনার কণ্ঠের রেকর্ডটা মুছে ফেলবেন?",
-version:"সংস্করণ ২৭",
+version:"সংস্করণ ২৮",
 settingsBtnLabel:"সেটিংস",settingsTitle:"⚙ সেটিংস",settingsBackLabel:"ফিরে যান",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 শোনার সেটিং",secAbout:"ℹ️ অ্যাপ সম্পর্কে",
 aboutNote:"যেকোনো PDF অডিওতে শুনুন। ভাঙা/স্ক্যান PDF-ও ছবি থেকে পড়ে (OCR) পরিষ্কার শোনাবে। অনলাইন ও অফলাইন দুটোতেই চলবে। Zenovia World — Read · Learn · Grow",
@@ -698,7 +712,7 @@ announceToastOff:"ঠিক আছে — এখন থেকে পৃষ্ঠ
 pageBig:(p,t)=>"পৃষ্ঠা "+p+" <small>/ "+t+"</small>",
 miniPage:(p,t)=>"পৃষ্ঠা "+p+"/"+t,
 announcePage:(p)=>"পৃষ্ঠা "+p,
-readHint:"সোনালি চিহ্ন দেওয়া লাইনটাই এখন পড়া হচ্ছে। যেকোনো লাইনে চাপ দিলে সেখান থেকেই শোনা শুরু হবে। লাল চিহ্ন থাকলে সেটা সম্ভাব্য সমস্যা।",
+readHint:"পড়া হয়ে যাওয়া লাইন সোনালি থাকবে, এখন যেটা পড়া হচ্ছে সেটা গাঢ় সোনালি। যেকোনো লাইনে চাপ দিলে সেখান থেকেই শোনা শুরু হবে। লাল চিহ্ন থাকলে সেটা সম্ভাব্য সমস্যা। পুরনো: সোনালি চিহ্ন দেওয়া লাইনটাই এখন পড়া হচ্ছে। যেকোনো লাইনে চাপ দিলে সেখান থেকেই শোনা শুরু হবে। লাল চিহ্ন থাকলে সেটা সম্ভাব্য সমস্যা।",
 probLegend:"🔴 লাল শব্দ = এখানে সমস্যা আছে। লিখতে হবে না — এই পর্দার স্ক্রিনশটটা অভিযোগে পাঠালেই আমরা বুঝব কোথায় কোথায় সমস্যা।",
 mainTextSettingNote:"চালু থাকলে প্রকাশকের তথ্য, পৃষ্ঠা নম্বর আর প্রতি পৃষ্ঠায় ফিরে আসা হেডার/ফুটার বাদ যাবে; বইয়ের নাম, লেখকের কথা আর সূচিপত্র পরিষ্কার করে গুছিয়ে পড়া হবে, তারপর মূল লেখা। বন্ধ করলে সব লেখা পড়া হবে।",
 mainTextOn:(pg,ln)=>"📖 শুধু মূল লেখা চালু — এখন পর্যন্ত "+pg+"টি পৃষ্ঠা ও "+ln+"টি লাইন (প্রকাশকের তথ্য/পৃষ্ঠা নম্বর) বাদ দেওয়া হয়েছে। সূচিপত্র গুছিয়ে পড়া হবে।",
@@ -750,7 +764,7 @@ dropNote:'Even broken-text or scanned PDFs are read from the page image (OCR) an
 prevPage:"Previous page",nextPage:"Next page",playPause:"Play or pause",stop:"Stop",
 lblRate:"Speed",lblSleep:"Sleep timer",lblLimit:"How much to listen",lblLimitQuick:"How much to listen",lblJump:"Go to page",lblRestart:"Restart",
 sleepOff:"Off",min:"min",jump:"Go",jumpAria:"Page number",restart:"From start",
-pageTextHeading:"Full text of this page (gold mark = being read now)",fullPageLabel:"See full page",fullPageLabel2:"See full page",zoomPage:"Full page",expandTextLabel:"Expand full text",expandTextLabelOff:"Shrink text",moreLabel:"More options",installHeading:"Keep it as an app on your phone",
+pageTextHeading:"This page (gold = already read, deep gold = being read now)",navPrevLabel:"Previous page",navNextLabel:"Next page",skipPageLabel:"Skip this page",pageJumpLabel:"Go to page",pageImgLoading:"Preparing page…",skipToast:(p)=>"OK — page skipped, listening from page "+p,lastPageToast:"This is the last page",fullPageLabel:"See full page",fullPageLabel2:"See full page",zoomPage:"Full page",expandTextLabel:"Expand full text",expandTextLabelOff:"Shrink text",moreLabel:"More options",installHeading:"Keep it as an app on your phone",
 installNote:"Install it to open from your home screen, even offline.",installBtn:"📲 Install app",
 recentHeading:"Recently listened PDFs",
 recentNote:"For security the browser cannot remember files — pick the same PDF again to continue from where you left off.",
@@ -804,7 +818,7 @@ recDone:"Recording saved. The closest voice style has been tuned for you.",
 recFail:"Could not record — please allow microphone permission and try again",
 recDeleted:"Recording deleted",
 recConfirmDel:"Delete your voice recording?",
-version:"Version 27",
+version:"Version 28",
 settingsBtnLabel:"Settings",settingsTitle:"⚙ Settings",settingsBackLabel:"Back",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 Listening settings",secAbout:"ℹ️ About the app",
 aboutNote:"Listen to any PDF as audio. Broken/scanned PDFs are read from the page image (OCR). Works online and offline. Zenovia World — Read · Learn · Grow",
@@ -830,7 +844,7 @@ announceToastOff:"OK — page numbers will not be announced now",
 pageBig:(p,t)=>"Page "+p+" <small>/ "+t+"</small>",
 miniPage:(p,t)=>"Page "+p+"/"+t,
 announcePage:(p)=>"Page "+p,
-readHint:"The gold-marked line is the one being read now. Tap any line to start listening from there. A red mark means a possible problem.",
+readHint:"Lines already read stay gold; the line being read now is deep gold. Tap any line to start listening from there. A red mark means a possible problem. Old: The gold-marked line is the one being read now. Tap any line to start listening from there. A red mark means a possible problem.",
 probLegend:"🔴 Red word = there is a problem here. No need to write — just send a screenshot of this screen with your report and we will see where the problems are.",
 mainTextSettingNote:"When on, publisher credits, page numbers and repeating headers/footers are skipped; the book title, author's words and table of contents are read cleanly and tidily, then the main text. Turn it off to read everything.",
 mainTextOn:(pg,ln)=>"📖 Main text only is on — so far "+pg+" page(s) and "+ln+" line(s) (publisher credits/page numbers) have been skipped. Contents are read tidily.",
@@ -887,7 +901,7 @@ $("appVersion").textContent=d.version;
 "voiceHeading","voiceNote","voiceTest","lblPitch","lblStyle",
 "myVoiceHeading","myVoiceNote","recScript",
 "settingsBtnLabel","settingsTitle","settingsBackLabel","secLang","secPlay","secAbout","aboutNote","lblMainText","mainTextSettingNote","lblAnnounce","announceNote","lblFix","fixSettingNote","readHint",
-"viewPdfLabel","fullPageLabel","fullPageLabel2","zoomPage","speedLbl","speedDownLbl","speedUpLbl","viewerBackLabel","zoomFit","viewerPrevLabel","viewerNextLabel","viewerGotoLabel","viewerListenLabel",
+"navPrevLabel","navNextLabel","skipPageLabel","pageJumpLabel","viewPdfLabel","fullPageLabel","fullPageLabel2","zoomPage","speedLbl","speedDownLbl","speedUpLbl","viewerBackLabel","zoomFit","viewerPrevLabel","viewerNextLabel","viewerGotoLabel","viewerListenLabel",
 "reportBtnPlayerLabel","reportBtnSettingsLabel","secReport","reportSettingNote","reportBackLabel","reportTitle","reportIntro","lblReportType","lblReportDesc","lblReportContext","reportContextNote","lblReportContact","lblReportPreview","reportMailLabel","reportMessengerLabel","reportShareLabel","reportCopyLabel","reportSendNote","lblReportShot","reportShotBtnLabel","reportShotRemoveLabel","reportShotNote"]
 .forEach(id=>{$(id).textContent=d[id]});
 document.querySelectorAll("[data-preset]").forEach(b=>{
@@ -1111,7 +1125,7 @@ if(out.length)out[out.length-1].pause=Math.max(out[out.length-1].pause,850)});
 return out.filter(x=>x.t)}
 
 /* প্লেয়ার অবস্থা */
-let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false,limitState:null,resumeChunk:0,resumeChunkPage:0,repeatLines:null,mainScan:null,skipInfo:{},fixInfo:{},fixReport:{},announcedPage:0,curChunk:-1,utt:null,printed:{}};
+let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false,limitState:null,resumeChunk:0,resumeChunkPage:0,repeatLines:null,mainScan:null,skipInfo:{},fixInfo:{},fixReport:{},announcedPage:0,curChunk:-1,utt:null,printed:{},readUpTo:{}};
 function fileKeyOf(f){return f.name+"|"+f.size}
 function posAll(){return store.get("pdfaudio_pos",{})}
 function savedPos(key){const p=posAll()[key];return p&&p.percent>0&&p.percent<98?p:null}
@@ -1133,6 +1147,8 @@ $("jump").max=S.total;$("jump").placeholder=S.page;
 $("pageBig").innerHTML=L().pageBig(num(S.page),num(S.total));
 $("miniPage").textContent=L().miniPage(num(S.page),num(S.total))}
 if(S.doc&&typeof drawViewerBar==="function"&&!$("viewerPage").hidden)drawViewerBar();
+if(typeof renderPageImg==="function")renderPageImg();
+const _pj=$("pageJumpIn");if(_pj){_pj.max=S.total||1;_pj.placeholder=S.page}
 $("playBtn").textContent=S.on&&!S.paused?"❚❚":"▶";
 $("miniToggle").textContent=S.paused?"▶":"❚❚";if(S.doc)mediaSession()}
 function detectLang(text){const bn=(String(text||"").match(/[\u0980-\u09FF]/g)||[]).length;
@@ -1383,9 +1399,14 @@ box.querySelectorAll("[data-sent]").forEach(el=>{el.onclick=()=>tapSentence(+el.
 markCur(S.curChunk,false)}
 function markCur(i,scroll){
 S.curChunk=i;const box=$("pageText");if(!box)return;
+if(i>=0){const prev=S.readUpTo[S.page];if(prev===undefined||i>prev)S.readUpTo[S.page]=i}
+const doneUpTo=(S.readUpTo[S.page]!==undefined?S.readUpTo[S.page]:-1);
 let cur=null;
 box.querySelectorAll("[data-sent]").forEach(el=>{
-const on=+el.dataset.sent===i;el.classList.toggle("cur",on);if(on)cur=el});
+const idx=+el.dataset.sent;const on=idx===i;
+el.classList.toggle("cur",on);
+el.classList.toggle("done",!on&&idx<=doneUpTo);
+if(on)cur=el});
 if(cur&&scroll!==false){
 try{box.scrollTop=Math.max(0,cur.offsetTop-box.clientHeight/2+cur.offsetHeight/2)}catch(e){}}}
 function tapSentence(i){
@@ -1583,8 +1604,8 @@ if(j>=m||(i<n&&dp[i+1][j]>=dp[i][j+1])){aRun.push(A[i]);i++}
 else{bRun.push(B[j]);j++}}
 flush(aRun,bRun)}
 return out.join(" ")}catch(e){return aText}}
-function ocrClean(t){return cleanPdfText(stripOrnamentsText(String(t||"")
-.replace(/[-_]{2,}/g," ").replace(/\s[-_]\s/g," ")).text)}
+function ocrClean(t){return cleanPdfText(collapseGarbage(stripOrnamentsText(String(t||"")
+.replace(/[-_]{2,}/g," ").replace(/\s[-_]\s/g," ")).text).text)}
 
 /* v24: OCR-এর আগে ছবি প্রস্তুত — সাজসজ্জার বর্ডার কাটা + ধূসর কনট্রাস্ট।
    পরীক্ষা (বইয়ের পৃষ্ঠা ৭, ১৭১ শব্দ): আগের পদ্ধতিতে ~১৪.৬% শব্দ ভুল,
@@ -1626,7 +1647,7 @@ d2[i]=d2[i+1]=d2[i+2]=g}
 ox.putImageData(im2,0,0);
 return out}catch(e){return cv}}
 async function ocrPage(pn,rawHint){
-const key=S.fileKey+"|ocr4|"+pn;
+const key=S.fileKey+"|ocr5|"+pn;
 const hit=await ocrCacheGet(key);if(hit)return hit;
 const job=async()=>{
 const hit2=await ocrCacheGet(key);if(hit2)return hit2;
@@ -1661,7 +1682,7 @@ return text;
 const run=ocrChain.then(job,job);ocrChain=run.catch(()=>{});
 return run}
 function prefetchOcr(pn){if(!S.doc||pn<1||pn>S.total)return;
-const key=S.fileKey+"|ocr4|"+pn;if(ocrMem.has(key))return;
+const key=S.fileKey+"|ocr5|"+pn;if(ocrMem.has(key))return;
 (async()=>{try{if(await ocrCacheGet(key))return;
 const pg=await S.doc.getPage(pn);const tc=await pg.getTextContent();
 const raw=joinItems(tc.items);
@@ -1932,6 +1953,31 @@ const SPELL_FIX={"একাকীত্ব":"একাকিত্ব","এক�
 "দাড়ানোর":"দাঁড়ানোর","দাড়িয়ে":"দাঁড়িয়ে","দাড়াল":"দাঁড়াল","দাড়ায়":"দাঁড়ায়","সুত্র":"সূত্র","সুত্রে":"সূত্রে","হয়তে":"হয়তো","বাচতে":"বাঁচতে","ক্লান্তিটুকুকেই":"ক্লান্তিটুকু নিজেকেই","ক্রান্তি":"ক্লান্তি","ক্রান্তিটুকু":"ক্লান্তিটুকু","ক্রান্তিটুকুকেই":"ক্লান্তিটুকুকেই","ক্রান্তিকুনিস্তোকেই":"ক্লান্তিটুকুকেই",
 "ক্লান্তিকুনিস্তোকেই":"ক্লান্তিটুকুকেই","ক্লান্তিটুকু কেই":"ক্লান্তিটুকুকেই","আক্রান্তি":"আক্লান্তি","দুরে":"দূরে","দুরের":"দূরের","ব্যাখ্য":"ব্যাখ্যা","কষ্টট":"কষ্টটা","ফীকে":"ফাঁকে","ফাকে":"ফাঁকে","পৌছে":"পৌঁছে","পৌছেছে":"পৌঁছেছে","পৌছাল":"পৌঁছাল","কাতের":"কাজের","দ্বাড়":"দাঁড়","দ্দাড়ানোয়":"দাঁড়ানোয়","দাড়ানোয়":"দাঁড়ানোয়","দাড়ানো":"দাঁড়ানো","ইটা":"হাঁটা","অলপ":"অল্প","সমস্যা-মতো":"সময়-মতো","সমস্যামতো":"সময়মতো","চাদ":"চাঁদ","ফাদ":"ফাঁদ","কাপুনি":"কাঁপুনি","বাশি":"বাঁশি","আধার":"আঁধার","গাথা":"গাঁথা","ছোয়া":"ছোঁয়া","পাচ":"পাঁচ","সাতার":"সাঁতার","কাচা":"কাঁচা","দাড়":"দাঁড়","াড়ানোয়":"দাঁড়ানোয়","কিছুনয়":"কিছু নয়","শুরুকরল":"শুরু করল","শুরুহতো":"শুরু হতো","একটুএকা":"একটু একা","শুরুহয়":"শুরু হয়","শুরুহলো":"শুরু হলো"};
 const BNCH="\\u0980-\\u09FF";
+/* v28: নকশা/বর্ডার থেকে আসা পুনরাবৃত্ত ভাঙা লেখা বাদ (প্রচ্ছদে “যোগ যোগ…”,
+   উৎসর্গে “রত রত…” জাতীয়)। সাধারণ নিয়ম: একই টুকরো পরপর ৩+ বার এলে বাদ,
+   লাইনের বেশিরভাগ টোকেন একই/পুনরাবৃত্ত হলে লাইন বাদ। সংলাপের ছোট
+   পুনরাবৃত্তি (না না) থাকে। */
+function collapseGarbage(input,onFix){
+let count=0;const t0=String(input||"");
+const lines=t0.split("\n");const out=[];
+for(const rawLine of lines){
+let line=rawLine;
+const toks=line.trim().split(/\s+/).filter(Boolean);
+if(toks.length>=4){
+const freq={};let top=0,topTok="";
+for(const tk of toks){const k=tk.replace(/[।,.!?…;:]+$/,"");freq[k]=(freq[k]||0)+1;if(freq[k]>top){top=freq[k];topTok=k}}
+if(top>=3&&top/toks.length>=0.4){count++;if(onFix)onFix(line.trim(),"");
+line=line.replace(new RegExp("(^|\\s)("+topTok.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(\\s+\\2){2,}(?=[\\s।,.!?…;:]|$)","g"),"$1").trim();
+const t2=line.split(/\s+/).filter(Boolean);
+const f2={};let top2=0;for(const tk of t2){f2[tk]=(f2[tk]||0)+1;top2=Math.max(top2,f2[tk])}
+if(t2.length>=3&&top2/t2.length>=0.5)line=""}}
+line=line.replace(/(?<![\u0980-\u09FF])([\u0980-\u09FF]{1,4})(\s+\1){2,}(?![\u0980-\u09FF])/g,
+(m,w)=>{if(w==="না"||w==="হ্যাঁ")return m;count++;if(onFix)onFix(m,"");return ""});
+line=line.replace(/((?:[^\s।]+\s+){0,2}[^\s।]+।\s*)(\1){2,}/g,(m)=>{count++;if(onFix)onFix(m.trim(),"");return ""});
+line=line.replace(/\s([\u0980-\u09FF]{1,3})(\s+\1)+(?=[\s।,.!?…;:]|$)/g,(m,w)=>{if(w==="না"||w==="হ্যাঁ"||w==="ও")return m;count++;return ""});
+line=line.replace(/[ \t]{2,}/g," ").trim();
+if(line)out.push(line);else if(!rawLine.trim())out.push("")}
+return{text:out.join("\n").replace(/\n{3,}/g,"\n\n").trim(),count:count}}
 function autoCorrectText(text,repeatLines){
 let count=0;let t=String(text||"");const fixes=[];const fixSeen={};
 const recordFix=(wrong,right)=>{
@@ -1945,7 +1991,8 @@ const e={wrong:w,right:r,n:1};fixSeen[k]=e;fixes.push(e)};
 const bump=(re,fn)=>{t=t.replace(re,(...a)=>{const r=fn(...a);if(r!==a[0]){count++;recordFix(a[0],r)}return r})};
 /* v27: নকশা-চিহ্ন বাদ, অধ্যায়-শিরোনাম শুদ্ধ, সূচিপত্র গোছানো —
    সবই সংশোধন-তালিকায় “ভুল → সঠিক” হিসেবে ওঠে */
-{const orn=stripOrnamentsText(t,(w,r)=>recordFix(w,r));t=orn.text;count+=orn.count;
+{const cg=collapseGarbage(t,(w,r)=>recordFix(w,r));t=cg.text;count+=cg.count;
+const orn=stripOrnamentsText(t,(w,r)=>recordFix(w,r));t=orn.text;count+=orn.count;
 const hd=fixChapterHeadings(t,(w,r)=>recordFix(w,r));t=hd.text;count+=hd.count;
 if(isContentsPage(t,0)){const tc=tidyContents(t,(w,r)=>recordFix(w,r));t=tc.text;count+=tc.count}}
 /* v20: আরো শক্ত ভাঙা-লেখা মেরামত (পড়ার প্যানেল ও কণ্ঠ দুটোতেই) */
@@ -2168,7 +2215,7 @@ S.fixInfo[pn]=fx.count;S.fixReport[pn]=fx.fixes||[];trimFixReport();drawFixNote(
 return fx.text}
 /* v27: ভুল-ঠিক বন্ধ থাকলেও নকশা-চিহ্ন লেখায় ঢুকবে না,
    সূচিপত্র গুছিয়ে ও শিরোনাম শুদ্ধ করে পড়া হবে */
-if(text){text=stripOrnamentsText(text).text;
+if(text){text=collapseGarbage(text).text;text=stripOrnamentsText(text).text;
 text=fixChapterHeadings(text).text;
 if(isContentsPage(text,pn))text=tidyContents(text).text}
 S.fixInfo[pn]=0;drawFixNote();drawFixReport();
@@ -2179,6 +2226,7 @@ S.chunks=splitSentences(text);
 S.curChunk=-1;renderReading(text);
 S.pageIsToc=S.chunks.filter(c=>isChapterHeading(c.t)).length>2;
 S.i=(S.resumeChunkPage===S.page&&S.resumeChunk>0&&S.resumeChunk<S.chunks.length)?S.resumeChunk:0;
+if(S.i>0&&(S.readUpTo[S.page]===undefined||S.readUpTo[S.page]<S.i))S.readUpTo[S.page]=S.i;renderReading(text);
 S.resumeChunk=0;S.resumeChunkPage=0;
 if(!S.chunks.length){
 const st=S.limitState;
@@ -2221,7 +2269,7 @@ S.title=file.name.replace(/\.pdf$/i,"")||"PDF";S.fileKey=fileKeyOf(file);S.noSav
 $("playerCard").hidden=false;$("docTitle").textContent=S.title;$("status").textContent=L().opening;
 let doc;try{doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise}
 catch(e){toast(L().openFail);$("status").textContent=L().openFailStatus;return}
-S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;S.curChunk=-1;S.announcedPage=0;S.repeatLines=null;S.mainScan=null;S.skipInfo={};S.fixInfo={};S.fixReport={};S.printed={};S.utt=null;drawMainTextNote();drawFixNote();drawFixReport();
+S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;S.curChunk=-1;S.announcedPage=0;S.repeatLines=null;S.mainScan=null;S.skipInfo={};S.fixInfo={};S.fixReport={};S.printed={};S.utt=null;S.readUpTo={};pageImgShown=0;drawMainTextNote();drawFixNote();drawFixReport();
 const sv=savedPos(S.fileKey);S.page=sv&&sv.page?Math.min(Math.max(1,sv.page),S.total):1;
 S.resumeChunk=sv&&sv.chunk?sv.chunk:0;S.resumeChunkPage=S.resumeChunk?S.page:0;S.limitState=null;
 /* লেখা ভাঙা/স্ক্যান করা হলেও OCR দিয়ে পড়া হবে, তাই পুরো বই স্ক্যান করে সময় নষ্ট নয় */
@@ -2306,6 +2354,41 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;
 $("installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();
 try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;$("installCard").hidden=true};
 
+
+/* ---------- v28: পড়ার জায়গায় আসল পৃষ্ঠা পৃষ্ঠার আকারে ---------- */
+let pageImgGen=0,pageImgTask=null,pageImgShown=0;
+async function renderPageImg(){
+const cv=$("pageImg"),msg=$("pageImgMsg");if(!cv||!msg)return;
+if(!S.doc){cv.hidden=true;msg.hidden=false;msg.textContent=L().pageImgLoading;return}
+if(pageImgShown===S.page&&!cv.hidden)return;
+const gen=++pageImgGen;const pn=S.page;
+if(pageImgTask){try{pageImgTask.cancel()}catch(e){}pageImgTask=null}
+msg.hidden=false;msg.textContent=L().pageImgLoading;
+try{
+const pg=await S.doc.getPage(pn);
+if(gen!==pageImgGen||pn!==S.page)return;
+const wrap=cv.parentElement;const avail=Math.max(260,(wrap?wrap.clientWidth:640)-20);
+const base=pg.getViewport({scale:1});
+const dpr=Math.min(2,window.devicePixelRatio||1);
+const vp=pg.getViewport({scale:(avail/base.width)*dpr});
+cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
+pageImgTask=pg.render({canvasContext:cv.getContext("2d"),viewport:vp});
+await pageImgTask.promise;
+if(gen!==pageImgGen||pn!==S.page)return;
+pageImgTask=null;pageImgShown=pn;msg.hidden=true;cv.hidden=false;
+}catch(e){if(e&&e.name==="RenderingCancelledException")return;
+if(gen===pageImgGen){msg.hidden=false;msg.textContent=L().viewerFail||""}}}
+function skipPage(){
+if(!S.doc)return;
+if(S.page>=S.total){toast(L().lastPageToast);return}
+gotoPage(S.page+1);toast(L().skipToast(num(S.page)))}
+$("navPrevBtn").onclick=()=>gotoPage(S.page-1);
+$("navNextBtn").onclick=()=>gotoPage(S.page+1);
+$("skipPageBtn").onclick=skipPage;
+$("pageJumpBtn").onclick=()=>{
+const v=String($("pageJumpIn").value).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
+if(v)gotoPage(+v)};
+$("pageJumpIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pageJumpBtn").click()});
 
 /* ---------- v16: PDF দেখার ব্যবস্থা (শোনার পাশাপাশি পৃষ্ঠা দেখা) ---------- */
 let V={page:1,zoom:1,fitPage:false,task:null,gen:0,pushed:false,open:false};
