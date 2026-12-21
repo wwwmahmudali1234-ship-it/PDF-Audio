@@ -376,6 +376,15 @@ padding:14px 16px;max-height:260px;overflow:auto;font-family:inherit;margin:6px 
 #reportShotName{font-size:13px;color:var(--muted);word-break:break-all;flex:1;min-width:110px}
 .reportBtns .btn{flex:1 1 150px;padding:13px 16px;font-size:16px}
 body.reportOpen{overflow:hidden}
+.v30Row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.v30Row .btn{flex:1 1 130px;padding:11px 12px;font-size:15px}
+.v30Search{display:flex;gap:8px;margin:10px 0}.v30Search input{flex:1;min-width:0;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:11px 13px;font-size:16px}
+.v30Chips{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0}.v30Chip{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 6px 5px 12px;font-size:13.5px;color:var(--ink)}
+.v30Chip button{background:none;border:0;color:var(--gold);font-size:15px;cursor:pointer;padding:2px 6px}
+#continueBanner{background:rgba(212,175,55,.14);border:1px solid var(--gold);border-radius:16px;padding:12px;margin:10px 0}
+.v30Item{display:flex;gap:9px;align-items:center;padding:9px 10px;margin:6px 0;background:rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.10);border-radius:14px}
+.v30Item .rmeta{flex:1;min-width:0}.v30Item b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+.v30Item small{color:var(--muted);font-size:12.5px}.v30Item .btn{padding:7px 11px;font-size:13px;flex:0 0 auto}
+.v30Head{color:var(--gold);font-weight:800;margin:14px 0 4px}
 </style>
 
 </head>
@@ -416,6 +425,14 @@ body.reportOpen{overflow:hidden}
 </div>
 <div class="limitRow"><label for="limitQuick" id="lblLimitQuick">কতটা শুনবেন</label>
 <select id="limitQuick"><option value="all">পুরো বই</option><option value="p5">৫ পৃষ্ঠা</option><option value="p10">১০ পৃষ্ঠা</option><option value="p20">২০ পৃষ্ঠা</option><option value="c1">১ অধ্যায়</option><option value="c2">২ অধ্যায়</option></select></div>
+<div id="continueBanner" hidden><b id="continueText"></b><div class="v30Row"><button class="btn gold" id="continueBtn" type="button">▶ <span id="continueLabel">এখান থেকে চালিয়ে যান</span></button><button class="btn alt" id="continueStartBtn" type="button">শুরু থেকে</button></div></div>
+<div class="v30Row"><button class="btn alt" id="favBtn" type="button">☆ প্রিয়তে রাখুন</button><button class="btn alt" id="bookmarkBtn" type="button">🔖 এই পৃষ্ঠায় বুকমার্ক</button></div>
+<div class="limitRow"><label for="sleepQuick" id="lblSleepQuick">🌙 ঘুমের টাইমার</label><select id="sleepQuick"><option value="0">বন্ধ</option><option value="15">১৫ মি.</option><option value="30">৩০ মি.</option><option value="60">৬০ মি.</option></select></div>
+<p class="note" id="sleepNote" hidden></p>
+<details class="more" id="bookmarkBox"><summary id="bookmarkHeading">🔖 আমার বুকমার্ক</summary><div id="bookmarkList"></div></details>
+<details class="more" id="textSearchBox"><summary id="textSearchHeading">🔎 এই PDF-এর ভেতরে লেখা খুঁজুন</summary>
+<div class="v30Search"><input type="search" id="textSearchIn" placeholder="শব্দ লিখুন"><button class="btn gold" id="textSearchBtn" type="button" style="flex:0 0 auto">খুঁজুন</button></div>
+<p class="note" id="textSearchNote"></p><div id="textSearchResults"></div></details>
 <p class="note" id="mainTextNote" hidden></p>
 <p class="note" id="fixNote" hidden></p>
 <details id="fixReportBox" hidden style="margin:6px 0"><summary id="fixReportTitle" style="cursor:pointer;color:var(--gold);font-weight:700"></summary><p class="note" id="fixReportHint"></p><div id="fixReportList" style="max-height:300px;overflow:auto;font-size:14px;line-height:1.7"></div></details>
@@ -442,7 +459,11 @@ body.reportOpen{overflow:hidden}
 <div class="card" id="recentCard" hidden>
 <div class="recentHead"><h2 id="recentHeading">আগে শোনা PDF</h2>
 <button class="btn danger" id="clearRecent" type="button">সব মুছুন</button></div>
+<div class="v30Search"><input type="search" id="libSearchIn" placeholder="বই / PDF-এর নাম লিখে খুঁজুন"><button class="btn gold" id="libSearchBtn" type="button" style="flex:0 0 auto">🔎 খুঁজুন</button></div>
+<div class="v30Chips" id="searchChips"></div><div id="libSearchResults"></div>
 <div id="recentList"></div>
+<div class="v30Head" id="favHeading">⭐ প্রিয় PDF</div><div id="favList"></div>
+<div class="v30Head" id="histHeading">🕘 শোনার ইতিহাস</div><div id="histList"></div>
 </div>
 
 <div id="settingsPage" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -510,9 +531,13 @@ body.reportOpen{overflow:hidden}
 <p class="note" id="announceNote"></p>
 <label class="toggleRow" for="fixToggle" style="margin-top:14px"><input type="checkbox" id="fixToggle" checked><span id="lblFix">ভুল ঠিক করে পড়ুন</span></label>
 <p class="note" id="fixSettingNote"></p>
-<p class="note" id="limitNote"></p>
+<p class="note" id="limitNote"></p><p class="note" id="bgNote"></p>
 </div></details>
 
+<details class="card setSec"><summary id="secCollection">⭐ প্রিয়, ইতিহাস ও সার্চ</summary><div class="setBody">
+<p class="note" id="collectionNote"></p>
+<div class="v30Row"><button class="btn alt" id="clearHistBtn" type="button">শোনার ইতিহাস মুছুন</button><button class="btn alt" id="clearSearchHistBtn" type="button">সার্চের ইতিহাস মুছুন</button></div>
+</div></details>
 <details class="card setSec">
 <summary id="secReport">📮 অভিযোগ জানান</summary><div class="setBody">
 <p class="note" id="reportSettingNote"></p>
@@ -523,7 +548,7 @@ body.reportOpen{overflow:hidden}
 <summary id="secAbout">ℹ️ অ্যাপ সম্পর্কে</summary><div class="setBody">
 <p class="note" id="aboutNote"></p>
 <div class="card" id="installCard" hidden><h2 id="installHeading">ফোনে অ্যাপ হিসেবে রাখুন</h2><p class="note" id="installNote">ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।</p><button class="btn" id="installBtn">📲 অ্যাপ ইনস্টল করুন</button></div>
-<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ২৯</span>
+<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ৩০</span>
 </div></details>
 </div>
 </div>
@@ -699,7 +724,7 @@ recDone:"রেকর্ড সেভ হয়েছে। আপনার ক�
 recFail:"রেকর্ড করা যায়নি — মাইক্রোফোনের অনুমতি দিন, তারপর আবার চেষ্টা করুন",
 recDeleted:"রেকর্ড মুছে ফেলা হয়েছে",
 recConfirmDel:"আপনার কণ্ঠের রেকর্ডটা মুছে ফেলবেন?",
-version:"সংস্করণ ২৯",
+version:"সংস্করণ ৩০",
 settingsBtnLabel:"সেটিংস",settingsTitle:"⚙ সেটিংস",settingsBackLabel:"ফিরে যান",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 শোনার সেটিং",secAbout:"ℹ️ অ্যাপ সম্পর্কে",
 aboutNote:"যেকোনো PDF অডিওতে শুনুন। ভাঙা/স্ক্যান PDF-ও ছবি থেকে পড়ে (OCR) পরিষ্কার শোনাবে। অনলাইন ও অফলাইন দুটোতেই চলবে। Zenovia World — Read · Learn · Grow",
@@ -831,7 +856,7 @@ recDone:"Recording saved. The closest voice style has been tuned for you.",
 recFail:"Could not record — please allow microphone permission and try again",
 recDeleted:"Recording deleted",
 recConfirmDel:"Delete your voice recording?",
-version:"Version 29",
+version:"Version 30",
 settingsBtnLabel:"Settings",settingsTitle:"⚙ Settings",settingsBackLabel:"Back",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 Listening settings",secAbout:"ℹ️ About the app",
 aboutNote:"Listen to any PDF as audio. Broken/scanned PDFs are read from the page image (OCR). Works online and offline. Zenovia World — Read · Learn · Grow",
@@ -2838,6 +2863,205 @@ if(win&&!win.closed){try{win.location.href=REPORT_MESSENGER}catch(e){location.hr
 else location.href=REPORT_MESSENGER;
 if(!copied)toast(L().reportCopyFail)};
 addEventListener("popstate",()=>{if(!$("reportPage").hidden)closeReport(true)});
+
+/* ---------- v30: টাইমার/ব্যাকআপ/ব্যাকগ্রাউন্ড/প্রিয়/বুকমার্ক/ইতিহাস/সার্চ ---------- */
+Object.assign(I18N.bn,{favAdd:"☆ প্রিয়তে রাখুন",favRemove:"★ প্রিয় থেকে বাদ দিন",favHeading:"⭐ প্রিয় PDF",histHeading:"🕘 শোনার ইতিহাস",
+bookmarkAdd:"🔖 এই পৃষ্ঠায় বুকমার্ক",bookmarkHeading:"🔖 আমার বুকমার্ক",bookmarkEmpty:"এই PDF-এ এখনো বুকমার্ক নেই।",bookmarkAdded:(p)=>"পৃষ্ঠা "+p+"-এ বুকমার্ক রাখা হয়েছে",bookmarkDeleted:"বুকমার্ক মুছে গেছে",goPage:(p)=>"পৃষ্ঠা "+p,
+continueText:(p,t)=>"আগে পৃষ্ঠা "+p+" / "+t+" পর্যন্ত শুনেছিলেন।",continueLabel:"এখান থেকে চালিয়ে যান",continueStart:"শুরু থেকে",
+sleepQuick:"🌙 ঘুমের টাইমার",sleepLeft:(m)=>"ঘুমের টাইমার: আর প্রায় "+m+" মিনিট পর অডিও বন্ধ হবে।",
+bgNote:"ব্যাকগ্রাউন্ডে শোনা: অন্য অ্যাপে গেলেও চালিয়ে রাখার চেষ্টা করা হয় (নোটিফিকেশন/লক স্ক্রিন থেকে চালান-থামান যাবে)। তবে কিছু ফোন ব্যাটারি বাঁচাতে ওয়েব অ্যাপের অডিও বন্ধ করে দিতে পারে — তখন আবার খুললেই শেষ জায়গা থেকে শুরু হবে।",
+libSearchPh:"বই / PDF-এর নাম লিখে খুঁজুন",searchBtn:"🔎 খুঁজুন",searchNone:"এই নামে কোনো PDF পাওয়া যায়নি। আগে যোগ করা PDF-এর মধ্যেই খোঁজা হয়।",searchHist:"আগের সার্চ:",
+favEmpty:"এখনো প্রিয় PDF নেই। শোনার সময় ☆ বোতামে প্রিয়তে রাখুন।",histEmpty:"শোনার ইতিহাস এখনো খালি।",openPick:"খুলুন",remove:"বাদ দিন",
+textSearchHeading:"🔎 এই PDF-এর ভেতরে লেখা খুঁজুন",textSearchPh:"শব্দ লিখুন",textSearchNote:"লেখা-স্তর থাকা পৃষ্ঠায় খোঁজা হয়; স্ক্যান/ছবির পৃষ্ঠায় নাও মিলতে পারে।",
+searching:(p,t)=>"খুঁজছি… পৃষ্ঠা "+p+" / "+t,searchFound:(n)=>num(n)+" জায়গায় পাওয়া গেছে",searchNotFound:"এই লেখা পাওয়া যায়নি।",
+secCollection:"⭐ প্রিয়, ইতিহাস ও সার্চ",collectionNote:"প্রিয় PDF, বুকমার্ক, শোনার ইতিহাস ও সার্চের তথ্য এই ফোনেই সংরক্ষিত থাকে। PDF ফাইল নিজে সংরক্ষণ করা হয় না — আবার শুনতে ফাইলটা বেছে দিতে হবে, শেষ জায়গা থেকে শুরু হবে।",
+clearHist:"শোনার ইতিহাস মুছুন",clearSearchHist:"সার্চের ইতিহাস মুছুন",histCleared:"শোনার ইতিহাস মুছে গেছে",searchHistCleared:"সার্চের ইতিহাস মুছে গেছে"});
+Object.assign(I18N.en,{favAdd:"☆ Add to favourites",favRemove:"★ Remove favourite",favHeading:"⭐ Favourite PDFs",histHeading:"🕘 Listening history",
+bookmarkAdd:"🔖 Bookmark this page",bookmarkHeading:"🔖 My bookmarks",bookmarkEmpty:"No bookmarks in this PDF yet.",bookmarkAdded:(p)=>"Bookmarked page "+p,bookmarkDeleted:"Bookmark deleted",goPage:(p)=>"Page "+p,
+continueText:(p,t)=>"You last listened up to page "+p+" / "+t+".",continueLabel:"Continue from here",continueStart:"From start",
+sleepQuick:"🌙 Sleep timer",sleepLeft:(m)=>"Sleep timer: audio stops in about "+m+" minutes.",
+bgNote:"Background listening: the app tries to keep playing when you switch apps (lock-screen controls included). Some phones may still stop web-app audio to save battery — reopening resumes from your last place.",
+libSearchPh:"Search by book / PDF name",searchBtn:"🔎 Search",searchNone:"No PDF with that name. Search covers PDFs you added before.",searchHist:"Recent searches:",
+favEmpty:"No favourites yet. Tap ☆ while listening.",histEmpty:"Listening history is empty.",openPick:"Open",remove:"Remove",
+textSearchHeading:"🔎 Search text inside this PDF",textSearchPh:"Type a word",textSearchNote:"Searches pages with a text layer; scanned/image pages may not match.",
+searching:(p,t)=>"Searching… page "+p+" / "+t,searchFound:(n)=>"Found in "+n+" place(s)",searchNotFound:"Not found.",
+secCollection:"⭐ Favourites, history & search",collectionNote:"Favourites, bookmarks, history and searches are saved on this phone. The PDF file itself is not stored — pick it again to listen, and it resumes where you left off.",
+clearHist:"Clear listening history",clearSearchHist:"Clear search history",histCleared:"Listening history cleared",searchHistCleared:"Search history cleared"});
+/*V30_LOGIC_START*/
+function v30Norm(x){return String(x||"").toLowerCase().replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\s+/g," ").trim()}
+function v30SearchTitles(items,q){const nq=v30Norm(q);if(!nq)return[];
+return items.filter(x=>v30Norm(x.title).includes(nq)).sort((a,b)=>(b.updated||b.ts||0)-(a.updated||a.ts||0))}
+function v30AddHistory(list,item,cap){const out=[item,...(list||[]).filter(x=>x&&x.key!==item.key)];return out.slice(0,cap||30)}
+function v30AddSearchHist(list,q,cap){q=String(q||"").trim();if(!q)return list||[];
+return [q,...(list||[]).filter(x=>v30Norm(x)!==v30Norm(q))].slice(0,cap||12)}
+function v30SleepLeftMin(deadline,now){return deadline?Math.max(0,Math.ceil((deadline-now)/60000)):0}
+function v30MergeLibrary(pos,favs,hist){const m={};
+Object.entries(pos||{}).forEach(([k,x])=>{if(x&&x.title)m[k]={key:k,title:x.title,page:x.page,total:x.total,percent:x.percent,updated:x.updated}});
+Object.entries(favs||{}).forEach(([k,x])=>{if(x&&x.title)m[k]=Object.assign(m[k]||{key:k},x,{key:k,fav:true})});
+(hist||[]).forEach(x=>{if(x&&x.key&&x.title&&!m[x.key])m[x.key]={key:x.key,title:x.title,page:x.page,total:x.total,updated:x.ts}});
+return Object.values(m)}
+/*V30_LOGIC_END*/
+function favAll(){return store.get("pdfaudio_favs",{})}
+function histAll(){return store.get("pdfaudio_history",[])}
+function bmAll(){return store.get("pdfaudio_bookmarks",{})}
+let lastHistSave=0;
+function recordHistory(){if(!S.fileKey||!S.title)return;const now=Date.now();
+if(now-lastHistSave<20000)return;lastHistSave=now;
+store.set("pdfaudio_history",v30AddHistory(histAll(),{key:S.fileKey,title:S.title,page:S.page,total:S.total,ts:now},30))}
+function repick(){toast(L().repickToast);$("fileIn").click()}
+function v30Item(x,extra){return '<div class="v30Item"><span class="rmeta"><b>'+esc(x.title)+'</b><small>'+
+esc(L().recentMeta(num(x.page||1),num(x.total||"?"),num(x.percent||0)))+'</small></span>'+extra+'</div>'}
+function drawLibrary(){
+const d=L();
+$("favHeading").textContent=d.favHeading;$("histHeading").textContent=d.histHeading;
+$("libSearchIn").placeholder=d.libSearchPh;$("libSearchBtn").textContent=d.searchBtn;
+$("bgNote").textContent=d.bgNote;$("secCollection").textContent=d.secCollection;$("collectionNote").textContent=d.collectionNote;
+$("clearHistBtn").textContent=d.clearHist;$("clearSearchHistBtn").textContent=d.clearSearchHist;
+$("lblSleepQuick").textContent=d.sleepQuick;
+$("bookmarkBtn").textContent=d.bookmarkAdd;$("bookmarkHeading").textContent=d.bookmarkHeading;
+$("textSearchHeading").textContent=d.textSearchHeading;$("textSearchIn").placeholder=d.textSearchPh;$("textSearchNote").textContent=d.textSearchNote;
+$("continueLabel").textContent=d.continueLabel;$("continueStartBtn").textContent=d.continueStart;
+const favs=favAll(),hist=histAll();
+const favItems=Object.entries(favs).filter(([,x])=>x&&x.title).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
+$("favList").innerHTML=favItems.length?favItems.map(([k,x])=>v30Item({title:x.title,page:x.page,total:x.total,percent:x.percent},
+'<button class="btn alt" data-v30open="1">'+esc(d.openPick)+'</button><button class="btn danger" data-v30unfav="'+esc(encodeURIComponent(k))+'">'+esc(d.remove)+'</button>')).join("")
+:'<p class="note">'+esc(d.favEmpty)+'</p>';
+$("histList").innerHTML=hist.length?hist.slice(0,10).map(x=>v30Item(x,
+'<button class="btn alt" data-v30open="1">'+esc(d.openPick)+'</button>')).join("")
+:'<p class="note">'+esc(d.histEmpty)+'</p>';
+document.querySelectorAll("[data-v30open]").forEach(b=>b.onclick=repick);
+document.querySelectorAll("[data-v30unfav]").forEach(b=>b.onclick=()=>{const f=favAll();delete f[decodeURIComponent(b.dataset.v30unfav)];store.set("pdfaudio_favs",f);drawLibrary()});
+/* সার্চ ইতিহাস চিপ */
+const sh=store.get("pdfaudio_search_history",[]);
+$("searchChips").innerHTML=sh.length?'<span class="note" style="margin:0">'+esc(d.searchHist)+'</span>'+sh.map(q=>
+'<span class="v30Chip"><button type="button" data-v30q="'+esc(encodeURIComponent(q))+'" style="color:var(--ink)">'+esc(q)+'</button><button type="button" data-v30qdel="'+esc(encodeURIComponent(q))+'" aria-label="মুছুন">✕</button></span>').join(""):"";
+document.querySelectorAll("[data-v30q]").forEach(b=>b.onclick=()=>{$("libSearchIn").value=decodeURIComponent(b.dataset.v30q);runLibSearch(false)});
+document.querySelectorAll("[data-v30qdel]").forEach(b=>b.onclick=()=>{const q=decodeURIComponent(b.dataset.v30qdel);
+store.set("pdfaudio_search_history",store.get("pdfaudio_search_history",[]).filter(x=>x!==q));drawLibrary()});
+/* প্রিয় বোতাম + চালিয়ে যান + বুকমার্ক */
+const isFav=!!(S.fileKey&&favs[S.fileKey]);
+$("favBtn").textContent=isFav?d.favRemove:d.favAdd;
+const sv=S.doc?savedPos(S.fileKey):null;
+const showCont=!!(sv&&sv.page>1);
+$("continueBanner").hidden=!showCont;
+if(showCont)$("continueText").textContent=d.continueText(num(sv.page),num(sv.total||S.total));
+const bms=(S.fileKey&&bmAll()[S.fileKey])||[];
+$("bookmarkList").innerHTML=bms.length?bms.map((b,i)=>'<div class="v30Item"><span class="rmeta"><b>'+esc(d.goPage(num(b.page)))+'</b><small>'+esc(b.label||"")+'</small></span>'+
+'<button class="btn alt" data-v30bm="'+i+'">'+esc(d.openPick)+'</button><button class="btn danger" data-v30bmdel="'+i+'">'+esc(d.remove)+'</button></div>').join("")
+:'<p class="note">'+esc(d.bookmarkEmpty)+'</p>';
+document.querySelectorAll("[data-v30bm]").forEach(b=>b.onclick=()=>{const bm=bms[+b.dataset.v30bm];if(!bm)return;
+gotoPage(bm.page);S.resumeChunk=bm.chunk||0;S.resumeChunkPage=bm.page;if(!S.on)startAudio()});
+document.querySelectorAll("[data-v30bmdel]").forEach(b=>b.onclick=()=>{const all=bmAll();const arr=all[S.fileKey]||[];
+arr.splice(+b.dataset.v30bmdel,1);all[S.fileKey]=arr;store.set("pdfaudio_bookmarks",all);toast(d.bookmarkDeleted);drawLibrary()});
+const hasLib=Object.keys(posAll()).length||favItems.length||hist.length;
+if(hasLib)$("recentCard").hidden=false;
+}
+function runLibSearch(save){
+const q=$("libSearchIn").value.trim();const d=L();
+if(!q){$("libSearchResults").innerHTML="";return}
+if(save!==false)store.set("pdfaudio_search_history",v30AddSearchHist(store.get("pdfaudio_search_history",[]),q,12));
+const hits=v30SearchTitles(v30MergeLibrary(posAll(),favAll(),histAll()),q);
+$("libSearchResults").innerHTML=hits.length?hits.map(x=>v30Item(x,
+'<button class="btn alt" data-v30open="1">'+esc(d.openPick)+'</button>')).join("")
+:'<p class="note">'+esc(d.searchNone)+'</p>';
+document.querySelectorAll("#libSearchResults [data-v30open]").forEach(b=>b.onclick=repick);
+drawLibrary();
+if(hits.length){const el=$("libSearchResults");el.innerHTML=hits.map(x=>v30Item(x,'<button class="btn alt" data-v30open="1">'+esc(d.openPick)+'</button>')).join("");
+el.querySelectorAll("[data-v30open]").forEach(b=>b.onclick=repick)}}
+$("libSearchBtn").onclick=()=>runLibSearch(true);
+$("libSearchIn").addEventListener("keydown",e=>{if(e.key==="Enter")runLibSearch(true)});
+$("libSearchIn").addEventListener("input",e=>{if(e.target.value.trim().length>=2)runLibSearch(false);else $("libSearchResults").innerHTML=""});
+$("favBtn").onclick=()=>{if(!S.fileKey)return;const f=favAll();
+if(f[S.fileKey])delete f[S.fileKey];
+else f[S.fileKey]={title:S.title,page:S.page,total:S.total,percent:Math.round(pct()),ts:Date.now()};
+store.set("pdfaudio_favs",f);drawLibrary()};
+$("bookmarkBtn").onclick=()=>{if(!S.doc||!S.fileKey)return;const all=bmAll();const arr=all[S.fileKey]||[];
+const c=S.chunks[S.curChunk>=0?S.curChunk:S.i];
+arr.unshift({page:S.page,chunk:S.i,ts:Date.now(),label:c?String(c.t||c).slice(0,60):""});
+all[S.fileKey]=arr.slice(0,50);store.set("pdfaudio_bookmarks",all);
+toast(L().bookmarkAdded(num(S.page)));drawLibrary()};
+$("continueBtn").onclick=()=>{const sv=savedPos(S.fileKey);if(!sv)return;
+gotoPage(sv.page);S.resumeChunk=sv.chunk||0;S.resumeChunkPage=sv.page;if(!S.on)startAudio()};
+$("continueStartBtn").onclick=()=>{clearPos();gotoPage(1);drawLibrary()};
+$("clearHistBtn").onclick=()=>{store.set("pdfaudio_history",[]);toast(L().histCleared);drawLibrary()};
+$("clearSearchHistBtn").onclick=()=>{store.set("pdfaudio_search_history",[]);toast(L().searchHistCleared);drawLibrary()};
+/* ভেতরের লেখা খোঁজা (লেখা-স্তর) */
+let textSearchGen=0;
+async function runTextSearch(){
+const q=$("textSearchIn").value.trim();const d=L();const gen=++textSearchGen;
+if(!q||!S.doc)return;
+store.set("pdfaudio_search_history",v30AddSearchHist(store.get("pdfaudio_search_history",[]),q,12));
+const nq=v30Norm(q),hits=[];$("textSearchResults").innerHTML="";
+for(let pn=1;pn<=S.total&&hits.length<30;pn++){
+if(gen!==textSearchGen)return;
+if(pn%10===1)$("textSearchNote").textContent=d.searching(num(pn),num(S.total));
+try{const pg=await S.doc.getPage(pn);const tc=await pg.getTextContent();
+const raw=(tc.items||[]).map(it=>it.str||"").join(" ").replace(/\s+/g," ");
+const idx=v30Norm(raw).indexOf(nq);
+if(idx>=0)hits.push({page:pn,snippet:raw.slice(Math.max(0,idx-40),idx+q.length+60)})}catch(e){}}
+if(gen!==textSearchGen)return;
+$("textSearchNote").textContent=hits.length?d.searchFound(hits.length):d.searchNotFound;
+$("textSearchResults").innerHTML=hits.map(h=>'<div class="v30Item"><span class="rmeta"><b>'+esc(d.goPage(num(h.page)))+'</b><small>'+esc(h.snippet)+'</small></span>'+
+'<button class="btn alt" data-v30tp="'+h.page+'">'+esc(d.openPick)+'</button></div>').join("");
+document.querySelectorAll("[data-v30tp]").forEach(b=>b.onclick=()=>gotoPage(+b.dataset.v30tp));
+drawLibrary()}
+$("textSearchBtn").onclick=runTextSearch;
+$("textSearchIn").addEventListener("keydown",e=>{if(e.key==="Enter")runTextSearch()});
+/* ঘুমের টাইমার: সংরক্ষিত পছন্দ + বাকি সময় + থামালে জমা থাকে */
+let sleepDeadline=0,sleepRemainMs=0,sleepTick=null;
+function sleepChoiceMin(){const v=+store.get("pdfaudio_sleep_min",0);return[0,15,30,60].includes(v)?v:0}
+function drawSleep(){const min=sleepChoiceMin();
+$("sleep").value=String(min);$("sleepQuick").value=String(min);
+[...$("sleepQuick").options].forEach(o=>{o.textContent=+o.value===0?L().sleepOff:num(o.value)+" "+L().min});
+const left=v30SleepLeftMin(sleepDeadline,Date.now());
+$("sleepNote").hidden=!(sleepDeadline&&left>0);
+if(sleepDeadline&&left>0)$("sleepNote").textContent=L().sleepLeft(num(left))}
+function armSleep(){clearTimeout(S.sleepH);S.sleepH=null;clearInterval(sleepTick);sleepTick=null;
+const min=sleepChoiceMin();
+if(!min||!S.on||S.paused){if(!min){sleepDeadline=0;sleepRemainMs=0}drawSleep();return}
+const ms=sleepRemainMs>0?sleepRemainMs:min*60000;sleepRemainMs=0;
+sleepDeadline=Date.now()+ms;
+S.sleepH=setTimeout(()=>{sleepDeadline=0;sleepRemainMs=0;stopAudio();toast(L().sleepDone);drawSleep()},ms);
+sleepTick=setInterval(drawSleep,30000);drawSleep()}
+function setSleep(min){store.set("pdfaudio_sleep_min",min);sleepRemainMs=0;sleepDeadline=0;
+if(min>0)toast(L().sleepToast(num(min)));armSleep()}
+$("sleep").onchange=e=>setSleep(+e.target.value);
+$("sleepQuick").onchange=e=>setSleep(+e.target.value);
+/* ব্যাকগ্রাউন্ড: নীরব অডিও লুপ + মিডিয়া নিয়ন্ত্রণ জোরদার */
+let keepAudio=null;
+function keepAudioOn(){try{
+if(!keepAudio){keepAudio=new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=");
+keepAudio.loop=true;keepAudio.volume=0.001;keepAudio.setAttribute("playsinline","")}
+const pr=keepAudio.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+function keepAudioOff(){try{if(keepAudio)keepAudio.pause()}catch(e){}}
+const _mediaSession=mediaSession;
+mediaSession=function(){_mediaSession();try{
+if(!("mediaSession" in navigator))return;
+const h=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
+h("seekbackward",()=>gotoPage(S.page-1));h("seekforward",()=>gotoPage(S.page+1));
+if(navigator.mediaSession.setPositionState&&S.total)
+navigator.mediaSession.setPositionState({duration:S.total,position:Math.min(S.total,S.page),playbackRate:1})}catch(e){}};
+const _silentOn=silentOn,_silentOff=silentOff;
+silentOn=function(){_silentOn();if(S.on&&!S.paused)keepAudioOn()};
+silentOff=function(){_silentOff();keepAudioOff()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&S.on&&!S.paused){keepAudioOn();mediaSession();savePos();recordHistory()}});
+/* হুক: ইতিহাস, টাইমার, লাইব্রেরি হালনাগাদ */
+const _savePos=savePos;
+savePos=function(){_savePos();recordHistory()};
+const _drawRecent=drawRecent;
+drawRecent=function(){_drawRecent();drawLibrary()};
+const _startAudio=startAudio;
+startAudio=function(){const wasPaused=S.on&&S.paused;_startAudio();
+if(S.on&&!S.paused){if(wasPaused&&sleepRemainMs>0)armSleep();else if(!sleepDeadline)armSleep();keepAudioOn()}
+else if(S.on&&S.paused){if(sleepDeadline)sleepRemainMs=Math.max(0,sleepDeadline-Date.now());
+clearTimeout(S.sleepH);S.sleepH=null;sleepDeadline=0;drawSleep()}
+recordHistory();drawLibrary()};
+const _stopAudio=stopAudio;
+stopAudio=function(finished){_stopAudio(finished);
+sleepDeadline=0;sleepRemainMs=0;clearInterval(sleepTick);sleepTick=null;keepAudioOff();drawSleep();drawLibrary()};
+const _openPdf=openPdf;
+openPdf=async function(file){lastHistSave=0;await _openPdf(file);recordHistory();drawLibrary();drawSleep()};
+drawSleep();drawLibrary();
 
 applyLang();
 </script>
