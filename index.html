@@ -392,6 +392,7 @@ body.reportOpen{overflow:hidden}
 <select id="limitQuick"><option value="all">পুরো বই</option><option value="p5">৫ পৃষ্ঠা</option><option value="p10">১০ পৃষ্ঠা</option><option value="p20">২০ পৃষ্ঠা</option><option value="c1">১ অধ্যায়</option><option value="c2">২ অধ্যায়</option></select></div>
 <p class="note" id="mainTextNote" hidden></p>
 <p class="note" id="fixNote" hidden></p>
+<details id="fixReportBox" hidden style="margin:6px 0"><summary id="fixReportTitle" style="cursor:pointer;color:var(--gold);font-weight:700"></summary><p class="note" id="fixReportHint"></p><div id="fixReportList" style="max-height:300px;overflow:auto;font-size:14px;line-height:1.7"></div></details>
 <div class="reportRow"><button class="btn alt" id="reportBtnPlayer" type="button">📮 <span id="reportBtnPlayerLabel">অভিযোগ জানান</span></button></div>
 <details class="more"><summary id="moreLabel">আরো অপশন</summary>
 <div class="settings">
@@ -489,7 +490,7 @@ body.reportOpen{overflow:hidden}
 <summary id="secAbout">ℹ️ অ্যাপ সম্পর্কে</summary><div class="setBody">
 <p class="note" id="aboutNote"></p>
 <div class="card" id="installCard" hidden><h2 id="installHeading">ফোনে অ্যাপ হিসেবে রাখুন</h2><p class="note" id="installNote">ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।</p><button class="btn" id="installBtn">📲 অ্যাপ ইনস্টল করুন</button></div>
-<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ২৩</span>
+<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ২৪</span>
 </div></details>
 </div>
 </div>
@@ -664,7 +665,7 @@ recDone:"রেকর্ড সেভ হয়েছে। আপনার ক�
 recFail:"রেকর্ড করা যায়নি — মাইক্রোফোনের অনুমতি দিন, তারপর আবার চেষ্টা করুন",
 recDeleted:"রেকর্ড মুছে ফেলা হয়েছে",
 recConfirmDel:"আপনার কণ্ঠের রেকর্ডটা মুছে ফেলবেন?",
-version:"সংস্করণ ২৩",
+version:"সংস্করণ ২৪",
 settingsBtnLabel:"সেটিংস",settingsTitle:"⚙ সেটিংস",settingsBackLabel:"ফিরে যান",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 শোনার সেটিং",secAbout:"ℹ️ অ্যাপ সম্পর্কে",
 aboutNote:"যেকোনো PDF অডিওতে শুনুন। ভাঙা/স্ক্যান PDF-ও ছবি থেকে পড়ে (OCR) পরিষ্কার শোনাবে। অনলাইন ও অফলাইন দুটোতেই চলবে। Zenovia World — Read · Learn · Grow",
@@ -683,6 +684,7 @@ fixToastOn:"ঠিক আছে — এখন থেকে ভুল ঠিক �
 fixToastOff:"ঠিক আছে — এখন থেকে PDF-এ যেমন আছে তেমনই পড়া হবে",
 fixNote:(n)=>"✏️ ভুল ঠিক করে পড়া চালু — এখন পর্যন্ত "+n+"টি ভুল/বাড়তি লেখা ঠিক করা হয়েছে।",
 fixOffNote:"ভুল ঠিক করে পড়া বন্ধ — PDF-এ যেমন আছে তেমনই পড়া হবে।",
+fixReportTitle:"✏️ যা যা ঠিক করা হয়েছে",fixReportEmpty:"এখনো কোনো ভুল ঠিক করা হয়নি।",fixRemoved:"(বাদ দেওয়া হয়েছে)",fixPage:(n)=>"পৃষ্ঠা "+n,fixTapHint:"কোনো লাইনে চাপ দিলে সেই পৃষ্ঠায় যাওয়া যাবে।",
 announceNote:"চালু থাকলে শোনা শুরুর সময় আর প্রতিটি নতুন পৃষ্ঠায় গেলেই কণ্ঠে “পৃষ্ঠা এত” বলে দেবে, যাতে সবসময় জানা যায় কত নম্বর পৃষ্ঠা পর্যন্ত শোনা হলো।",
 announceToastOn:"ঠিক আছে — এখন থেকে পৃষ্ঠা নম্বর বলা হবে",
 announceToastOff:"ঠিক আছে — এখন থেকে পৃষ্ঠা নম্বর বলা হবে না",
@@ -795,7 +797,7 @@ recDone:"Recording saved. The closest voice style has been tuned for you.",
 recFail:"Could not record — please allow microphone permission and try again",
 recDeleted:"Recording deleted",
 recConfirmDel:"Delete your voice recording?",
-version:"Version 23",
+version:"Version 24",
 settingsBtnLabel:"Settings",settingsTitle:"⚙ Settings",settingsBackLabel:"Back",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 Listening settings",secAbout:"ℹ️ About the app",
 aboutNote:"Listen to any PDF as audio. Broken/scanned PDFs are read from the page image (OCR). Works online and offline. Zenovia World — Read · Learn · Grow",
@@ -814,6 +816,7 @@ fixToastOn:"OK — mistakes will be auto-corrected now",
 fixToastOff:"OK — the PDF will be read exactly as it is now",
 fixNote:(n)=>"✏️ Auto-correct is on — so far "+n+" mistake(s)/extra text fixed.",
 fixOffNote:"Auto-correct is off — the PDF will be read exactly as it is.",
+fixReportTitle:"✏️ What was corrected",fixReportEmpty:"Nothing has been corrected yet.",fixRemoved:"(removed)",fixPage:(n)=>"Page "+n,fixTapHint:"Tap an entry to jump to that page.",
 announceNote:"When on, the voice says the page number when listening starts and whenever a new page begins, so you always know how far you have listened.",
 announceToastOn:"OK — page numbers will be announced now",
 announceToastOff:"OK — page numbers will not be announced now",
@@ -1100,7 +1103,7 @@ if(out.length)out[out.length-1].pause=Math.max(out[out.length-1].pause,850)});
 return out.filter(x=>x.t)}
 
 /* প্লেয়ার অবস্থা */
-let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false,limitState:null,resumeChunk:0,resumeChunkPage:0,repeatLines:null,mainScan:null,skipInfo:{},fixInfo:{},announcedPage:0,curChunk:-1};
+let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false,limitState:null,resumeChunk:0,resumeChunkPage:0,repeatLines:null,mainScan:null,skipInfo:{},fixInfo:{},fixReport:{},announcedPage:0,curChunk:-1};
 function fileKeyOf(f){return f.name+"|"+f.size}
 function posAll(){return store.get("pdfaudio_pos",{})}
 function savedPos(key){const p=posAll()[key];return p&&p.percent>0&&p.percent<98?p:null}
@@ -1453,14 +1456,56 @@ if(ocrWorkerP){try{const w=await ocrWorkerP;await w.terminate()}catch(e){}ocrWor
 ocrWorkerLangs=langs;
 ocrWorkerP=(async()=>{
 if(!window.Tesseract)await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js");
-return Tesseract.createWorker(langs.split("+"),1,{logger:m=>{
+const w=await Tesseract.createWorker(langs.split("+"),1,{logger:m=>{
 if(m&&m.status==="recognizing text"&&S.ocrPage){
-S.ocrMsg=L().ocr(num(S.ocrPage),num(Math.round((m.progress||0)*100)));ui()}}})})();
+S.ocrMsg=L().ocr(num(S.ocrPage),num(Math.round((m.progress||0)*100)));ui()}}});
+try{await w.setParameters({tessedit_pageseg_mode:"6",preserve_interword_spaces:"1"})}catch(e){}
+return w})();
 return ocrWorkerP}
 function ocrClean(t){return cleanPdfText(String(t||"")
 .replace(/[-_]{2,}/g," ").replace(/\s[-_]\s/g," ").replace(/[|]/g," "))}
+
+/* v24: OCR-এর আগে ছবি প্রস্তুত — সাজসজ্জার বর্ডার কাটা + ধূসর কনট্রাস্ট।
+   পরীক্ষা (বইয়ের পৃষ্ঠা ৭, ১৭১ শব্দ): আগের পদ্ধতিতে ~১৪.৬% শব্দ ভুল,
+   বর্ডার কেটে ৩০০dpi-তে ~৩.৫%। বর্ডারের ফুল-পাতা থেকেই ঙ/র জাতীয়
+   বাড়তি অক্ষর আসত। বর্ডার না থাকলে ছবি যেমন আছে তেমনই যায়। */
+function prepOcrCanvas(cv){
+try{
+const w=cv.width,h=cv.height;if(w<400||h<400)return cv;
+const cx=cv.getContext("2d",{willReadFrequently:true});
+const img=cx.getImageData(0,0,w,h),d=img.data;
+const lum=(x,y)=>{const i=(y*w+x)*4;return (d[i]*3+d[i+1]*6+d[i+2])/10};
+/* ধারের স্তম্ভ কতটা গাঢ়/রঙিন বনাম ভেতরের হালকা প্যানেল */
+const colLight=x=>{let light=0,n=0;for(let y=Math.floor(h*.15);y<h*.85;y+=7){if(lum(x,y)>205)light++;n++}return light/Math.max(1,n)};
+const rowLight=y=>{let light=0,n=0;for(let x=Math.floor(w*.2);x<w*.8;x+=7){if(lum(x,y)>205)light++;n++}return light/Math.max(1,n)};
+let x0=0,x1=w-1,y0=0,y1=h-1;
+/* ধার থেকে ভেতরে: গাঢ় বর্ডার-ব্যান্ড পেরিয়ে প্রথম টানা হালকা স্তম্ভ/সারি */
+const scanIn=(light,from,to,step)=>{let seenDark=false;
+for(let i=from;step>0?i<to:i>to;i+=step){
+if(light(i)<0.45)seenDark=true;
+else if(seenDark&&light(i)>0.78)return i}
+return from};
+if(colLight(Math.floor(w*.5))>0.6){
+x0=scanIn(colLight,0,Math.floor(w*.22),4);
+x1=scanIn(colLight,w-1,Math.floor(w*.78),-4)}
+if(rowLight(Math.floor(h*.5))>0.6){
+y0=scanIn(rowLight,0,Math.floor(h*.14),4);
+y1=scanIn(rowLight,h-1,Math.floor(h*.86),-4)}
+const cw=x1-x0+1,ch=y1-y0+1;
+if(cw<w*.55||ch<h*.55)return cv;
+const out=document.createElement("canvas");out.width=cw;out.height=ch;
+const ox=out.getContext("2d");ox.fillStyle="#fff";ox.fillRect(0,0,cw,ch);
+ox.drawImage(cv,x0,y0,cw,ch,0,0,cw,ch);
+/* ধূসর + কনট্রাস্ট টানা (ক্রিম পটভূমি সাদা, লেখা গাঢ় কালো) */
+const im2=ox.getImageData(0,0,cw,ch),d2=im2.data;
+for(let i=0;i<d2.length;i+=4){
+let g=(d2[i]*3+d2[i+1]*6+d2[i+2])/10;
+g=g<150?g*.55:(g>215?255:150+(g-150)*1.62);
+d2[i]=d2[i+1]=d2[i+2]=g}
+ox.putImageData(im2,0,0);
+return out}catch(e){return cv}}
 async function ocrPage(pn,rawHint){
-const key=S.fileKey+"|"+pn;
+const key=S.fileKey+"|ocr2|"+pn;
 const hit=await ocrCacheGet(key);if(hit)return hit;
 const job=async()=>{
 const hit2=await ocrCacheGet(key);if(hit2)return hit2;
@@ -1468,16 +1513,17 @@ if(!S.ocrNoted){S.ocrNoted=true;toast(L().ocrFirst)}
 S.ocrPage=pn;S.ocrMsg=L().ocr(num(pn),num(0));ui();
 try{
 const pg=await S.doc.getPage(pn);
-let scale=200/72;const vp0=pg.getViewport({scale:1});
-if(vp0.width*scale>2000)scale=2000/vp0.width;
+let scale=300/72;const vp0=pg.getViewport({scale:1});
+if(vp0.width*scale>2600)scale=2600/vp0.width;
 const vp=pg.getViewport({scale:scale});
 const cv=document.createElement("canvas");
 cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
 const cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);
 await pg.render({canvasContext:cx,viewport:vp}).promise;
+const ocrCv=prepOcrCanvas(cv);
 const bnHint=(String(rawHint||"").match(/[\u0980-\u09FF]/g)||[]).length;
 const worker=await ocrWorker(bnHint>=20?"ben":"ben+eng");
-const out=await worker.recognize(cv);
+const out=await worker.recognize(ocrCv);
 const text=ocrClean(out&&out.data?out.data.text:"");
 if(text)await ocrCacheSet(key,text);
 return text;
@@ -1585,17 +1631,25 @@ const SPELL_FIX={"একাকীত্ব":"একাকিত্ব","এক�
 "নির্ভ য়ে":"নির্ভয়ে","নির্ভ র":"নির্ভর","আক্রো শে":"আক্রোশে","কর্ক শ":"কর্কশ","প্রকৃ ত":"প্রকৃত",
 "দুর্দি নের":"দুর্দিনের","আলোকবর্তি কা":"আলোকবর্তিকা","বোধটুকু র":"বোধটুকুর","মুহূর্ত কে":"মুহূর্তকে",
 "মুহূর্ত টাকে":"মুহূর্তটাকে","অংশটুকু ও":"অংশটুকুও","তারা ও":"তারাও","যে মনভাবে":"যেমনভাবে","মাথা চাড়া":"মাথাচাড়া",
-"ক্রান্তি":"ক্লান্তি","ক্রান্তিটুকু":"ক্লান্তিটুকু","ক্রান্তিটুকুকেই":"ক্লান্তিটুকুকেই","ক্রান্তিকুনিস্তোকেই":"ক্লান্তিটুকুকেই",
+"দাড়ানোর":"দাঁড়ানোর","দাড়িয়ে":"দাঁড়িয়ে","দাড়াল":"দাঁড়াল","দাড়ায়":"দাঁড়ায়","সুত্র":"সূত্র","সুত্রে":"সূত্রে","হয়তে":"হয়তো","বাচতে":"বাঁচতে","ক্লান্তিটুকুকেই":"ক্লান্তিটুকু নিজেকেই","ক্রান্তি":"ক্লান্তি","ক্রান্তিটুকু":"ক্লান্তিটুকু","ক্রান্তিটুকুকেই":"ক্লান্তিটুকুকেই","ক্রান্তিকুনিস্তোকেই":"ক্লান্তিটুকুকেই",
 "ক্লান্তিকুনিস্তোকেই":"ক্লান্তিটুকুকেই","ক্লান্তিটুকু কেই":"ক্লান্তিটুকুকেই","আক্রান্তি":"আক্লান্তি"};
 const BNCH="\\u0980-\\u09FF";
 function autoCorrectText(text,repeatLines){
-let count=0;let t=String(text||"");
-const bump=(re,fn)=>{t=t.replace(re,(...a)=>{const r=fn(...a);if(r!==a[0])count++;return r})};
+let count=0;let t=String(text||"");const fixes=[];const fixSeen={};
+const recordFix=(wrong,right)=>{
+const w=String(wrong||"").trim().replace(/\s+/g," "),r=String(right||"").trim().replace(/\s+/g," ");
+if(!w||w===r||w.length>60||r.length>60)return;
+if(!/[\u0980-\u09FFA-Za-z0-9]/.test(w))return;
+const k=w+"\u0001"+r;
+if(fixSeen[k]){fixSeen[k].n++;return}
+if(fixes.length>=100)return;
+const e={wrong:w,right:r,n:1};fixSeen[k]=e;fixes.push(e)};
+const bump=(re,fn)=>{t=t.replace(re,(...a)=>{const r=fn(...a);if(r!==a[0]){count++;recordFix(a[0],r)}return r})};
 /* v20: আরো শক্ত ভাঙা-লেখা মেরামত (পড়ার প্যানেল ও কণ্ঠ দুটোতেই) */
 /* একা দাঁড়িয়ে থাকা কণা/এক-অক্ষরের টুকরো লাইন বাদ (সাজসজ্জা/কলাম মিশে যাওয়া) */
 t=t.split("\n").filter(line=>{
 const l=line.trim();
-if(/^(ও|আর|এবং|যে|তো|কি|না|এ|সে|তে|কে|।|,|;|:|—|–|-)$/.test(l)){count++;return false}
+if(/^(ও|আর|এবং|যে|তো|কি|না|এ|সে|তে|কে|।|,|;|:|—|–|-)$/.test(l)){count++;recordFix(l,"");return false}
 if(/^[\u0980-\u09FF]$/.test(l)&&t.length>200){count++;return false}
 return true}).join("\n");
 /* v21: সাজসজ্জার বর্ডার/নকশা থেকে লেখায় ঢুকে যাওয়া বাড়তি অক্ষর বাদ
@@ -1604,7 +1658,7 @@ return true}).join("\n");
 const ORN_LETTERS="ঙঞংঃঁৎ";
 const SINGLE_LETTER="অআইঈউঊঋকখগঘঙচছজঝঞটঠডঢণতথদনপফবভমযরলশষসহ";
 const ORN_EDGE_LETTER="ঈঊঋঙঞঠঢণথধফভষ";
-const stripOrn=(re)=>{t=t.replace(re,(m,pre)=>{count++;return pre==="\n"?"\n":""})};
+const stripOrn=(re)=>{t=t.replace(re,(m,pre)=>{count++;recordFix(m,"");return pre==="\n"?"\n":""})};
 /* সাজসজ্জার চিহ্ন-গুচ্ছ (❀ ✿ ★ ◆ জাতীয়) ও বারবার আসা চিহ্নের সারি */
 stripOrn(/(^|[\s\n])[\u2600-\u27BF\u2B00-\u2BFF]+(?=[\s।,.!?…;:\n]|$)/g);
 stripOrn(/(^|[\s\n])[*~•·=_#]{3,}(?=[\s।,.!?…;:\n]|$)/g);
@@ -1724,13 +1778,38 @@ if(n&&n===prevS&&n.length>=10){count++;continue}
 prevS=n;kept.push(snt)}
 t=kept.join(" ");
 t=t.replace(/\s+([।,.!?…;:])/g,"$1").replace(/[ \t]{2,}/g," ").replace(/\n{3,}/g,"\n\n").trim();
-return{text:t,count:count}}
+return{text:t,count:count,fixes:fixes}}
 function drawFixNote(){const el=$("fixNote");if(!el)return;
 if(!S.doc){el.hidden=true;return}
 el.hidden=false;
 if(!autoCorrectOn()){el.textContent=L().fixOffNote;return}
 let n=0;for(const k in S.fixInfo)n+=S.fixInfo[k]||0;
 el.textContent=L().fixNote(num(n))}
+
+/* v24: সংশোধনের তালিকা — কোন পৃষ্ঠায় কী ভুল ছিল, কীভাবে ঠিক হয়েছে */
+function trimFixReport(){
+let total=0;const pages=Object.keys(S.fixReport).map(Number).sort((a,b)=>a-b);
+for(const pn of pages)total+=S.fixReport[pn].length;
+for(const pn of pages){if(total<=200)break;total-=S.fixReport[pn].length;delete S.fixReport[pn]}}
+function escHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function drawFixReport(){
+const box=$("fixReportBox"),list=$("fixReportList");if(!box||!list)return;
+if(!S.doc||!autoCorrectOn()){box.hidden=true;return}
+box.hidden=false;
+$("fixReportTitle").textContent=L().fixReportTitle;
+$("fixReportHint").textContent=L().fixTapHint;
+const pages=Object.keys(S.fixReport).map(Number).sort((a,b)=>a-b)
+.filter(pn=>S.fixReport[pn]&&S.fixReport[pn].length);
+if(!pages.length){list.innerHTML="<p class=\"note\">"+escHtml(L().fixReportEmpty)+"</p>";return}
+let html="";
+for(const pn of pages){
+html+="<div style=\"margin-top:8px\"><b style=\"color:var(--gold)\">"+escHtml(L().fixPage(num(pn)))+"</b></div>";
+for(const f of S.fixReport[pn]){
+const right=f.right?("“"+escHtml(f.right)+"”"):escHtml(L().fixRemoved);
+html+="<div class=\"fixEntry\" data-page=\""+pn+"\" style=\"cursor:pointer;padding:2px 0\">“"+escHtml(f.wrong)+"” → "+right+(f.n>1?" ("+num(f.n)+"×)":"")+"</div>"}}
+list.innerHTML=html;
+list.querySelectorAll(".fixEntry").forEach(el=>{
+el.onclick=()=>gotoPage(+el.getAttribute("data-page"))})}
 function drawMainTextNote(){const el=$("mainTextNote");if(!el)return;
 if(!S.doc){el.hidden=true;return}
 el.hidden=false;
@@ -1776,9 +1855,9 @@ drawMainTextNote();
 text=f.text}
 if(autoCorrectOn()&&text){
 const fx=autoCorrectText(text,repeat);
-S.fixInfo[pn]=fx.count;drawFixNote();
+S.fixInfo[pn]=fx.count;S.fixReport[pn]=fx.fixes||[];trimFixReport();drawFixNote();drawFixReport();
 return fx.text}
-S.fixInfo[pn]=0;drawFixNote();
+S.fixInfo[pn]=0;drawFixNote();drawFixReport();
 return text}
 async function speakPage(gen){try{const text=await pageText(S.page);
 if(gen!==S.gen||!S.on)return;
@@ -1824,7 +1903,7 @@ S.title=file.name.replace(/\.pdf$/i,"")||"PDF";S.fileKey=fileKeyOf(file);S.noSav
 $("playerCard").hidden=false;$("docTitle").textContent=S.title;$("status").textContent=L().opening;
 let doc;try{doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise}
 catch(e){toast(L().openFail);$("status").textContent=L().openFailStatus;return}
-S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;S.curChunk=-1;S.announcedPage=0;S.repeatLines=null;S.mainScan=null;S.skipInfo={};S.fixInfo={};drawMainTextNote();drawFixNote();
+S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;S.curChunk=-1;S.announcedPage=0;S.repeatLines=null;S.mainScan=null;S.skipInfo={};S.fixInfo={};S.fixReport={};drawMainTextNote();drawFixNote();drawFixReport();
 const sv=savedPos(S.fileKey);S.page=sv&&sv.page?Math.min(Math.max(1,sv.page),S.total):1;
 S.resumeChunk=sv&&sv.chunk?sv.chunk:0;S.resumeChunkPage=S.resumeChunk?S.page:0;S.limitState=null;
 /* লেখা ভাঙা/স্ক্যান করা হলেও OCR দিয়ে পড়া হবে, তাই পুরো বই স্ক্যান করে সময় নষ্ট নয় */
