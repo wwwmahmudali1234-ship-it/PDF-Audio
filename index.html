@@ -264,6 +264,8 @@ details.setSec[open]>summary::after{content:"▴"}
 background:rgba(0,0,0,.20);border:1px solid rgba(242,201,107,.28);border-radius:17px;padding:11px 13px}
 .limitRow label{font-size:14px;font-weight:800;color:var(--gold);white-space:nowrap}
 .limitRow select{flex:1}
+.toggleRow{display:flex;gap:10px;align-items:center;font-weight:800;color:var(--gold);cursor:pointer;font-size:15px}
+.toggleRow input{width:22px;height:22px;accent-color:var(--gold);flex:0 0 auto}
 @media (max-width:480px){h1{font-size:25px}.logo{width:46px;height:46px}
 .drop .btn.gold{min-height:88px;font-size:24px}.card{padding:14px}}
 </style>
@@ -297,6 +299,7 @@ background:rgba(0,0,0,.20);border:1px solid rgba(242,201,107,.28);border-radius:
 </div>
 <div class="limitRow"><label for="limitQuick" id="lblLimitQuick">কতটা শুনবেন</label>
 <select id="limitQuick"><option value="all">পুরো বই</option><option value="p5">৫ পৃষ্ঠা</option><option value="p10">১০ পৃষ্ঠা</option><option value="p20">২০ পৃষ্ঠা</option><option value="c1">১ অধ্যায়</option><option value="c2">২ অধ্যায়</option></select></div>
+<p class="note" id="mainTextNote" hidden></p>
 <details class="more"><summary id="moreLabel">আরো অপশন</summary>
 <div class="settings">
 <div class="field"><label for="jump" id="lblJump">পৃষ্ঠায় যান</label>
@@ -374,6 +377,8 @@ background:rgba(0,0,0,.20);border:1px solid rgba(242,201,107,.28);border-radius:
 <div class="field"><label for="sleep" id="lblSleep">ঘুমের টাইমার</label>
 <select id="sleep"><option value="0">বন্ধ</option><option value="15">১৫ মি.</option><option value="30">৩০ মি.</option><option value="60">৬০ মি.</option></select></div>
 </div>
+<label class="toggleRow" for="mainTextToggle"><input type="checkbox" id="mainTextToggle" checked><span id="lblMainText">শুধু মূল লেখা পড়ুন</span></label>
+<p class="note" id="mainTextSettingNote"></p>
 <p class="note" id="limitNote"></p>
 </div></details>
 
@@ -381,7 +386,7 @@ background:rgba(0,0,0,.20);border:1px solid rgba(242,201,107,.28);border-radius:
 <summary id="secAbout">ℹ️ অ্যাপ সম্পর্কে</summary><div class="setBody">
 <p class="note" id="aboutNote"></p>
 <div class="card" id="installCard" hidden><h2 id="installHeading">ফোনে অ্যাপ হিসেবে রাখুন</h2><p class="note" id="installNote">ইনস্টল করলে হোম স্ক্রিন থেকে অফলাইনেও খুলবে।</p><button class="btn" id="installBtn">📲 অ্যাপ ইনস্টল করুন</button></div>
-<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ১৪</span>
+<span id="appVersion" style="display:inline-block;margin-top:8px;padding:1px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:700">সংস্করণ ১৫</span>
 </div></details>
 </div>
 </div>
@@ -493,7 +498,7 @@ recDone:"রেকর্ড সেভ হয়েছে। আপনার ক�
 recFail:"রেকর্ড করা যায়নি — মাইক্রোফোনের অনুমতি দিন, তারপর আবার চেষ্টা করুন",
 recDeleted:"রেকর্ড মুছে ফেলা হয়েছে",
 recConfirmDel:"আপনার কণ্ঠের রেকর্ডটা মুছে ফেলবেন?",
-version:"সংস্করণ ১৪",
+version:"সংস্করণ ১৫",
 settingsBtnLabel:"সেটিংস",settingsTitle:"⚙ সেটিংস",settingsBackLabel:"ফিরে যান",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 শোনার সেটিং",secAbout:"ℹ️ অ্যাপ সম্পর্কে",
 aboutNote:"যেকোনো PDF অডিওতে শুনুন। ভাঙা/স্ক্যান PDF-ও ছবি থেকে পড়ে (OCR) পরিষ্কার শোনাবে। অনলাইন ও অফলাইন দুটোতেই চলবে। Zenovia World — Read · Learn · Grow",
@@ -504,6 +509,12 @@ limitOpt:{all:"পুরো বই",p5:"৫ পৃষ্ঠা",p10:"১০ প�
 limitNote:"যতটা সেট করবেন, ততটা শুনে অডিও নিজে থেকে বন্ধ হয়ে যাবে। আবার ▶ চাপলে পরের জায়গা থেকে আবার ততটাই চলবে। অধ্যায়ের ক্ষেত্রে বইয়ের ভেতরের “অধ্যায়” শিরোনাম দেখে থামবে; শিরোনাম না পেলে বইয়ের শেষ পর্যন্ত চলবে।",
 limitToast:(x)=>x==="পুরো বই"?"ঠিক আছে — পুরো বই একটানা চলবে":"ঠিক আছে — "+x+" শুনে নিজে থেকে বন্ধ হবে",
 limitDone:"শোনা শেষ — সেট করা পর্যন্ত শোনা হয়েছে। ▶ চাপলে পরের জায়গা থেকে চলবে",
+lblMainText:"শুধু মূল লেখা পড়ুন",
+mainTextSettingNote:"চালু থাকলে কভার, লেখক-প্রকাশকের তথ্য, সূচিপত্র, পৃষ্ঠা নম্বর আর প্রতি পৃষ্ঠায় ফিরে আসা হেডার/ফুটার বাদ দিয়ে শুধু বইয়ের মূল লেখাটাই পড়া হবে। বন্ধ করলে সব লেখা পড়া হবে।",
+mainTextOn:(pg,ln)=>"📖 শুধু মূল লেখা চালু — এখন পর্যন্ত "+pg+"টি পৃষ্ঠা ও "+ln+"টি লাইন (কভার/সূচিপত্র/পৃষ্ঠা নম্বর) বাদ দেওয়া হয়েছে।",
+mainTextOffNote:"শুধু মূল লেখা বন্ধ — PDF-এর সব লেখা পড়া হবে।",
+mainTextToastOn:"ঠিক আছে — এখন থেকে শুধু মূল লেখা পড়া হবে",
+mainTextToastOff:"ঠিক আছে — এখন থেকে সব লেখা পড়া হবে",
 limitNoChapter:"শোনা শেষ। এই বইয়ে অধ্যায়ের শিরোনাম পাওয়া যায়নি, তাই শেষ পর্যন্ত চলেছে"},
 en:{title:"PDF Audio — Listen to any PDF · Zenovia World",appName:"PDF Audio",appSub:"Listen to any PDF as audio",
 pill1:"🎧 Whole book, non-stop",pill2:"Online + Offline",pill3:"Bengali + English voice",pill4:"Completely free",
@@ -568,7 +579,7 @@ recDone:"Recording saved. The closest voice style has been tuned for you.",
 recFail:"Could not record — please allow microphone permission and try again",
 recDeleted:"Recording deleted",
 recConfirmDel:"Delete your voice recording?",
-version:"Version 14",
+version:"Version 15",
 settingsBtnLabel:"Settings",settingsTitle:"⚙ Settings",settingsBackLabel:"Back",
 secLang:"🌐 ভাষা / Language",secPlay:"🎧 Listening settings",secAbout:"ℹ️ About the app",
 aboutNote:"Listen to any PDF as audio. Broken/scanned PDFs are read from the page image (OCR). Works online and offline. Zenovia World — Read · Learn · Grow",
@@ -579,6 +590,12 @@ limitOpt:{all:"Whole book",p5:"5 pages",p10:"10 pages",p20:"20 pages",c1:"1 chap
 limitNote:"Audio stops by itself after the amount you set. Tap ▶ again to listen to the next part. For chapters, it stops at the chapter headings inside the book; if no heading is found, it plays to the end.",
 limitToast:(x)=>x==="Whole book"?"OK — the whole book will play non-stop":"OK — audio will stop by itself after "+x,
 limitDone:"Listening finished — the set amount is done. Tap ▶ to continue from the next place",
+lblMainText:"Read main text only",
+mainTextSettingNote:"When on, the cover, author/publisher credits, table of contents, page numbers and repeating headers/footers are skipped and only the book's main text is read. Turn it off to read everything.",
+mainTextOn:(pg,ln)=>"📖 Main text only is on — so far "+pg+" page(s) and "+ln+" line(s) (cover/contents/page numbers) have been skipped.",
+mainTextOffNote:"Main text only is off — everything in the PDF will be read.",
+mainTextToastOn:"OK — only the main text will be read now",
+mainTextToastOff:"OK — everything will be read now",
 limitNoChapter:"Listening finished. No chapter heading was found in this book, so it played to the end"}};
 let LANG=store.get("pdfaudio_lang","bn")==="en"?"en":"bn";
 const L=()=>I18N[LANG];
@@ -593,7 +610,7 @@ $("appVersion").textContent=d.version;
 "installHeading","installNote","installBtn","recentHeading",
 "voiceHeading","voiceNote","voiceTest","lblPitch","lblStyle",
 "myVoiceHeading","myVoiceNote","recScript",
-"settingsBtnLabel","settingsTitle","settingsBackLabel","secLang","secPlay","secAbout","aboutNote"]
+"settingsBtnLabel","settingsTitle","settingsBackLabel","secLang","secPlay","secAbout","aboutNote","lblMainText","mainTextSettingNote"]
 .forEach(id=>{$(id).textContent=d[id]});
 document.querySelectorAll("[data-preset]").forEach(b=>{
 b.textContent=d["preset"+b.dataset.preset[0].toUpperCase()+b.dataset.preset.slice(1)]||b.textContent;
@@ -619,7 +636,7 @@ $(id).value=limitChoice()});
 $("langBn").classList.toggle("on",LANG==="bn");
 $("langEn").classList.toggle("on",LANG==="en");
 if(!S.doc)$("status").textContent=d.preparing;
-drawRecent();ui()}
+drawRecent();drawMainTextNote();ui()}
 function setLang(l){LANG=l==="en"?"en":"bn";store.set("pdfaudio_lang",LANG);applyLang()}
 $("langBn").onclick=()=>setLang("bn");$("langEn").onclick=()=>setLang("en");
 /* সেটিংস প্যানেল: হোমে শুধু PDF, বাকি সব অপশন এখানে */
@@ -772,7 +789,7 @@ if(out.length)out[out.length-1].pause=Math.max(out[out.length-1].pause,700)});
 return out.filter(x=>x.t)}
 
 /* প্লেয়ার অবস্থা */
-let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false,limitState:null,resumeChunk:0,resumeChunkPage:0};
+let S={doc:null,fileKey:"",title:"",page:1,total:0,chunks:[],i:0,on:false,paused:false,gen:0,spoke:false,warned:{},sleepH:null,wake:null,keepH:null,layerPushed:false,noSaveKey:"",ocrMsg:"",ocrNoted:false,limitState:null,resumeChunk:0,resumeChunkPage:0,repeatLines:null,mainScan:null,skipInfo:{}};
 function fileKeyOf(f){return f.name+"|"+f.size}
 function posAll(){return store.get("pdfaudio_pos",{})}
 function savedPos(key){const p=posAll()[key];return p&&p.percent>0&&p.percent<98?p:null}
@@ -1043,11 +1060,110 @@ const pg=await S.doc.getPage(pn);const tc=await pg.getTextContent();
 const raw=joinItems(tc.items);
 if(needsOcr(raw,cleanPdfText(raw)))await ocrPage(pn,raw)}catch(e){}})()}
 
+/* ---------- শুধু মূল লেখা: কভার/সূচিপত্র/পৃষ্ঠা নম্বর/হেডার-ফুটার বাদ ---------- */
+function mainTextOn(){return store.get("pdfaudio_maintext",true)!==false}
+/*MAIN_TEXT_START*/
+function mtNorm(s){return String(s||"").trim().replace(/\s+/g," ")
+.replace(/[0-9০-৯]+/g,"#").replace(/^[-–—•·.…\s]+|[-–—•·.…\s]+$/g,"").toLowerCase()}
+function mtIsTocLine(s){const t=s.trim();
+if(t.length>120)return false;
+if(/(\.{2,}|…|·{2,}|-{3,}|_{3,})\s*[0-9০-৯]{1,4}\s*$/.test(t))return true;
+if(!/[।.!?…]$/.test(t)&&/\s[0-9০-৯]{1,4}(\s*[-–—]\s*[0-9০-৯]{1,4})?\s*$/.test(t)&&t.length<80)return true;
+return false}
+function mtJunkLine(s,pn,edge,repeatLines){
+const t=s.trim();if(!t)return true;
+if(!/[A-Za-z\u0980-\u09FF0-9০-৯]/.test(t))return true;
+if(/^[-_=~*•·.…—–\s]{3,}$/.test(t))return true;
+if(/^[(\[-–—]?\s*[0-9০-৯]{1,4}\s*[-–—)\]]?$/.test(t))return true;
+if(/^[0-9০-৯]{1,4}\s*[-–—]\s*[0-9০-৯]{1,4}$/.test(t))return true;
+if(/^(পৃষ্ঠা|page)\s*[:.]?\s*[0-9০-৯]{1,4}(\s*[-–—/]\s*[0-9০-৯]{1,4})?$/i.test(t))return true;
+if(edge&&/^[ivxlcdm]{1,7}$/i.test(t))return true;
+if(mtIsTocLine(t)&&/(\.{2,}|…|·{2,}|-{3,}|_{3,})/.test(t))return true;
+if(t.length<90&&/(https?:\/\/|www\.)/i.test(t))return true;
+if(/^\S+@\S+\.\S+$/.test(t))return true;
+if(pn<=8&&/^(লেখক|উপস্থাপক|রচনা|প্রকাশক|প্রকাশনা|প্রচ্ছদ|সম্পাদক|অনুবাদক|সার্বিক সহযোগী|author|publisher|editor|translator|cover)\s*[:：]/i.test(t))return true;
+if(pn<=8&&t.length<170&&/(©|copyright|isbn|সর্বস্বত্ব|কপিরাইট)/i.test(t))return true;
+if(/^(©|isbn)(?=$|[\s:：0-9])/i.test(t))return true;
+if(edge&&repeatLines&&repeatLines.has(mtNorm(t)))return true;
+return false}
+function filterMainText(text,pn,total,repeatLines){
+const rawLines=String(text||"").split("\n");
+const lines=rawLines.map(x=>x.trim()).filter(Boolean);
+if(!lines.length)return{text:"",skippedLines:0,skippedPage:false,reason:"empty"};
+const chars=lines.join("").length;
+const sentenceLines=lines.filter(l=>/[।.!?…]$/.test(l)).length;
+const first=lines[0];
+const creditHits=(lines.join(" ").match(/(লেখক\s*[:：]|উপস্থাপক|রচনা\s*[:：]|প্রকাশনা|প্রকাশক|সর্বস্বত্ব|©|isbn|মূল্য|প্রচ্ছদ|সংস্করণ|edition|publisher|printed)/gi)||[]).length;
+const keepFront=/^(উৎসর্গ|লেখকের কথা|ভূমিকা|প্রস্তাবনা|মুখবন্ধ|preface|dedication|foreword)(?=$|[\s:：])/i.test(first);
+const hasChapter=lines.some(l=>/(অধ্যায়|পরিচ্ছেদ|chapter)(?=$|[\s:：0-9০-৯])/i.test(l)&&l.length<90);
+if(pn<=25&&/^(সূচিপত্র|সূচী|বিষয়সূচি|contents|table of contents)(?=$|[\s:：])/i.test(first))
+return{text:"",skippedLines:lines.length,skippedPage:true,reason:"toc"};
+if(pn<=25&&lines.length>=5){
+const tocCount=lines.filter(mtIsTocLine).length;
+if(tocCount/lines.length>=0.55)
+return{text:"",skippedLines:lines.length,skippedPage:true,reason:"toc-like"}}
+if(!keepFront&&pn<=6&&chars<700&&creditHits>=2&&sentenceLines<=2)
+return{text:"",skippedLines:lines.length,skippedPage:true,reason:"cover-credit"};
+if(!keepFront&&pn<=3&&chars<300&&lines.length<=8&&sentenceLines===0&&!hasChapter)
+return{text:"",skippedLines:lines.length,skippedPage:true,reason:"title-page"};
+if(total&&pn>total-2&&pn>6&&chars<400&&creditHits>=2&&sentenceLines<=2)
+return{text:"",skippedLines:lines.length,skippedPage:true,reason:"back-cover"};
+let skipped=0;const out=[];let seen=0;
+const nonEmptyTotal=lines.length;
+for(const raw of rawLines){
+const t=raw.trim();
+if(!t){if(out.length&&out[out.length-1]!=="")out.push("");continue}
+seen++;
+const edge=seen<=2||seen>nonEmptyTotal-2;
+if(mtJunkLine(t,pn,edge,repeatLines)){skipped++;continue}
+out.push(t)}
+while(out.length&&out[out.length-1]==="")out.pop();
+const joined=out.join("\n").replace(/([A-Za-z\u0980-\u09FF])-\n(?=[a-z\u0980-\u09FF])/g,"$1");
+return{text:joined,skippedLines:skipped,skippedPage:false,reason:""}}
+/*MAIN_TEXT_END*/
+function drawMainTextNote(){const el=$("mainTextNote");if(!el)return;
+if(!S.doc){el.hidden=true;return}
+el.hidden=false;
+if(!mainTextOn()){el.textContent=L().mainTextOffNote;return}
+let pg=0,ln=0;for(const k in S.skipInfo){pg+=S.skipInfo[k].page||0;ln+=S.skipInfo[k].lines||0}
+el.textContent=L().mainTextOn(num(pg),num(ln))}
+/* প্রতি পৃষ্ঠায় ফিরে আসা হেডার/ফুটার খোঁজা: নমুনা পৃষ্ঠা স্ক্যান (লেখার স্তর থেকে, OCR নয়) */
+async function scanRepeatLines(){
+if(S.repeatLines)return S.repeatLines;
+if(S.mainScan)return S.mainScan;
+S.mainScan=(async()=>{
+const counts=new Map();let sampled=0;
+try{
+const picks=new Set();
+for(let i=1;i<=Math.min(12,S.total);i++)picks.add(i);
+const stride=Math.max(1,Math.floor(S.total/60));
+for(let i=1;i<=S.total&&picks.size<72;i+=stride)picks.add(i);
+for(const pn of picks){
+try{const pg=await S.doc.getPage(pn);const tc=await pg.getTextContent();
+const ls=cleanPdfText(joinItems(tc.items)).split("\n").map(x=>x.trim()).filter(Boolean);
+if(ls.length<2)continue;sampled++;
+const edge=[...ls.slice(0,2),...ls.slice(-2)];
+for(const l of new Set(edge.map(mtNorm))){
+if(l.length>=3&&l.length<=60&&!/[।.!?…]/.test(l))counts.set(l,(counts.get(l)||0)+1)}}catch(e){}}
+}catch(e){}
+const need=Math.max(4,Math.ceil(sampled*0.3));
+S.repeatLines=new Set([...counts].filter(([,c])=>c>=need).map(([l])=>l));
+return S.repeatLines})();
+return S.mainScan}
 async function pageText(pn){const pg=await S.doc.getPage(pn);const tc=await pg.getTextContent();
 const raw=joinItems(tc.items);const cleaned=cleanPdfText(raw);
-if(!needsOcr(raw,cleaned))return cleaned;
-try{const text=await ocrPage(pn,raw);if(text)return text}catch(e){toast(L().ocrFail)}
-return cleaned}
+let text=cleaned;
+if(needsOcr(raw,cleaned)){
+try{const ocr=await ocrPage(pn,raw);if(ocr)text=ocr}catch(e){toast(L().ocrFail)}}
+if(mainTextOn()){
+let repeat=null;
+try{repeat=await Promise.race([scanRepeatLines(),
+new Promise(r=>setTimeout(()=>r(null),6000))])}catch(e){}
+const f=filterMainText(text,pn,S.total,repeat);
+S.skipInfo[pn]={page:f.skippedPage?1:0,lines:f.skippedPage?0:f.skippedLines};
+drawMainTextNote();
+return f.text}
+return text}
 async function speakPage(gen){try{const text=await pageText(S.page);
 if(gen!==S.gen||!S.on)return;
 $("pageText").textContent=text||L().noTextPage;
@@ -1091,7 +1207,7 @@ S.title=file.name.replace(/\.pdf$/i,"")||"PDF";S.fileKey=fileKeyOf(file);S.noSav
 $("playerCard").hidden=false;$("docTitle").textContent=S.title;$("status").textContent=L().opening;
 let doc;try{doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise}
 catch(e){toast(L().openFail);$("status").textContent=L().openFailStatus;return}
-S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;
+S.doc=doc;S.total=doc.numPages;S.chunks=[];S.i=0;S.repeatLines=null;S.mainScan=null;S.skipInfo={};drawMainTextNote();
 const sv=savedPos(S.fileKey);S.page=sv&&sv.page?Math.min(Math.max(1,sv.page),S.total):1;
 S.resumeChunk=sv&&sv.chunk?sv.chunk:0;S.resumeChunkPage=S.resumeChunk?S.page:0;S.limitState=null;
 /* লেখা ভাঙা/স্ক্যান করা হলেও OCR দিয়ে পড়া হবে, তাই পুরো বই স্ক্যান করে সময় নষ্ট নয় */
@@ -1134,6 +1250,14 @@ $("rate").onchange=e=>{store.set("pdfaudio_rate",+e.target.value);if(S.on&&!S.pa
 $("sleep").onchange=e=>{const min=+e.target.value;clearTimeout(S.sleepH);S.sleepH=null;
 if(min>0){S.sleepH=setTimeout(()=>{stopAudio();toast(L().sleepDone)},min*60000);
 toast(L().sleepToast(num(min)))}};
+$("mainTextToggle").checked=mainTextOn();
+$("mainTextToggle").onchange=e=>{
+store.set("pdfaudio_maintext",!!e.target.checked);
+toast(e.target.checked?L().mainTextToastOn:L().mainTextToastOff);
+drawMainTextNote();
+if(S.doc&&S.on){const gen=++S.gen;S.paused=false;
+try{speechSynthesis.cancel()}catch(err){}ui();speakPage(gen)}
+else if(S.doc){pageText(S.page).then(t=>{$("pageText").textContent=t||L().noTextPage;ui()}).catch(()=>{})}};
 $("limitQuick").onchange=e=>setLimitChoice(e.target.value);
 $("limitSet").onchange=e=>setLimitChoice(e.target.value);
 addEventListener("popstate",()=>{S.layerPushed=false;savePos()});
